@@ -26,7 +26,9 @@ document.addEventListener("DOMContentLoaded", () => {
         { id: 'knn', name: 'K-Nearest Neighbors', icon: 'fas fa-project-diagram', url: 'knn.html' },
         { id: 'smart_wheel', name: 'Tổ hợp Smart Wheel', icon: 'fas fa-dharmachakra', url: 'smart_wheel.html' },
         { id: 'advanced', name: 'Chỉ số Nâng cao', icon: 'fas fa-vial', url: 'advanced.html' },
-        { id: 'weekday', name: 'Phân tích theo Thứ', icon: 'fas fa-calendar-alt', url: 'weekday.html' }
+        { id: 'weekday', name: 'Phân tích theo Thứ', icon: 'fas fa-calendar-alt', url: 'weekday.html' },
+        { id: 'empty_cycle', name: 'Chu kỳ rỗng (Empty Cycle)', icon: 'fas fa-battery-empty', url: 'empty_cycle.html' },
+        { id: 'markov_insight', name: 'Phân tích Markov (Markov Insight)', icon: 'fas fa-project-diagram', url: 'markov_insight.html' }
     ];
 
     // Xác định trang hiện tại
@@ -71,7 +73,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mobileBtn && menuList) {
         mobileBtn.addEventListener('click', () => {
             menuList.classList.toggle('show');
-            if(sidebarFooter) {
+            if (sidebarFooter) {
                 sidebarFooter.classList.toggle('show');
             }
         });

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân tích Markov - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1>Phân tích Markov (Markov Insight)</h1>
+                <p class="subtitle">Dự báo tương lai dựa trên trạng thái hiện tại bằng Toán học</p>
+            </div>
+            <div class="content-body">
+                <p>Nhiều người chơi xổ số tin rằng các con số quay ra hoàn toàn ngẫu nhiên và độc lập. Tuy nhiên,
+                    <strong>Chuỗi Markov (Markov Chain)</strong> trong xác suất thống kê lại chứng minh điều ngược lại:
+                    <em>Kết quả của ngày hôm nay chứa đựng dữ liệu để dự báo cho ngày mai</em>.</p>
+
+                <h2>1. Kịch bản Dịch chuyển Trạng thái</h2>
+                <p>Thay vì dò từng số, Deeplott gom kết quả 1 kỳ quay thành một <strong>Trạng thái (State)</strong> dựa
+                    trên Tỉ lệ Chẵn/Lẻ và Vùng Tổng (Ví dụ: Trạng thái <em>3 Lẻ - 3 Chẵn | Tổng Thấp</em>).</p>
+                <p>Công thức tính xác suất để từ Trạng thái $A$ (kỳ này) chuyển sang Trạng thái $B$ (kỳ sau) là:</p>
+
+                <div class="math-block">
+                    $P(A \to B) = \frac{\text{Số lần } B \text{ xuất hiện ngay sau } A}{\text{Tổng số lần } A \text{ đã
+                    từng xuất hiện}}$
+                </div>
+
+                <div class="example-box">
+                    <h4><i class="fas fa-cloud-sun-rain"></i> Ví dụ dễ hiểu: Dự báo thời tiết</h4>
+                    <p>Hãy tưởng tượng Trạng thái $A$ là "Hôm nay Trời Mưa", $B$ là "Ngày mai Trời Nắng".</p>
+                    <p>Thuật toán lục tìm lịch sử 10 năm qua và thấy: Có tổng cộng <strong>100 ngày Mưa</strong> (Tổng
+                        số lần $A$). Trong 100 ngày đó, có <strong>70 lần</strong> ngay hôm sau trời hửng Nắng (Số lần
+                        $A \to B$).</p>
+                    <p>=> <strong>Xác suất để ngày mai Nắng là: $70 / 100 = 70\%$</strong>.</p>
+                    <p>Tương tự với xổ số, AI tìm ra kịch bản Chẵn/Lẻ và Tổng nào dễ xảy ra nhất cho kỳ tới dựa vào kết
+                        quả vừa mới ra hôm nay.</p>
+                </div>
+
+                <h2>2. Ma trận 2x2: Tính cách của từng con số</h2>
+                <p>Khi đã có kịch bản chung, AI dùng Markov để "bắt mạch" từng con số xem nó có xu hướng rơi tiếp hay
+                    biến mất. Với một con số bất kỳ (ví dụ số 18), ta có công thức tính xác suất Rơi lại (Bệt) gọi là
+                    $P_{11}$:</p>
+
+                <div class="math-block">
+                    $P_{11} = \frac{N_{11}}{N_{11} + N_{10}}$
+                </div>
+                <p>Trong đó:
+                    <br>- $N_{11}$: Số lần kỳ trước số 18 ra, và kỳ sau <strong>NÓ LẠI RA TIẾP</strong>.
+                    <br>- $N_{10}$: Số lần kỳ trước số 18 ra, nhưng kỳ sau <strong>NÓ BIẾN MẤT</strong>.
+                </p>
+
+                <div class="example-box"
+                    style="border-left-color: var(--nord12); background: rgba(208, 135, 112, 0.1);">
+                    <h4><i class="fas fa-store"></i> Ví dụ dễ hiểu: Khách hàng trung thành</h4>
+                    <p>Coi con số 18 như một "quán ăn".</p>
+                    <ul>
+                        <li>$N_{11}$: Bạn ăn thấy ngon và <strong>quay lại ăn tiếp</strong> (30 lần).</li>
+                        <li>$N_{10}$: Bạn ăn xong bị đau bụng và <strong>cạch mặt</strong> (70 lần).</li>
+                    </ul>
+                    <p>Vậy xác suất bạn quay lại quán này ($P_{11}$) là: $30 / (30 + 70) = 30\%$.</p>
+                    <p>Ma trận này của Deeplott giúp bạn tìm ra những con số có "tỉ lệ trung thành" cao nhất (chuyên gia
+                        rơi bệt liên tục) hoặc những số chuyên gia "đánh lừa" (ra 1 lần rồi lặn mất tăm).</p>
+                </div>
+
+                <h2>3. Bản đồ Nhiệt (Heatmap) & Điểm Phù Hợp</h2>
+                <p>Làm sao Deeplott tô được màu đỏ rực cho một con số trên Bản đồ nhiệt? Đó là sự kết hợp giữa "Xác suất
+                    cá nhân" ($P_{11}$) và "Độ phù hợp kịch bản" ($Fitness$).</p>
+
+                <div class="math-block">
+                    $\text{Heatmap Value} = P_{11} \times \frac{\text{Hệ số Chẵn/Lẻ} + \text{Hệ số Tổng}}{2}$
+                </div>
+
+                <div class="note-box">
+                    <h4><i class="fas fa-crown"></i> Ví dụ dễ hiểu: Chấm điểm Hoa Hậu</h4>
+                    <p>Để một con số "đăng quang" (đỏ rực trên bản đồ), nó cần 2 yếu tố:</p>
+                    <p>1. <strong>Sức mạnh nội tại ($P_{11}$):</strong> Bản thân con số đó phải có lịch sử rơi bệt rất
+                        tốt (giống như điểm tài năng của hoa hậu).</p>
+                    <p>2. <strong>Sự phù hợp ($Fitness$):</strong> Kịch bản dự báo ngày mai là về nhiều số CHẴN và TỔNG
+                        THẤP. Nếu con số bạn đang xem là <strong>02</strong> (vừa chẵn, vừa thấp), nó sẽ được cộng thêm
+                        hệ số cực cao (giống như thi ứng xử đúng trọng tâm ban giám khảo).</p>
+                    <p>=> Cả hai yếu tố này nhân lại với nhau. Số nào điểm cao nhất sẽ có <strong
+                            style="color: var(--nord11);">Màu Đỏ</strong> rực rỡ, số nào điểm thấp sẽ lạnh lẽo với
+                        <strong style="color: var(--nord10);">Màu Xanh</strong>.</p>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+
+</html>
