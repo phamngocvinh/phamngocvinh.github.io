@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Phân tích Chuyên sâu (Deep Dive) - Deeplott Wiki" data-en="Deep Dive Analytics - Deeplott Wiki">Phân tích Chuyên sâu (Deep Dive) - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Phân tích Chuyên sâu (Deep Dive)</h1>
+                <h1 class="lang-en">Deep Dive Analytics</h1>
+                <p class="subtitle lang-vi">Bảng điều khiển tổng hợp 9 mô-đun kiểm định &amp; phân bố toán học</p>
+                <p class="subtitle lang-en">Unified dashboard combining 9 mathematical tests &amp; structural distributions</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p>Tab <strong>Deep Dive</strong> là trung tâm phân tích tổng hợp của Deeplott, gom các chỉ số thống kê học thuật vào một màn hình trực quan:</p>
+
+                    <h2>1. Entropy Gauge (Độ hỗn loạn Shannon)</h2>
+                    <p>Đo lường mức độ ngẫu nhiên và phân tán thông tin của phân bố tần suất các con số:</p>
+                    <div class="math-block">
+                        $H = -\sum_{i=1}^{N} p_i \log_2(p_i)$
+                    </div>
+                    <p>Entropy càng tiệm cận mức tối đa $\log_2(N)$ thì hệ thống quay số càng cân bằng và ngẫu nhiên.</p>
+
+                    <h2>2. Hệ thống Delta (Delta System)</h2>
+                    <p>Thay vì xét trực tiếp giá trị từng bóng $x_1 &lt; x_2 &lt; \dots &lt; x_k$, hệ thống Delta tính hiệu số giữa các bóng liên tiếp: $\Delta_1 = x_1$, $\Delta_i = x_i - x_{i-1}$. Phần lớn các kỳ quay thật có các giá trị $\Delta$ nhỏ (từ 1 đến 15) chiếm ưu thế.</p>
+
+                    <h2>3. Kiểm định Runs Test (Wald–Wolfowitz)</h2>
+                    <p>Kiểm tra tính độc lập theo chuỗi thời gian của các đặc tính nhị phân (ví dụ Chẵn/Lẻ hoặc Cao/Thấp) để phát hiện hiện tượng "bết" (clustering) hoặc đảo chiều quá mức.</p>
+
+                    <h2>4. Các biểu đồ thành phần khác</h2>
+                    <ul>
+                        <li><strong>Chi-Square Card:</strong> Kiểm định độ lệch tần suất so với phân phối đều.</li>
+                        <li><strong>Sum Range Chart:</strong> Vùng phân bố tổng chuẩn và độ lệch chuẩn $\sigma$.</li>
+                        <li><strong>Odd/Even Ratio Card:</strong> Tỷ lệ Chẵn/Lẻ thực tế so với kỳ vọng siêu bội.</li>
+                        <li><strong>Positional Frequency:</strong> Phân bố giá trị thường gặp tại từng vị trí bóng $B_1, B_2, \dots, B_k$.</li>
+                        <li><strong>Twin / Triplet / Quadruple:</strong> Thống kê tần suất xuất hiện các cặp, bộ ba và bộ bốn số cùng đuôi hoặc lặp cấu trúc.</li>
+                    </ul>
+                </div>
+
+                <div class="lang-en">
+                    <p>The <strong>Deep Dive</strong> tab is Deeplott's flagship analytical hub, unifying academic statistical tests into a single visual dashboard:</p>
+
+                    <h2>1. Shannon Entropy Gauge</h2>
+                    <p>Quantifies randomness and information spread across number frequencies:</p>
+                    <div class="math-block">
+                        $H = -\sum_{i=1}^{N} p_i \log_2(p_i)$
+                    </div>
+                    <p>Values approaching the theoretical maximum $\log_2(N)$ indicate a well-balanced, uniform draw distribution.</p>
+
+                    <h2>2. Delta System</h2>
+                    <p>Instead of raw sorted numbers $x_1 &lt; x_2 &lt; \dots &lt; x_k$, Delta analysis examines differences between adjacent balls: $\Delta_1 = x_1$, $\Delta_i = x_i - x_{i-1}$. Real draws predominantly consist of small deltas (1–15).</p>
+
+                    <h2>3. Wald–Wolfowitz Runs Test</h2>
+                    <p>Tests sequential independence of binary properties (e.g., Odd/Even or High/Low) to detect abnormal streaks or alternating oscillations.</p>
+
+                    <h2>4. Additional Deep Dive Cards</h2>
+                    <ul>
+                        <li><strong>Chi-Square Card:</strong> Goodness-of-fit test against uniform probability.</li>
+                        <li><strong>Sum Range Chart:</strong> Healthy sum corridors and standard deviation $\sigma$.</li>
+                        <li><strong>Odd/Even Ratio Card:</strong> Empirical parity ratios vs. hypergeometric expectations.</li>
+                        <li><strong>Positional Frequency:</strong> Typical value distributions per sorted ball slot $B_1, B_2, \dots, B_k$.</li>
+                        <li><strong>Twin / Triplet / Quadruple:</strong> Frequency of recurring pairs, triplets, and quadruplets.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

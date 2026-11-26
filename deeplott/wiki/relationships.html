@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mối quan hệ & Bộ số - Deeplott Wiki</title>
+    <title data-vi="Mối quan hệ & Bộ số - Deeplott Wiki" data-en="Relationships & Sets - Deeplott Wiki">Mối quan hệ &amp; Bộ số - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,32 +12,52 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Mối Quan Hệ Giữa Các Con Số</h1>
-                <p class="subtitle">Khám phá các cặp số "đôi bạn thân" và "kẻ thù" của nhau</p>
+                <h1 class="lang-vi">Mối Quan Hệ Giữa Các Con Số</h1>
+                <h1 class="lang-en">Number Relationships &amp; Frequent Sets</h1>
+                <p class="subtitle lang-vi">Khám phá các cặp số "đôi bạn thân" và các nhóm số hay về cùng nhau</p>
+                <p class="subtitle lang-en">Discover frequent pairs and recurring multi-number combinations</p>
             </div>
             <div class="content-body">
-                <p>Các con số không xuất hiện một cách hoàn toàn độc lập. Luôn có những mối quan hệ ẩn giấu giữa chúng mà thống kê có thể chỉ ra.</p>
+                <div class="lang-vi">
+                    <p>Trong dữ liệu lịch sử, nhiều cặp hoặc nhóm số thể hiện tần suất xuất hiện đồng thời vượt trội so với kỳ vọng ngẫu nhiên. Deeplott tách phần này thành các góc nhìn trực quan như Cặp hay đi cùng, Bộ số thường xuyên, Số kỵ nhau và Luật Apriori.</p>
 
-                <h2>1. Cặp số hay ra cùng nhau (Co-occurrences)</h2>
-                <p><i class="fas fa-user-friends"></i> Phân tích này tìm ra những con số thường xuyên "dắt tay nhau" cùng xuất hiện trong một kỳ quay.</p>
-                
-                <div class="example-box">
-                    <h4><i class="fas fa-lightbulb"></i> Ví dụ thực tế</h4>
-                    <p>Nếu bạn thấy rằng mỗi khi số <strong>08</strong> xuất hiện, có tới 40% khả năng số <strong>21</strong> cũng xuất hiện cùng kỳ đó, thì đây chính là một "Cặp số thân thiết". Bạn nên cân nhắc chọn cả hai nếu đã chọn một trong số chúng.</p>
+                    <h2>1. Cặp số hay ra cùng nhau (Co-occurrences)</h2>
+                    <p><i class="fas fa-user-friends"></i> Tìm ra những con số thường xuyên "dắt tay nhau" xuất hiện trong cùng một kỳ quay.</p>
+                    
+                    <div class="example-box">
+                        <h4><i class="fas fa-lightbulb"></i> Ví dụ thực tế</h4>
+                        <p>Nếu mỗi khi số <strong>08</strong> xuất hiện, có tới 40% số lần số <strong>21</strong> cũng xuất hiện cùng kỳ đó, đây là một "Cặp số thân thiết". Bạn có thể cân nhắc ghép cặp khi xây dựng vé.</p>
+                    </div>
+
+                    <h2>2. Bộ số thường xuyên (Frequent Sets)</h2>
+                    <p><i class="fas fa-users"></i> Mở rộng của cặp số: các bộ 3, bộ 4 số có tần suất cùng về cao nhất trong khoảng kỳ quay bạn đang chọn.</p>
+                    <div class="note-box">
+                        <p>Deeplott dùng thuật toán khai thác tập phổ biến để lọc ra các tổ hợp có độ hỗ trợ (Support) cao, giúp bạn nhanh chóng nhận diện các cụm số đang "hợp rơ".</p>
+                    </div>
+
+                    <h2>3. Cặp số kỵ nhau (Conflict Pairs)</h2>
+                    <p><i class="fas fa-user-slash"></i> Ngược lại với cặp thân thiết, đây là những cặp số rất hiếm khi (hoặc chưa từng) xuất hiện cùng nhau trong một kỳ quay dù tần suất riêng lẻ của từng số vẫn cao. Xem chi tiết tại mục <strong>Số kỵ nhau</strong>.</p>
                 </div>
 
-                <h2>2. Bộ số thường xuyên (Frequent Sets)</h2>
-                <p><i class="fas fa-users"></i> Mở rộng của cặp số, đây là các bộ 3, bộ 4 số thường xuyên cùng về một lúc.</p>
-                <div class="note-box">
-                    <p>Deeplott sử dụng thuật toán khai thác tập phổ biến để lọc ra các bộ số có tần suất xuất hiện vượt trội so với xác suất ngẫu nhiên.</p>
-                </div>
+                <div class="lang-en">
+                    <p>In historical draw records, certain pairs and groups of numbers appear together more often than pure chance would suggest. Deeplott breaks this down into Co-occurring Pairs, Frequent Sets, Conflict Numbers, and Apriori Rules.</p>
 
-                <h2>3. Cặp số kỵ nhau (Incompatible Pairs)</h2>
-                <p><i class="fas fa-user-slash"></i> Ngược lại với cặp số thân thiết, đây là những con số rất hiếm khi (hoặc chưa bao giờ) xuất hiện cùng nhau trong cùng một kỳ quay, mặc dù mỗi số đều ra rất nhiều.</p>
-                
-                <div class="example-box">
-                    <h4><i class="fas fa-hand-middle-finger"></i> Chiến thuật loại trừ</h4>
-                    <p>Nếu số <strong>05</strong> và <strong>37</strong> là cặp số kỵ nhau, và bạn rất thích cả hai số này, lời khuyên toán học là: <strong>Chỉ nên chọn một trong hai</strong> cho mỗi vé để tối ưu hóa xác suất trúng.</p>
+                    <h2>1. Co-occurring Pairs</h2>
+                    <p><i class="fas fa-user-friends"></i> Identifies pairs of numbers that frequently show up together in the exact same draw.</p>
+                    
+                    <div class="example-box">
+                        <h4><i class="fas fa-lightbulb"></i> Practical Example</h4>
+                        <p>If 40% of the draws containing <strong>08</strong> also contain <strong>21</strong>, they form a strong "companion pair" worth considering together when building a ticket.</p>
+                    </div>
+
+                    <h2>2. Frequent Sets</h2>
+                    <p><i class="fas fa-users"></i> Extends co-occurrence to triplets and quadruplets with the highest joint appearance frequency in your selected draw range.</p>
+                    <div class="note-box">
+                        <p>Deeplott uses frequent itemset mining to surface high-support combinations that stand out from random baseline expectations.</p>
+                    </div>
+
+                    <h2>3. Conflict Pairs</h2>
+                    <p><i class="fas fa-user-slash"></i> The opposite of companion pairs: numbers that rarely or never appear in the same draw despite high individual frequencies. See the <strong>Conflict Numbers</strong> page for full details.</p>
                 </div>
             </div>
         </main>

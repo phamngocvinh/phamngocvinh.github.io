@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Luật kết hợp Apriori - Deeplott Wiki" data-en="Apriori Association Rules - Deeplott Wiki">Luật kết hợp Apriori - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Luật Kết Hợp Apriori</h1>
+                <h1 class="lang-en">Apriori Association Rules</h1>
+                <p class="subtitle lang-vi">Khai phá luật kết hợp $X \Rightarrow Y$ từ dữ liệu lịch sử bằng thuật toán Data Mining</p>
+                <p class="subtitle lang-en">Mining $X \Rightarrow Y$ association rules from historical draws</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p>Thuật toán <strong>Apriori</strong> (nổi tiếng trong khai phá dữ liệu giỏ hàng) được Deeplott áp dụng để trả lời: <em>"Khi nhóm số $X$ xuất hiện trong kỳ quay, xác suất nhóm số $Y$ đi kèm là bao nhiêu?"</em></p>
+
+                    <h2>1. Ba thước đo cốt lõi</h2>
+                    <ul>
+                        <li><strong>Support (Độ hỗ trợ):</strong> Tỷ lệ kỳ quay chứa cả $X$ và $Y$:
+                            <div class="math-block">$\text{Support}(X \cup Y) = \frac{\text{Số kỳ có cả } X \text{ và } Y}{\text{Tổng số kỳ}}$</div>
+                        </li>
+                        <li><strong>Confidence (Độ tin cậy):</strong> Xác suất có $Y$ khi đã có $X$:
+                            <div class="math-block">$\text{Confidence}(X \Rightarrow Y) = \frac{\text{Support}(X \cup Y)}{\text{Support}(X)}$</div>
+                        </li>
+                        <li><strong>Lift (Độ nâng):</strong> Mức độ gắn kết thực sự so với ngẫu nhiên ($\text{Lift} &gt; 1$ là tương quan dương):
+                            <div class="math-block">$\text{Lift}(X \Rightarrow Y) = \frac{\text{Confidence}(X \Rightarrow Y)}{\text{Support}(Y)}$</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="lang-en">
+                    <p>The classic <strong>Apriori</strong> data-mining algorithm is applied by Deeplott to answer: <em>"Given that number set $X$ appears in a draw, how strongly does number set $Y$ co-appear?"</em></p>
+
+                    <h2>1. Three Core Metrics</h2>
+                    <ul>
+                        <li><strong>Support:</strong> Fraction of draws containing both $X$ and $Y$:
+                            <div class="math-block">$\text{Support}(X \cup Y) = \frac{\text{Draws containing } X \text{ and } Y}{\text{Total draws}}$</div>
+                        </li>
+                        <li><strong>Confidence:</strong> Conditional probability of $Y$ given $X$:
+                            <div class="math-block">$\text{Confidence}(X \Rightarrow Y) = \frac{\text{Support}(X \cup Y)}{\text{Support}(X)}$</div>
+                        </li>
+                        <li><strong>Lift:</strong> True association strength over random baseline ($\text{Lift} &gt; 1$ means positive correlation):
+                            <div class="math-block">$\text{Lift}(X \Rightarrow Y) = \frac{\text{Confidence}(X \Rightarrow Y)}{\text{Support}(Y)}$</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

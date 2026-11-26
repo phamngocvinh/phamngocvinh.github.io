@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tổ Hợp Smart Wheel - Deeplott Wiki</title>
+    <title data-vi="Tổ Hợp Smart Wheel - Deeplott Wiki" data-en="Smart Wheel Combinations - Deeplott Wiki">Tổ Hợp Smart Wheel - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,36 +12,46 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Tổ Hợp Smart Wheel</h1>
-                <p class="subtitle">Bao lô thông minh - Tối ưu hóa xác suất trúng giải bằng hệ thống bánh xe</p>
+                <h1 class="lang-vi">Tổ Hợp Smart Wheel <span class="badge-pro">PRO</span></h1>
+                <h1 class="lang-en">Smart Wheel Combinations <span class="badge-pro">PRO</span></h1>
+                <p class="subtitle lang-vi">Bao lô rút gọn thông minh — tối ưu chi phí với bảo đảm trúng giải toán học</p>
+                <p class="subtitle lang-en">Abbreviated wheeling system — minimize ticket cost with mathematical guarantees</p>
             </div>
             <div class="content-body">
-                <h2>1. Khái niệm Bao Lô (Wheeling System)</h2>
-                <p><i class="fas fa-dharmachakra"></i> Nếu bạn có 10 con số yêu thích, nhưng mỗi vé xổ số chỉ cho chọn 6 số. Làm sao để mua các vé sao cho 10 số này được kết hợp tốt nhất? Đó là lúc ta dùng hệ thống Bao Lô (Wheeling).</p>
-                <p>Bao lô <strong>Toàn bộ (Full Wheel)</strong> nghĩa là bạn tạo ra TẤT CẢ các tổ hợp có thể có. Với 10 số, số lượng vé 6 số tạo ra là tổ hợp chập 6 của 10: $C(10, 6) = 210$ vé. Điều này tốn rất nhiều tiền!</p>
+                <div class="lang-vi">
+                    <h2>1. Khái niệm Bao Lô (Wheeling System)</h2>
+                    <p><i class="fas fa-dharmachakra"></i> Nếu bạn chọn 10 con số yêu thích nhưng mỗi vé chỉ ghi 6 số, bao lô <strong>Toàn bộ (Full Wheel)</strong> đòi hỏi $C(10, 6) = 210$ vé — chi phí rất lớn.</p>
 
-                <h2>2. Smart Wheel (Bao lô rút gọn) là gì?</h2>
-                <p><strong>Smart Wheel (Abbreviated Wheel)</strong> là một thuật toán bao lô thu gọn, dựa trên cơ sở toán học về Thiết kế khối (Block Design). Mục tiêu của Smart Wheel là <strong>giảm thiểu số vé phải mua</strong> nhưng vẫn <strong>ĐẢM BẢO một giải thưởng tối thiểu</strong> (Minimum Win Guarantee).</p>
+                    <h2>2. Smart Wheel (Bao lô rút gọn)</h2>
+                    <p><strong>Smart Wheel</strong> dựa trên Thiết kế khối (Covering Design) giúp giảm mạnh số vé phải mua nhưng vẫn <strong>đảm bảo mức trúng tối thiểu (Minimum Win Guarantee)</strong>.</p>
+                    <div class="example-box">
+                        <h4><i class="fas fa-shield-alt"></i> Bảo đảm trúng 4 nếu trúng 5 (4-if-5)</h4>
+                        <p>Nếu trong 10 số bạn chọn có 5 số trùng kết quả mở thưởng, Smart Wheel cam kết toán học 100% tập vé rút gọn của bạn có ít nhất 1 vé trúng giải 4 số.</p>
+                    </div>
 
-                <div class="example-box">
-                    <h4><i class="fas fa-shield-alt"></i> Bảo hành trúng giải (Guarantee)</h4>
-                    <p>Thuật ngữ thường dùng là: <strong>Bảo đảm trúng 4 nếu 5 số trúng (4 if 5)</strong>. Nghĩa là:<br>
-                    Nếu trong 10 số bạn chọn, có 5 số trùng với kết quả xổ số, thì thuật toán Smart Wheel <strong>cam kết toán học 100%</strong> rằng trong tập hợp các vé (đã rút gọn) của bạn, chắc chắn có ít nhất 1 vé trúng giải 4 số.</p>
+                    <h2>3. Bộ lọc thông minh trong Deeplott</h2>
+                    <ol>
+                        <li><strong>Ánh xạ Template phủ chuẩn:</strong> Map bộ số bạn chọn vào khuôn mẫu tối ưu.</li>
+                        <li><strong>Chấm điểm &amp; Lọc thống kê:</strong> Loại bỏ các vé lệch chuẩn (tổng quá cực đoan, toàn chẵn/toàn lẻ...) để tiết kiệm chi phí hơn nữa.</li>
+                    </ol>
                 </div>
 
-                <h2>3. Thuật toán tạo vé Smart Wheel</h2>
-                <p>Bài toán tạo ra một hệ thống Smart Wheel tối ưu (tìm số vé tối thiểu) là một bài toán NP-Hard trong khoa học máy tính (bài toán lớp phủ - Covering Design). Trong ứng dụng Deeplott, thuật toán hoạt động theo các bước heuristic sau:</p>
+                <div class="lang-en">
+                    <h2>1. What Is a Wheeling System?</h2>
+                    <p><i class="fas fa-dharmachakra"></i> If you pick 10 favorite numbers for a 6-number game, a <strong>Full Wheel</strong> requires $C(10, 6) = 210$ tickets — very expensive.</p>
 
-                <ol>
-                    <li><strong>Sinh tổ hợp:</strong> Thuật toán sử dụng một hệ thống Template (khuôn mẫu) tĩnh đã được chứng minh toán học (ví dụ bảng của nền tảng xổ số quốc tế) để ánh xạ các chỉ số (index) từ 1 đến N.</li>
-                    <li><strong>Thay thế Index:</strong> Khi bạn chọn các con số cụ thể, thuật toán sẽ map các con số của bạn vào các vị trí index trong Template.</li>
-                    <li><strong>Lọc (Filtering):</strong> Đây là điểm mạnh nhất của Deeplott. Từ các vé được sinh ra bởi Wheel, hệ thống sẽ chạy các vé này qua <strong>Bộ Lọc Thống Kê (Statistical Filters)</strong> như Tổng, Chẵn/Lẻ, Khoảng cách (được mô tả ở các phần trước).</li>
-                    <li><strong>Loại bỏ vé xấu:</strong> Những vé nào sinh ra từ Wheel mà bị đánh giá là "phi lý trí" (ví dụ vé có 6 số chẵn) sẽ bị bộ lọc thẳng tay loại bỏ để tiết kiệm tiền cho bạn!</li>
-                </ol>
+                    <h2>2. Smart Wheel (Abbreviated Wheel)</h2>
+                    <p><strong>Smart Wheel</strong> uses combinatorial Covering Design to drastically reduce ticket count while preserving a <strong>Minimum Win Guarantee</strong>.</p>
+                    <div class="example-box">
+                        <h4><i class="fas fa-shield-alt"></i> 4-if-5 Guarantee</h4>
+                        <p>If 5 of your 10 chosen numbers match the draw, Smart Wheel mathematically guarantees at least one 4-number winning ticket inside the abbreviated set.</p>
+                    </div>
 
-                <div class="note-box">
-                    <h4><i class="fas fa-coins"></i> Hiệu quả kinh tế</h4>
-                    <p>Thay vì mua 210 vé cho 10 con số (Full Wheel). Nếu dùng Smart Wheel chuẩn "Trúng 4 nếu trúng 5", bạn chỉ phải mua khoảng <strong>20 vé</strong>. Tiết kiệm 90% chi phí nhưng vẫn duy trì lưới an toàn toán học vững chắc.</p>
+                    <h2>3. Deeplott's Smart Filtering Pipeline</h2>
+                    <ol>
+                        <li><strong>Optimal Covering Templates:</strong> Maps your selected numbers onto proven combinatorial templates.</li>
+                        <li><strong>Statistical Quality Filtering:</strong> Prunes statistically extreme tickets (e.g., all-even or extreme sum outliers) to maximize budget efficiency.</li>
+                    </ol>
                 </div>
             </div>
         </main>

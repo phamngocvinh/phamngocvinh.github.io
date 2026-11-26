@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phân tích theo Thứ - Deeplott Wiki</title>
+    <title data-vi="Phân tích theo Thứ - Deeplott Wiki" data-en="Weekday Analytics - Deeplott Wiki">Phân tích theo Thứ - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,22 +12,34 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Phân tích theo Thứ trong tuần</h1>
-                <p class="subtitle">Tìm kiếm quy luật theo thời gian định kỳ</p>
+                <h1 class="lang-vi">Phân tích theo Thứ trong tuần</h1>
+                <h1 class="lang-en">Weekday Analytics</h1>
+                <p class="subtitle lang-vi">Khám phá xu hướng xuất hiện của các con số theo từng ngày quay thưởng</p>
+                <p class="subtitle lang-en">Discover number frequency trends grouped by draw day of the week</p>
             </div>
             <div class="content-body">
-                <p><i class="fas fa-calendar-day"></i> Một số con số dường như "thích" xuất hiện vào những thứ nhất định trong tuần hơn những ngày khác.</p>
+                <div class="lang-vi">
+                    <p><i class="fas fa-calendar-day"></i> Mỗi loại hình Vietlott có lịch quay cố định theo thứ trong tuần (Mega 6/45 quay Thứ 4, Thứ 6, Chủ nhật; Power 6/55 quay Thứ 3, Thứ 5, Thứ 7; Lotto 5/35 &amp; Keno quay hàng ngày).</p>
 
-                <h2>Nguyên lý hoạt động</h2>
-                <p>Hệ thống chia toàn bộ lịch sử kỳ quay thành 7 nhóm tương ứng với Thứ 2 đến Chủ Nhật. Sau đó, tính toán tần suất xuất hiện của từng số trong mỗi nhóm này.</p>
-                
-                <div class="example-box">
-                    <h4><i class="fas fa-search-dollar"></i> Ví dụ</h4>
-                    <p>Số <strong>24</strong> có thể xuất hiện 50 lần vào Thứ 4, nhưng chỉ xuất hiện 10 lần vào Chủ Nhật. Nếu hôm nay là Thứ 4, con số 24 sẽ là một ứng cử viên sáng giá dựa trên dữ liệu lịch sử của ngày đó.</p>
+                    <h2>Nguyên lý hoạt động</h2>
+                    <p>Hệ thống tách lịch sử kỳ quay theo từng thứ trong tuần và tính tần suất xuất hiện riêng cho ngày quay đó, đồng thời đối chiếu với ngày quay tiếp theo.</p>
+                    
+                    <div class="example-box">
+                        <h4><i class="fas fa-search-dollar"></i> Ví dụ</h4>
+                        <p>Nếu hôm nay là Thứ 4 (Mega 6/45), tab <strong>Theo Thứ</strong> tự động lọc riêng các kỳ Thứ 4 trong lịch sử để chỉ ra những con số có tỷ lệ về cao nhất vào Thứ 4.</p>
+                    </div>
                 </div>
 
-                <div class="note-box">
-                    <p>Phân tích này giúp bạn tận dụng các biến số ngoại lai hoặc các quy luật vận hành của lồng cầu (nếu có) theo chu kỳ thời gian thực.</p>
+                <div class="lang-en">
+                    <p><i class="fas fa-calendar-day"></i> Each lottery game follows a fixed weekly schedule (Mega 6/45 on Wed/Fri/Sun; Power 6/55 on Tue/Thu/Sat; Lotto 5/35 &amp; Keno daily).</p>
+
+                    <h2>How It Works</h2>
+                    <p>The engine partitions historical draws by weekday and computes frequency and skip statistics specific to each draw day, highlighting numbers tailored to the upcoming draw day.</p>
+                    
+                    <div class="example-box">
+                        <h4><i class="fas fa-search-dollar"></i> Example</h4>
+                        <p>If today is Wednesday (Mega 6/45), the <strong>Weekday Analytics</strong> tab isolates historical Wednesday draws to surface numbers that perform strongest on Wednesdays.</p>
+                    </div>
                 </div>
             </div>
         </main>

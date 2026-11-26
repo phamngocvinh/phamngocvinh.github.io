@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Hiệu suất mô hình - Deeplott Wiki" data-en="Model Performance - Deeplott Wiki">Hiệu suất mô hình - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Hiệu Suất Mô Hình (Model Performance)</h1>
+                <h1 class="lang-en">Model Performance</h1>
+                <p class="subtitle lang-vi">Theo dõi tỷ lệ trúng thực tế của từng thuật toán qua nhiều kỳ quay gần nhất</p>
+                <p class="subtitle lang-en">Tracking real historical hit rates of each algorithm over recent draws</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p>Công cụ <strong>Hiệu suất mô hình</strong> tự động chấm điểm xem trong các kỳ quay vừa qua, thuật toán nào (Hot, Gan, Markov, KNN, Hội tụ...) mang lại tỷ lệ khớp số cao hơn mức kỳ vọng ngẫu nhiên (Baseline).</p>
+                    <div class="math-block">
+                        $\text{Lift vs. Random} = \frac{\text{Tỷ lệ trúng thực tế của mô hình}}{\text{Tỷ lệ trúng kỳ vọng ngẫu nhiên}}$
+                    </div>
+                </div>
+
+                <div class="lang-en">
+                    <p>The <strong>Model Performance</strong> tracker benchmarks each algorithm (Hot, Overdue, Markov, KNN, Convergence...) over recent draws against the theoretical random baseline.</p>
+                    <div class="math-block">
+                        $\text{Lift vs. Random} = \frac{\text{Model Empirical Hit Rate}}{\text{Random Baseline Hit Rate}}$
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

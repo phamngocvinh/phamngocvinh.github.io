@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Dự đoán Machine Learning - Deeplott Wiki" data-en="ML Predict - Deeplott Wiki">Dự đoán Machine Learning - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Dự Đoán Machine Learning (ML Predict) <span class="badge-pro">PRO</span></h1>
+                <h1 class="lang-en">Machine Learning Predict <span class="badge-pro">PRO</span></h1>
+                <p class="subtitle lang-vi">Hệ thống chấm điểm đa mô hình &amp; giải thích minh bạch (Explainable AI)</p>
+                <p class="subtitle lang-en">Multi-model ensemble scoring &amp; Explainable AI breakdown</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p>Tab <strong>ML Predict</strong> kết hợp nhiều đặc trưng thống kê (Feature Engineering: tần suất trượt, độ nén gan, xác suất chuyển tiếp Markov, động lượng ngắn hạn...) vào các mô hình học máy để tính điểm xác suất cho từng con số.</p>
+
+                    <h2>1. Tổng hợp Đa mô hình (Ensemble &amp; Model Battle)</h2>
+                    <div class="math-block">
+                        $S_{\text{ML}}(x) = \sum_{m=1}^{M} w_m \cdot P_m(x \mid \text{Features}_{t})$
+                    </div>
+                    <p>Mỗi mô hình thành phần đóng góp một trọng số $w_m$ dựa trên độ ổn định lịch sử của nó. Thẻ <strong>Model Battle</strong> cho phép bạn xem mô hình nào đang dẫn đầu phong độ.</p>
+
+                    <h2>2. Đồng hồ Độ tin cậy &amp; Explainable AI</h2>
+                    <ul>
+                        <li><strong>Confidence Gauge:</strong> Đo mức độ đồng thuận giữa các mô hình cho kỳ quay sắp tới.</li>
+                        <li><strong>Explainable Dialog:</strong> Chạm vào từng con số để xem chi tiết lý do AI chấm điểm cao/thấp (ví dụ: đóng góp từ nhịp gan, Markov hay xu hướng gần).</li>
+                    </ul>
+                </div>
+
+                <div class="lang-en">
+                    <p>The <strong>ML Predict</strong> tab feeds engineered statistical features (rolling frequencies, omission pressure, Markov transitions, short-term momentum) into machine learning models to score every candidate ball.</p>
+
+                    <h2>1. Multi-Model Ensemble &amp; Model Battle</h2>
+                    <div class="math-block">
+                        $S_{\text{ML}}(x) = \sum_{m=1}^{M} w_m \cdot P_m(x \mid \text{Features}_{t})$
+                    </div>
+                    <p>Each model contributes a weight $w_m$ calibrated from historical stability. The <strong>Model Battle</strong> card shows which model currently leads in recent accuracy.</p>
+
+                    <h2>2. Confidence Gauge &amp; Explainable AI</h2>
+                    <ul>
+                        <li><strong>Confidence Gauge:</strong> Measures consensus strength across models for the upcoming draw.</li>
+                        <li><strong>Explainable Dialog:</strong> Tap any predicted number to inspect the exact feature contributions behind its score.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

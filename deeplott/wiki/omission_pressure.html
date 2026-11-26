@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Áp lực Gan - Deeplott Wiki" data-en="Omission Pressure - Deeplott Wiki">Áp lực Gan - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Áp Lực Gan (Omission Pressure)</h1>
+                <h1 class="lang-en">Omission Pressure</h1>
+                <p class="subtitle lang-vi">Chuẩn hóa mức độ "nén gan" của từng con số theo Z-Score và hàm Hazard</p>
+                <p class="subtitle lang-en">Standardized omission compression using Z-Score &amp; Hazard metrics</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p>Khác với việc chỉ đếm số kỳ gan thô, <strong>Áp lực Gan (Omission Pressure)</strong> chuẩn hóa thời gian vắng mặt hiện tại so với phân bố lịch sử của chính con số đó.</p>
+
+                    <h2>1. Công thức Z-Score Áp lực</h2>
+                    <div class="math-block">
+                        $Z_{\text{pressure}} = \frac{S_{\text{current}} - \mu_{\text{skip}}}{\sigma_{\text{skip}}}$
+                    </div>
+                    <p>Trong đó $S_{\text{current}}$ là số kỳ gan hiện tại, $\mu_{\text{skip}}$ là khoảng cách vắng mặt trung bình, và $\sigma_{\text{skip}}$ là độ lệch chuẩn của các khoảng gan trong quá khứ.</p>
+
+                    <div class="note-box">
+                        <h4><i class="fas fa-fire"></i> Khi nào Áp lực ở mức Cao?</h4>
+                        <p>Khi $Z_{\text{pressure}} \ge 1.5$ hoặc tỷ lệ $S_{\text{current}} / S_{\text{max}}$ tiến sát ngưỡng $1.0$, con số đang chịu mức nén thống kê cao và được xếp hạng ưu tiên trên bảng Áp lực Gan.</p>
+                    </div>
+                </div>
+
+                <div class="lang-en">
+                    <p>Rather than looking only at raw skip counts, <strong>Omission Pressure</strong> normalizes a number's current absence against its own historical skip distribution.</p>
+
+                    <h2>1. Pressure Z-Score Formula</h2>
+                    <div class="math-block">
+                        $Z_{\text{pressure}} = \frac{S_{\text{current}} - \mu_{\text{skip}}}{\sigma_{\text{skip}}}$
+                    </div>
+                    <p>Where $S_{\text{current}}$ is the current skip, $\mu_{\text{skip}}$ is the mean historical skip, and $\sigma_{\text{skip}}$ is the standard deviation of past skips.</p>
+
+                    <div class="note-box">
+                        <h4><i class="fas fa-fire"></i> High-Pressure Thresholds</h4>
+                        <p>When $Z_{\text{pressure}} \ge 1.5$ or $S_{\text{current}} / S_{\text{max}}$ approaches $1.0$, the number is under high statistical compression and surfaces at the top of the Omission Pressure board.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

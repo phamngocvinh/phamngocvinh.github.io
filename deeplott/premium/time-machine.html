@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Cỗ máy thời gian - Premium Wiki" data-en="Time Machine - Premium Wiki">Cỗ máy thời gian - Premium Wiki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="main-wrapper">
+        <header>
+            <button class="menu-toggle"><i class="ph ph-list"></i></button>
+            <div class="premium-badge">Time Machine</div>
+        </header>
+
+        <section class="detail-header">
+            <h1 data-text="Features.TimeMachine"></h1>
+            <p class="hero-text lang-vi">Kiểm chứng công bằng tuyệt đối: tua ngược dữ liệu về một ngày quá khứ và xem các mô hình dự đoán ra sao trước khi biết kết quả.</p>
+            <p class="hero-text lang-en">Zero-leakage validation: rewind the app to a historical cutoff date and test how each model performed before the draw happened.</p>
+        </section>
+
+        <div class="glass-card">
+            <h2 class="section-title lang-vi">Quy trình Walk-Forward</h2>
+            <h2 class="section-title lang-en">Walk-Forward Verification</h2>
+            <div class="mockup-box">
+                <div class="mockup-stat">
+                    <i class="ph ph-calendar-x"></i>
+                    <strong class="lang-vi">1. Chọn mốc thời gian</strong>
+                    <strong class="lang-en">1. Pick Cutoff Date</strong>
+                    <span class="lang-vi">Ẩn toàn bộ kỳ quay sau mốc đã chọn</span>
+                    <span class="lang-en">Hides all draws after your cutoff</span>
+                </div>
+                <div class="mockup-stat">
+                    <i class="ph ph-cpu"></i>
+                    <strong class="lang-vi">2. Chạy lại Mô hình</strong>
+                    <strong class="lang-en">2. Re-run Analytics</strong>
+                    <span class="lang-vi">Toàn bộ biểu đồ &amp; gợi ý tính lại từ mốc đó</span>
+                    <span class="lang-en">All charts &amp; picks recompute as of that day</span>
+                </div>
+                <div class="mockup-stat">
+                    <i class="ph ph-check-circle"></i>
+                    <strong class="lang-vi">3. Đối chiếu Kết quả</strong>
+                    <strong class="lang-en">3. Compare Actual Draw</strong>
+                    <span class="lang-vi">Kiểm tra độ khớp với kỳ mở thưởng thật</span>
+                    <span class="lang-en">Verify hits against the real next draw</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="shared.js"></script>
+</body>
+</html>

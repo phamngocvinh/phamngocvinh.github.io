@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>K-Nearest Neighbors (KNN) - Deeplott Wiki</title>
+    <title data-vi="K-Nearest Neighbors (KNN) - Deeplott Wiki" data-en="K-Nearest Neighbors (KNN) - Deeplott Wiki">K-Nearest Neighbors (KNN) - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,43 +12,54 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Thuật toán K-Nearest Neighbors (KNN)</h1>
-                <p class="subtitle">Tìm kiếm các kỳ quay tương đồng trong quá khứ</p>
+                <h1 class="lang-vi">Thuật toán K-Nearest Neighbors (KNN)</h1>
+                <h1 class="lang-en">K-Nearest Neighbors (KNN)</h1>
+                <p class="subtitle lang-vi">Tìm kiếm các kỳ quay có hình thái tương đồng nhất trong lịch sử</p>
+                <p class="subtitle lang-en">Searching for the most structurally similar historical draws</p>
             </div>
             <div class="content-body">
-                <h2>1. K-Nearest Neighbors là gì?</h2>
-                <p><i class="fas fa-brain"></i> <strong>K-Nearest Neighbors (KNN)</strong> hay "K-Láng giềng gần nhất" là một thuật toán cốt lõi trong Trí tuệ nhân tạo (Machine Learning). Ý tưởng của KNN rất đơn giản: <em>"Gần mực thì đen, gần đèn thì rạng"</em>. Nếu một dữ liệu mới có các đặc điểm rất giống với một nhóm dữ liệu cũ, thì khả năng cao nó sẽ có kết quả tương tự nhóm đó.</p>
+                <div class="lang-vi">
+                    <h2>1. KNN là gì?</h2>
+                    <p><i class="fas fa-brain"></i> <strong>K-Nearest Neighbors (KNN)</strong> xem mỗi kỳ quay như một vector $N$-chiều. Thuật toán quét toàn bộ lịch sử để tìm $K$ kỳ quay có cấu trúc gần giống nhất với kỳ quay hiện tại.</p>
 
-                <p>Trong Deeplott, thay vì coi kết quả xổ số là các "con số" đơn thuần, chúng ta coi 1 kỳ quay là <strong>1 điểm trong không gian N-chiều</strong> (với N là số lượng bóng rút ra, ví dụ N=6). Thuật toán KNN sẽ tìm kiếm trong toàn bộ lịch sử để lấy ra $K$ kỳ quay có "khoảng cách" gần nhất với kỳ quay hiện tại.</p>
+                    <h2>2. Khoảng cách Euclid (Euclidean Distance)</h2>
+                    <div class="math-block">
+                        $D(A, B) = \sqrt{(a_1 - b_1)^2 + (a_2 - b_2)^2 + \dots + (a_n - b_n)^2}$
+                    </div>
+                    <p>Khoảng cách $D$ càng nhỏ, hai kỳ quay càng giống nhau về vị trí phân bố từng bóng.</p>
 
-                <h2>2. Khoảng cách giữa 2 kỳ quay tính như thế nào?</h2>
-                <p>Để đo độ "giống nhau" giữa 2 kỳ quay, máy tính sử dụng <strong>Khoảng cách Euclid (Euclidean Distance)</strong> - phiên bản mở rộng của định lý Pytago trong không gian đa chiều.</p>
-                
-                <div class="math-block">
-                    $D(A, B) = \sqrt{(a_1 - b_1)^2 + (a_2 - b_2)^2 + ... + (a_n - b_n)^2}$
-                </div>
-                
-                <p>Trong đó:<br>
-                - $A$ là dãy số của kỳ quay hiện tại $(a_1, a_2, ..., a_6)$.<br>
-                - $B$ là dãy số của một kỳ quay trong lịch sử $(b_1, b_2, ..., b_6)$.<br>
-                - Khoảng cách $D$ càng NHỎ, nghĩa là 2 kỳ quay càng GIỐNG NHAU.</p>
+                    <div class="example-box">
+                        <h4><i class="fas fa-search"></i> Ví dụ minh họa</h4>
+                        <p>Với 3 số: Kỳ A $(05, 10, 15)$ và Kỳ B $(06, 09, 14)$ có khoảng cách:<br>
+                        $D = \sqrt{(5-6)^2 + (10-9)^2 + (15-14)^2} = \sqrt{3} \approx 1.73$.</p>
+                    </div>
 
-                <div class="example-box">
-                    <h4><i class="fas fa-search"></i> Ví dụ tính khoảng cách</h4>
-                    <p>Giả sử ta xét hệ thống chỉ có 3 con số cho dễ hiểu:<br>
-                    - Kỳ hôm nay A: <strong>05, 10, 15</strong><br>
-                    - Kỳ quá khứ B: <strong>06, 09, 14</strong></p>
-                    <p>Tính khoảng cách:<br>
-                    $D = \sqrt{(5 - 6)^2 + (10 - 9)^2 + (15 - 14)^2}$<br>
-                    $D = \sqrt{(-1)^2 + (1)^2 + (1)^2} = \sqrt{1 + 1 + 1} = \sqrt{3} \approx 1.73$</p>
-                    <p>Máy tính sẽ lặp lại phép tính này với <strong>HÀNG NGÀN</strong> kỳ quay trong lịch sử chỉ trong chớp mắt, sắp xếp lại và trả về cho bạn top 10 (nếu K=10) kỳ quay có điểm $D$ nhỏ nhất.</p>
+                    <h2>3. Trích xuất tín hiệu kỳ kế tiếp</h2>
+                    <div class="note-box">
+                        <p>Sau khi tìm ra $K$ kỳ quay "láng giềng" giống nhất, Deeplott kiểm tra xem <strong>kỳ ngay sau mỗi láng giềng đó đã nổ những số nào</strong>, từ đó tổng hợp danh sách các con số tiềm năng.</p>
+                    </div>
                 </div>
 
-                <h2>3. Ứng dụng thực tế</h2>
-                <div class="note-box">
-                    <h4><i class="fas fa-magic"></i> Dự đoán kỳ tiếp theo?</h4>
-                    <p>Sau khi tìm được K "láng giềng", ứng dụng sẽ xem xét: <strong>Ở các láng giềng này, con số nào đã xuất hiện NGAY SAU ĐÓ (trong kỳ tiếp theo của chúng)?</strong></p>
-                    <p>Bằng cách thống kê lại tần suất các con số xuất hiện ngay sau nhóm láng giềng này, hệ thống sẽ đề xuất cho bạn những con số tiềm năng cho kỳ quay ngày mai dựa trên mô hình "Lặp lại quá khứ". Mặc dù không đảm bảo 100%, nhưng đây là một phương pháp tìm kiếm pattern cực kỳ mạnh mẽ của AI.</p>
+                <div class="lang-en">
+                    <h2>1. What Is KNN?</h2>
+                    <p><i class="fas fa-brain"></i> <strong>K-Nearest Neighbors (KNN)</strong> treats each draw as an $N$-dimensional vector and scans the entire history to find the $K$ past draws most similar to the latest draw.</p>
+
+                    <h2>2. Euclidean Distance</h2>
+                    <div class="math-block">
+                        $D(A, B) = \sqrt{(a_1 - b_1)^2 + (a_2 - b_2)^2 + \dots + (a_n - b_n)^2}$
+                    </div>
+                    <p>A smaller distance $D$ indicates a closer positional match between two draws.</p>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-search"></i> Quick Example</h4>
+                        <p>For 3-number vectors A $(05, 10, 15)$ and B $(06, 09, 14)$:<br>
+                        $D = \sqrt{(5-6)^2 + (10-9)^2 + (15-14)^2} = \sqrt{3} \approx 1.73$.</p>
+                    </div>
+
+                    <h2>3. Next-Draw Signal Extraction</h2>
+                    <div class="note-box">
+                        <p>Once the $K$ nearest historical neighbors are found, Deeplott inspects <strong>what numbers appeared in the draw immediately following each neighbor</strong> and aggregates the strongest candidates.</p>
+                    </div>
                 </div>
             </div>
         </main>

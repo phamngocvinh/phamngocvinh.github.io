@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Chiến lược Anti-Keno - Deeplott Wiki" data-en="Anti-Keno Strategy - Deeplott Wiki">Chiến lược Anti-Keno - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Chiến Lược Anti-Keno</h1>
+                <h1 class="lang-en">Anti-Keno Strategy</h1>
+                <p class="subtitle lang-vi">Phân tích xác suất "không trúng số nào" (0-Hit) đặc thù cho Vietlott Keno</p>
+                <p class="subtitle lang-en">0-Hit / anti-selection probability analytics designed for Vietlott Keno</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p>Trong <strong>Keno</strong> (chọn từ 01–80, mỗi kỳ quay rút 20 số), có những bậc chơi (như Bậc 8, 9, 10) trả thưởng ngay cả khi bạn <strong>không trúng bất kỳ số nào (0/10)</strong>! Tab <strong>Anti-Keno</strong> tập trung tìm những con số "lạnh" hoặc đang có xác suất vắng mặt cao nhất.</p>
+
+                    <h2>1. Xác suất Trúng 0 số ở Keno Bậc $k$</h2>
+                    <div class="math-block">
+                        $P(0 \text{ hit}) = \frac{C(80 - k, 20)}{C(80, 20)}$
+                    </div>
+                    <p>Với Keno Bậc 10 ($k=10$), xác suất tự nhiên để cả 10 số bạn chọn đều <strong>không về</strong> là $\frac{C(70, 20)}{C(80, 20)} \approx 4.58\%$ (khoảng 1 lần mỗi 22 kỳ).</p>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-shield-halved"></i> Tư duy ngược</h4>
+                        <p>Thay vì săn số nóng, Anti-Keno lọc ra các con số đang có tần suất thấp kéo dài hoặc vừa kết thúc nhịp nóng ngắn hạn để tối ưu hóa bộ số né kỳ quay.</p>
+                    </div>
+                </div>
+
+                <div class="lang-en">
+                    <p>In <strong>Keno</strong> (pool 01–80, 20 balls drawn), higher tiers (Spots 8, 9, 10) award prizes even when you match <strong>zero numbers (0/10)</strong>! The <strong>Anti-Keno</strong> tab focuses on identifying the coldest numbers most likely to stay absent.</p>
+
+                    <h2>1. 0-Hit Probability for Spot-$k$ Keno</h2>
+                    <div class="math-block">
+                        $P(0 \text{ hit}) = \frac{C(80 - k, 20)}{C(80, 20)}$
+                    </div>
+                    <p>For Spot-10 Keno ($k=10$), the baseline probability that all 10 selected numbers miss is $\frac{C(70, 20)}{C(80, 20)} \approx 4.58\%$ (roughly 1 in 22 draws).</p>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-shield-halved"></i> Reverse Selection</h4>
+                        <p>Instead of chasing hot balls, Anti-Keno surfaces numbers in prolonged cold phases or post-peak cooldowns to build 0-hit candidates.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

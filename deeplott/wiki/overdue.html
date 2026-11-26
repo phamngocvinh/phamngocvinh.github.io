@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phân tích Gan (Overdue) - Deeplott Wiki</title>
+    <title data-vi="Phân tích Gan (Overdue) - Deeplott Wiki" data-en="Overdue Analysis - Deeplott Wiki">Phân tích Gan (Overdue) - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,45 +12,88 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Phân tích Gan (Overdue)</h1>
-                <p class="subtitle">Đo lường thời gian "lặn" của các con số</p>
+                <h1 class="lang-vi">Phân tích Gan (Overdue)</h1>
+                <h1 class="lang-en">Overdue &amp; Skip Analysis</h1>
+                <p class="subtitle lang-vi">Đo lường thời gian "lặn" và nhịp hồi quy của các con số</p>
+                <p class="subtitle lang-en">Measuring absence duration and return rhythm of numbers</p>
             </div>
             <div class="content-body">
-                <p>Trong xổ số, "Gan" là thuật ngữ chỉ một con số không xuất hiện trong một khoảng thời gian dài. Phân tích Gan giúp bạn nhận diện những con số sắp đến thời điểm "nổ" hoặc những số đang rơi vào chu kỳ ngủ đông.</p>
+                <div class="lang-vi">
+                    <p>Trong xổ số, "Gan" là thuật ngữ chỉ một con số không xuất hiện trong nhiều kỳ quay liên tiếp. Phân tích Gan giúp bạn nhận diện những con số đang tích lũy độ trễ thống kê hoặc rơi vào chu kỳ ngủ đông.</p>
 
-                <h2>1. Gan hiện tại (Current Skip)</h2>
-                <p><i class="fas fa-hourglass-start"></i> Là số kỳ liên tiếp tính từ kỳ quay gần nhất mà con số đó chưa xuất hiện lại.</p>
-                <div class="math-block">
-                    $S_{current} = \text{Số kỳ tính từ lần xuất hiện cuối cùng}$
+                    <h2>1. Gan hiện tại (Current Skip)</h2>
+                    <p><i class="fas fa-hourglass-start"></i> Số kỳ liên tiếp tính từ lần xuất hiện gần nhất đến hiện tại mà con số đó chưa về lại.</p>
+                    <div class="math-block">
+                        $S_{current} = \text{Số kỳ tính từ lần xuất hiện cuối cùng}$
+                    </div>
+
+                    <h2>2. Gan cực đại (Max Skip)</h2>
+                    <p><i class="fas fa-history"></i> Khoảng thời gian (số kỳ) dài nhất mà con số đó từng "lặn" trong toàn bộ lịch sử dữ liệu đang xét.</p>
+                    
+                    <div class="example-box">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Cảnh báo Cực đại Gan</h4>
+                        <p>Khi <strong>Gan hiện tại</strong> tiến sát hoặc vượt qua <strong>Gan cực đại</strong> lịch sử, con số đó được xem là chạm ngưỡng "Cực đại gan" — cơ sở quan trọng để theo dõi cùng chỉ số <strong>Áp lực Gan (Omission Pressure)</strong>.</p>
+                    </div>
+
+                    <h2>3. Nhịp trung bình (Number Rhythm)</h2>
+                    <p><i class="fas fa-heartbeat"></i> Khoảng cách trung bình giữa các lần xuất hiện của một con số.</p>
+                    <div class="math-block">
+                        $R = \frac{\sum (\text{Khoảng cách giữa các lần xuất hiện})}{\text{Số lần xuất hiện} - 1}$
+                    </div>
+
+                    <h2>4. Chỉ số Gan (Overdue Index)</h2>
+                    <p><i class="fas fa-tachometer-alt"></i> So sánh mức độ "đói" hiện tại của con số với nhịp xuất hiện bình thường của chính nó.</p>
+                    <div class="math-block">
+                        $I_{overdue} = \frac{\text{Gan hiện tại}}{\text{Nhịp}}$
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4><i class="fas fa-lightbulb"></i> Cách đọc chỉ số</h4>
+                        <ul>
+                            <li><strong>$I &lt; 1.0$:</strong> Con số vẫn đang trong chu kỳ bình thường.</li>
+                            <li><strong>$I &gt; 1.0$:</strong> Con số đang gan lâu hơn mức trung bình.</li>
+                            <li><strong>$I &gt; 2.0$:</strong> Con số đang ở trạng thái khan hiếm cao, áp lực hồi quy tăng mạnh.</li>
+                        </ul>
+                    </div>
                 </div>
 
-                <h2>2. Gan cực đại (Max Skip)</h2>
-                <p><i class="fas fa-history"></i> Là khoảng thời gian (số kỳ) dài nhất mà con số đó từng "lặn" trong suốt lịch sử dữ liệu được phân tích.</p>
-                
-                <div class="example-box">
-                    <h4><i class="fas fa-exclamation-triangle"></i> Cảnh báo Gan</h4>
-                    <p>Khi <strong>Gan hiện tại</strong> tiến sát hoặc vượt qua <strong>Gan cực đại</strong>, con số đó được coi là "Cực đại gan". Đây là thời điểm xác suất con số này xuất hiện lại là rất cao.</p>
-                </div>
+                <div class="lang-en">
+                    <p>In lottery analytics, "Overdue" (Skip) measures how many consecutive draws a number has been absent. Skip analysis helps identify numbers building statistical delay or entering a long dormant cycle.</p>
 
-                <h2>3. Nhịp (Number Rhythm)</h2>
-                <p><i class="fas fa-heartbeat"></i> Nhịp là khoảng cách trung bình giữa các lần xuất hiện của một con số.</p>
-                <div class="math-block">
-                    $R = \frac{\sum (\text{Khoảng cách giữa các lần xuất hiện})}{\text{Số lần xuất hiện} - 1}$
-                </div>
+                    <h2>1. Current Skip</h2>
+                    <p><i class="fas fa-hourglass-start"></i> The number of consecutive draws since a number's most recent appearance.</p>
+                    <div class="math-block">
+                        $S_{current} = \text{Draws elapsed since last appearance}$
+                    </div>
 
-                <h2>4. Chỉ số Gan (Overdue Index)</h2>
-                <p><i class="fas fa-tachometer-alt"></i> Đây là chỉ số độc quyền của Deeplott, so sánh mức độ "đói" của con số so với nhịp sinh học bình thường của nó.</p>
-                <div class="math-block">
-                    $I_{overdue} = \frac{\text{Gan hiện tại}}{\text{Nhịp}}$
-                </div>
-                
-                <div class="example-box">
-                    <h4><i class="fas fa-lightbulb"></i> Cách đọc chỉ số</h4>
-                    <ul>
-                        <li><strong>$I < 1.0$:</strong> Con số vẫn đang trong chu kỳ bình thường.</li>
-                        <li><strong>$I > 1.0$:</strong> Con số đang "gan" lâu hơn trung bình.</li>
-                        <li><strong>$I > 2.0$:</strong> Con số đang ở trạng thái cực kỳ khan hiếm, xác suất về đang tăng rất mạnh.</li>
-                    </ul>
+                    <h2>2. Max Skip</h2>
+                    <p><i class="fas fa-history"></i> The longest absence streak that number has ever recorded in the analyzed historical window.</p>
+                    
+                    <div class="example-box">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Max Skip Alert</h4>
+                        <p>When <strong>Current Skip</strong> approaches or exceeds its historical <strong>Max Skip</strong>, the number is flagged near peak overdue — best evaluated alongside <strong>Omission Pressure</strong>.</p>
+                    </div>
+
+                    <h2>3. Number Rhythm</h2>
+                    <p><i class="fas fa-heartbeat"></i> The average gap (in draws) between consecutive appearances of a number.</p>
+                    <div class="math-block">
+                        $R = \frac{\sum (\text{Gaps between appearances})}{\text{Total appearances} - 1}$
+                    </div>
+
+                    <h2>4. Overdue Index</h2>
+                    <p><i class="fas fa-tachometer-alt"></i> Compares a number's current absence against its own normal appearance rhythm.</p>
+                    <div class="math-block">
+                        $I_{overdue} = \frac{\text{Current Skip}}{\text{Rhythm}}$
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4><i class="fas fa-lightbulb"></i> How to Interpret</h4>
+                        <ul>
+                            <li><strong>$I &lt; 1.0$:</strong> Within its normal appearance cycle.</li>
+                            <li><strong>$I &gt; 1.0$:</strong> Overdue longer than its historical average.</li>
+                            <li><strong>$I &gt; 2.0$:</strong> Highly overdue; strong statistical reversion pressure.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </main>

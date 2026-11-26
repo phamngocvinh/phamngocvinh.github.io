@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Số theo sau - Deeplott Wiki" data-en="Follow Numbers - Deeplott Wiki">Số theo sau - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Phân tích Số Theo Sau (Follow Numbers)</h1>
+                <h1 class="lang-en">Follow Numbers Analysis</h1>
+                <p class="subtitle lang-vi">Xác suất số B xuất hiện ở kỳ tiếp theo ngay sau khi số A vừa về</p>
+                <p class="subtitle lang-en">Conditional likelihood of number B appearing immediately after number A</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p>Tab <strong>Số theo sau</strong> tính toán ma trận chuyển tiếp bước 1 ($t \to t+1$) dựa trực tiếp trên các con số vừa xuất hiện ở kỳ quay gần nhất.</p>
+
+                    <h2>1. Công thức Xác suất &amp; Độ nâng (Lift)</h2>
+                    <div class="math-block">
+                        $P(B_{t+1} \mid A_t) = \frac{\text{Count}(A_t \to B_{t+1})}{\text{Count}(A_t)}, \quad \text{Lift} = \frac{P(B_{t+1} \mid A_t)}{P(B)}$
+                    </div>
+                    <p>Khi $\text{Lift} &gt; 1.0$, số $B$ có xu hướng xuất hiện ngay sau số $A$ nhiều hơn mức ngẫu nhiên thông thường.</p>
+
+                    <div class="note-box">
+                        <h4><i class="fas fa-layer-group"></i> Tổng hợp đa mỏ neo</h4>
+                        <p>Thay vì chỉ nhìn một số đơn lẻ, Deeplott cộng dồn tín hiệu dẫn-theo từ toàn bộ 5 hoặc 6 số của kỳ vừa rồi để xếp hạng những ứng viên "theo sau" sáng giá nhất cho kỳ kế tiếp.</p>
+                    </div>
+                </div>
+
+                <div class="lang-en">
+                    <p>The <strong>Follow Numbers</strong> tab computes a 1-step transition matrix ($t \to t+1$) anchored directly to the numbers drawn in the latest result.</p>
+
+                    <h2>1. Conditional Probability &amp; Lift</h2>
+                    <div class="math-block">
+                        $P(B_{t+1} \mid A_t) = \frac{\text{Count}(A_t \to B_{t+1})}{\text{Count}(A_t)}, \quad \text{Lift} = \frac{P(B_{t+1} \mid A_t)}{P(B)}$
+                    </div>
+                    <p>When $\text{Lift} &gt; 1.0$, number $B$ tends to follow number $A$ more frequently than baseline random chance.</p>
+
+                    <div class="note-box">
+                        <h4><i class="fas fa-layer-group"></i> Multi-Anchor Aggregation</h4>
+                        <p>Instead of checking a single anchor ball, Deeplott aggregates follow signals across all 5 or 6 balls from the latest draw to rank top follow-up candidates.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

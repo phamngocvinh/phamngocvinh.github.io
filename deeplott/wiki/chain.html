@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chuỗi Dẫn-Theo - Deeplott Wiki</title>
+    <title data-vi="Chuỗi Dẫn-Theo - Deeplott Wiki" data-en="Lead-Follow Chain - Deeplott Wiki">Chuỗi Dẫn-Theo - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,28 +12,51 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Phân tích Chuỗi Dẫn-Theo</h1>
-                <p class="subtitle">Mối liên hệ thời gian giữa các kỳ quay liên tiếp</p>
+                <h1 class="lang-vi">Phân tích Chuỗi Dẫn-Theo</h1>
+                <h1 class="lang-en">Lead-Follow Chain Analysis</h1>
+                <p class="subtitle lang-vi">Mối liên hệ tuần tự giữa hai kỳ quay liên tiếp</p>
+                <p class="subtitle lang-en">Sequential transition links between consecutive draws</p>
             </div>
             <div class="content-body">
-                <p><i class="fas fa-link"></i> Phân tích chuỗi (Chain Analysis) xem xét mối quan hệ "Nhân - Quả" về mặt thời gian: Nếu kỳ trước ra số A, thì kỳ sau thường ra số gì?</p>
+                <div class="lang-vi">
+                    <p><i class="fas fa-link"></i> Phân tích chuỗi (Chain Analysis) xem xét mối liên hệ tuần tự theo thời gian: Nếu kỳ trước có số $A$, thì kỳ kế tiếp thường kéo theo số $B$ nào?</p>
 
-                <h2>1. Xác suất Dẫn-Theo (Lead-Follow Probability)</h2>
-                <p>Chúng ta tính toán xác suất có điều kiện: $P(B_{kỳ này} | A_{kỳ trước})$. Nghĩa là xác suất số B xuất hiện hôm nay khi biết hôm qua đã ra số A.</p>
-                
-                <div class="math-block">
-                    $P(B|A) = \frac{\text{Số lần B ra ngay sau A}}{\text{Tổng số lần A xuất hiện}}$
+                    <h2>1. Xác suất Dẫn-Theo (Lead-Follow Probability)</h2>
+                    <p>Ta tính xác suất có điều kiện $P(B_{t+1} \mid A_t)$ — xác suất số $B$ xuất hiện ở kỳ sau khi biết kỳ trước đã về số $A$.</p>
+                    
+                    <div class="math-block">
+                        $P(B \mid A) = \frac{\text{Số lần } B \text{ ra ở kỳ ngay sau } A}{\text{Tổng số lần } A \text{ xuất hiện}}$
+                    </div>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-project-diagram"></i> Ví dụ chuỗi</h4>
+                        <p>Giả sử số <strong>12</strong> đã xuất hiện 100 lần. Trong 100 lần đó, có 15 lần số <strong>45</strong> xuất hiện ở kỳ kế tiếp $\Rightarrow$ Xác suất <strong>12 dẫn 45</strong> là <strong>15%</strong>.</p>
+                        <p>Trong app, mục <strong>Số theo sau (Follow Numbers)</strong> trực quan hóa mạng lưới này ngay từ kết quả kỳ quay gần nhất.</p>
+                    </div>
+
+                    <h2>2. Ứng dụng với Số Đặc Biệt (Lotto 5/35)</h2>
+                    <p>Với Lotto 5/35, chuỗi dẫn-theo còn được tính riêng cho quả bóng đặc biệt (từ 01–12). Do không gian mẫu nhỏ, các nhịp chuyển tiếp thường dễ quan sát hơn.</p>
                 </div>
 
-                <div class="example-box">
-                    <h4><i class="fas fa-project-diagram"></i> Ví dụ chuỗi</h4>
-                    <p>Giả sử số <strong>12</strong> đã xuất hiện 100 lần trong lịch sử. Trong 100 lần đó, có 15 lần số <strong>45</strong> xuất hiện ngay ở kỳ kế tiếp.<br>
-                    => Xác suất <strong>12 dẫn 45</strong> là <strong>15%</strong>.</p>
-                    <p>Trong Deeplott, chúng tôi hiển thị những "người theo sau" tiềm năng nhất cho bộ số của kỳ quay gần nhất để bạn có gợi ý cho kỳ quay tiếp theo.</p>
-                </div>
+                <div class="lang-en">
+                    <p><i class="fas fa-link"></i> Chain analysis examines sequential relationships across consecutive draws: if number $A$ appeared in draw $t$, which number $B$ tends to follow in draw $t+1$?</p>
 
-                <h2>2. Ứng dụng với Số Đặc Biệt (Lotto 5/35)</h2>
-                <p>Với các loại hình có số đặc biệt, chuỗi dẫn-theo còn được tính riêng cho quả bóng này. Do tập số đặc biệt nhỏ (ví dụ 1-10), các chuỗi lặp lại thường rõ ràng và dễ nhận thấy hơn.</p>
+                    <h2>1. Lead-Follow Probability</h2>
+                    <p>We compute the conditional probability $P(B_{t+1} \mid A_t)$ — the likelihood that $B$ appears in the next draw given $A$ appeared in the current draw.</p>
+                    
+                    <div class="math-block">
+                        $P(B \mid A) = \frac{\text{Times } B \text{ appears immediately after } A}{\text{Total appearances of } A}$
+                    </div>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-project-diagram"></i> Chain Example</h4>
+                        <p>Suppose <strong>12</strong> appeared 100 times in history, and <strong>45</strong> followed in the very next draw 15 times $\Rightarrow$ The lead-follow probability <strong>12 $\rightarrow$ 45</strong> is <strong>15%</strong>.</p>
+                        <p>In the app, the <strong>Follow Numbers</strong> tab visualizes these transitions directly from the latest draw.</p>
+                    </div>
+
+                    <h2>2. Application to Special Numbers (Lotto 5/35)</h2>
+                    <p>For Lotto 5/35, lead-follow chains are also tracked separately for the Special Ball (01–12), where the smaller sample space makes transition patterns easier to spot.</p>
+                </div>
             </div>
         </main>
     </div>

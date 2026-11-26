@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phân Tích Số Đặc Biệt - Deeplott Wiki</title>
+    <title data-vi="Phân Tích Số Đặc Biệt - Deeplott Wiki" data-en="Special Number Analysis - Deeplott Wiki">Phân Tích Số Đặc Biệt - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,33 +12,52 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Phân Tích Số Đặc Biệt</h1>
-                <p class="subtitle">Đặc thù của quả bóng thứ n (Ví dụ: Lotto 5/35)</p>
+                <h1 class="lang-vi">Phân Tích Số Đặc Biệt</h1>
+                <h1 class="lang-en">Special Number Analysis</h1>
+                <p class="subtitle lang-vi">Đặc thù lồng cầu riêng cho Lotto 5/35 (01–12) &amp; Số phụ Power 6/55</p>
+                <p class="subtitle lang-en">Independent ball-pool analytics for Lotto 5/35 (01–12) &amp; Power 6/55 Bonus</p>
             </div>
             <div class="content-body">
-                <h2>1. Quả Bóng Đặc Biệt Khác Gì Bóng Thường?</h2>
-                <p><i class="fas fa-star"></i> Trong một số loại hình xổ số (như Lotto 5/35, Mega Millions, Powerball), có một quả bóng được bốc ra từ một lồng cầu khác biệt hoàn toàn hoặc được quy định là "Số Đặc Biệt" (Special Number).</p>
+                <div class="lang-vi">
+                    <h2>1. Quả bóng Đặc biệt khác gì bóng thường?</h2>
+                    <p><i class="fas fa-star"></i> Trong <strong>Lotto 5/35</strong>, sau 5 số chính (01–35), có thêm 1 <strong>Số Đặc Biệt</strong> được quay từ lồng cầu riêng (01–12). Tương tự, <strong>Power 6/55</strong> có quả bóng thứ 7 (Wildcard) quyết định giải Jackpot 2.</p>
+                    <ul>
+                        <li>Không ảnh hưởng đến thứ tự sắp xếp của bộ số chính.</li>
+                        <li>Sở hữu <strong>tập dữ liệu xác suất hoàn toàn độc lập</strong> (trong Lotto 5/35).</li>
+                        <li>Quyết định trực tiếp hạng giải Độc Đắc / Jackpot 2.</li>
+                    </ul>
 
-                <p>Đặc tính của số đặc biệt:</p>
-                <ul>
-                    <li>Không ảnh hưởng đến việc sắp xếp thứ tự của các quả bóng "thường".</li>
-                    <li>Sở hữu <strong>tập dữ liệu xác suất hoàn toàn độc lập</strong>.</li>
-                    <li>Thường quyết định hạng giải cao nhất (Giải Đặc Biệt).</li>
-                </ul>
+                    <h2>2. Thống kê Độc lập</h2>
+                    <p>Toán học yêu cầu <strong>cô lập dữ liệu</strong>: không thể gộp tần suất bóng đặc biệt chung với bóng thường.</p>
+                    <div class="math-block">
+                        $P(\text{Jackpot}) = P(\text{Trúng bộ số chính}) \times P(\text{Trúng số đặc biệt})$
+                    </div>
 
-                <h2>2. Thống Kê Độc Lập</h2>
-                <p>Toán học đằng sau số đặc biệt thực chất không khác biệt, nhưng nó yêu cầu sự <strong>cô lập dữ liệu</strong>. Ta không thể lấy số đặc biệt cộng dồn vào tần suất của các số thường được.</p>
-                
-                <div class="math-block">
-                    $P(\text{Trúng Giải Đặc Biệt}) = P(\text{Trúng các số thường}) \times P(\text{Trúng số đặc biệt})$
+                    <div class="example-box">
+                        <h4><i class="fas fa-chart-bar"></i> Chu kỳ Gan của Số Đặc Biệt</h4>
+                        <p>Do tập số đặc biệt nhỏ (ví dụ 12 bóng trong Lotto 5/35), chu kỳ xuất hiện trung bình là $12$ kỳ. Nếu một số đặc biệt đã gan 25–30 kỳ liên tiếp, độ lệch so với kỳ vọng MTBF trở nên rất đáng chú ý.</p>
+                    </div>
                 </div>
-                
-                <p>Vì lồng cầu đặc biệt thường nhỏ hơn (ví dụ chỉ có từ 1 đến 10), xác suất trúng số đặc biệt cao hơn, nhưng nó là điều kiện <strong>bắt buộc (AND)</strong> trong xác suất tổng hợp.</p>
 
-                <div class="example-box">
-                    <h4><i class="fas fa-chart-bar"></i> Chu kỳ Gan (Khoảng cách giữa các lần ra)</h4>
-                    <p>Vì tập dữ liệu của số đặc biệt nhỏ hơn (ví dụ 10 bóng), chu kỳ xuất hiện của chúng ngắn hơn. Ta có thể áp dụng <strong>Khoảng cách trung bình (Mean Time Between Failures - MTBF)</strong> để tính toán thời điểm "Chín Muồi".</p>
-                    <p>Ví dụ: Lồng cầu có 10 bóng. Trung bình mỗi bóng sẽ ra 1 lần sau 10 kỳ. Nếu quả bóng số "05" đã 25 kỳ liên tiếp chưa xuất hiện, nó đang rơi vào trạng thái "Max Gan" và xác suất nó nổ ở các kỳ sau đang tăng dần theo độ trễ thống kê (mặc dù mỗi lần quay độc lập xác suất vẫn là 1/10).</p>
+                <div class="lang-en">
+                    <h2>1. How Is the Special Ball Different?</h2>
+                    <p><i class="fas fa-star"></i> In <strong>Lotto 5/35</strong>, after 5 main numbers (01–35), 1 <strong>Special Number</strong> is drawn from a separate drum (01–12). Similarly, <strong>Power 6/55</strong> has a 7th bonus ball determining Jackpot 2.</p>
+                    <ul>
+                        <li>Does not affect the sorting or structure of the main number pool.</li>
+                        <li>Maintains a <strong>completely independent probability distribution</strong> (in Lotto 5/35).</li>
+                        <li>Directly gates the top Jackpot / Jackpot 2 prize tiers.</li>
+                    </ul>
+
+                    <h2>2. Isolated Statistics</h2>
+                    <p>Proper statistical modeling requires <strong>data isolation</strong>: special ball frequencies cannot be pooled with main ball frequencies.</p>
+                    <div class="math-block">
+                        $P(\text{Jackpot}) = P(\text{Match main numbers}) \times P(\text{Match special number})$
+                    </div>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-chart-bar"></i> Special Number Skip Cycle</h4>
+                        <p>Because the special pool is small (e.g., 12 balls in Lotto 5/35), the expected appearance cycle is 12 draws. A skip of 25–30 draws represents a strong deviation from its expected mean cycle.</p>
+                    </div>
                 </div>
             </div>
         </main>

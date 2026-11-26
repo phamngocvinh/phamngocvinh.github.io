@@ -398,3 +398,88 @@ h1 {
         max-width: 400px;
     }
 }
+
+/* Bilingual Support */
+html:not([data-lang="en"]) .lang-en {
+    display: none !important;
+}
+
+html[data-lang="en"] .lang-vi {
+    display: none !important;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+}
+
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: rgba(46, 52, 64, 0.75);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0.25rem;
+}
+
+.lang-btn {
+    background: transparent;
+    border: none;
+    color: var(--nord4);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+    color: var(--nord6);
+}
+
+.lang-btn.active {
+    background: rgba(136, 192, 208, 0.25);
+    color: var(--nord8);
+    border: 1px solid rgba(136, 192, 208, 0.4);
+}
+
+.mockup-box {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border-radius: 20px;
+    background: rgba(46, 52, 64, 0.6);
+    border: 1px solid rgba(136, 192, 208, 0.25);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.mockup-stat {
+    background: rgba(59, 66, 82, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.mockup-stat i {
+    font-size: 1.8rem;
+    color: var(--nord8);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.mockup-stat strong {
+    display: block;
+    color: var(--nord6);
+    margin-bottom: 0.25rem;
+}
+
+.mockup-stat span {
+    font-size: 0.85rem;
+    color: var(--nord4);
+}

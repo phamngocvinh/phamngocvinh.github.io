@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Điểm Hội tụ (Convergence) - Deeplott Wiki" data-en="Convergence - Deeplott Wiki">Điểm Hội tụ (Convergence) - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Điểm Hội Tụ (Convergence) <span class="badge-pro">PRO</span></h1>
+                <h1 class="lang-en">Convergence Scoring <span class="badge-pro">PRO</span></h1>
+                <p class="subtitle lang-vi">Tìm các con số được nhiều thuật toán độc lập cùng đồng thuận</p>
+                <p class="subtitle lang-en">Surfacing numbers agreed upon by multiple independent algorithms</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p>Mỗi thuật toán phân tích một khía cạnh khác nhau (tần suất, độ gan, Markov, KNN, Poisson, Chuỗi dẫn-theo...). Công cụ <strong>Hội tụ (Convergence)</strong> đóng vai trò như "hội đồng thẩm định" tổng hợp toàn bộ tín hiệu đó.</p>
+
+                    <h2>1. Nguyên lý Giao thoa Tín hiệu</h2>
+                    <div class="math-block">
+                        $\text{Convergence}(x) = \sum_{i=1}^{K} \mathbf{1}_{\{x \in \text{Top}_i\}} \times w_i$
+                    </div>
+                    <p>Một con số xuất hiện đồng thời trong Top đề xuất của 4–5 thuật toán khác nhau sẽ có <strong>Điểm Hội tụ</strong> cao hơn hẳn so với số chỉ nổi bật ở 1 thuật toán đơn lẻ.</p>
+                </div>
+
+                <div class="lang-en">
+                    <p>Each algorithm inspects a different statistical dimension (frequency, skip pressure, Markov, KNN, Poisson, Lead-Follow). <strong>Convergence</strong> acts as a meta-aggregator across all of them.</p>
+
+                    <h2>1. Signal Consensus Formula</h2>
+                    <div class="math-block">
+                        $\text{Convergence}(x) = \sum_{i=1}^{K} \mathbf{1}_{\{x \in \text{Top}_i\}} \times w_i$
+                    </div>
+                    <p>Numbers simultaneously endorsed by 4–5 independent models achieve a much higher <strong>Convergence Score</strong> than single-metric outliers.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

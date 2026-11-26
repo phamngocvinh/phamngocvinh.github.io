@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giới thiệu - Deeplott Wiki</title>
+    <title data-vi="Giới thiệu - Deeplott Wiki" data-en="Introduction - Deeplott Wiki">Giới thiệu - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,29 +12,57 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Toán Học Trong Deeplott</h1>
-                <p class="subtitle">Khám phá sức mạnh của xác suất thống kê phía sau những con số</p>
+                <h1 class="lang-vi">Toán Học Trong Deeplott</h1>
+                <h1 class="lang-en">Mathematics in Deeplott</h1>
+                <p class="subtitle lang-vi">Khám phá sức mạnh của xác suất thống kê &amp; AI phía sau những con số</p>
+                <p class="subtitle lang-en">Discover the power of probability, statistics &amp; AI behind the numbers</p>
             </div>
             <div class="content-body">
-                <p>Chào mừng bạn đến với <strong>Deeplott Wiki</strong>. Đây là nơi giải thích toàn bộ các thuật toán, công thức toán học và nguyên lý thống kê được sử dụng trong ứng dụng Deeplott để phân tích kết quả xổ số.</p>
-                
-                <h2>Mục đích của việc phân tích</h2>
-                <p>Nhiều người cho rằng xổ số là trò chơi hoàn toàn dựa vào sự may mắn. Tuy nhiên, nếu xét trên một tập dữ liệu lớn (hàng ngàn kỳ quay), các con số sẽ tuân theo các <strong>Quy luật Xác suất Thống kê</strong> nhất định.</p>
-                
-                <p>Deeplott <strong>không thể</strong> dự đoán chính xác 100% con số sẽ ra trong kỳ tới. Nhưng Deeplott <strong>có thể</strong> giúp bạn:</p>
-                <ul>
-                    <li>Loại bỏ những tổ hợp số có xác suất xuất hiện cực kỳ thấp (ví dụ: 01-02-03-04-05-06).</li>
-                    <li>Phát hiện ra các mẫu (pattern) đang có xu hướng lặp lại (chuỗi liên tiếp, khoảng cách).</li>
-                    <li>Đo lường mức độ "bất thường" của một kỳ quay bằng các công cụ toán học mạnh mẽ như Phân bố Poisson hay thuật toán K-Nearest Neighbors (KNN).</li>
-                </ul>
+                <div class="lang-vi">
+                    <p>Chào mừng bạn đến với <strong>Deeplott Wiki</strong>. Đây là tài liệu chính thức giải thích toàn bộ các thuật toán thống kê, mô hình xác suất, Machine Learning và công cụ phân tích được sử dụng trong ứng dụng Deeplott cho cả 4 loại hình: <strong>Mega 6/45</strong>, <strong>Power 6/55</strong>, <strong>Lotto 5/35</strong> và <strong>Keno</strong>.</p>
+                    
+                    <h2>Mục đích của việc phân tích</h2>
+                    <p>Nhiều người cho rằng xổ số là trò chơi hoàn toàn dựa vào sự may mắn. Tuy nhiên, nếu xét trên tập dữ liệu lịch sử lớn (hàng trăm đến hàng ngàn kỳ quay), các con số luôn thể hiện những <strong>Quy luật Phân phối &amp; Dao động Thống kê</strong> đặc trưng.</p>
+                    
+                    <p>Deeplott <strong>không thể</strong> dự đoán chính xác 100% con số sẽ ra trong kỳ tới. Nhưng Deeplott <strong>giúp bạn</strong>:</p>
+                    <ul>
+                        <li>Loại bỏ những tổ hợp số có xác suất xuất hiện cực kỳ thấp (ví dụ: 01-02-03-04-05-06 hoặc tổng quá lệch).</li>
+                        <li>Phát hiện các mẫu (pattern) đang có xu hướng lặp lại: chuỗi liên tiếp, số rơi, số dẫn-theo, luật kết hợp Apriori, chuỗi Markov.</li>
+                        <li>Đo lường mức độ "bất thường" và "nén gan" bằng Chi-Square, Entropy, Poisson, Áp lực Gan, K-Nearest Neighbors (KNN) và Machine Learning.</li>
+                        <li>Kiểm chứng chiến lược trên dữ liệu quá khứ bằng <strong>Backtest</strong> và <strong>Cỗ máy thời gian (Time Machine)</strong> trước khi lựa chọn bộ số.</li>
+                    </ul>
 
-                <div class="note-box">
-                    <h4><i class="fas fa-info-circle"></i> Dành cho tất cả mọi người</h4>
-                    <p>Bạn không cần phải là một nhà toán học để hiểu các khái niệm này. Wiki này được viết với ngôn ngữ đơn giản, trực quan và luôn đi kèm với ví dụ thực tế nhất để bất kỳ ai cũng có thể nắm bắt.</p>
+                    <div class="note-box">
+                        <h4><i class="fas fa-info-circle"></i> Dành cho tất cả mọi người</h4>
+                        <p>Bạn không cần phải là một nhà toán học để hiểu các khái niệm này. Wiki này được viết với ngôn ngữ đơn giản, trực quan và luôn đi kèm ví dụ thực tế để bất kỳ ai cũng có thể nắm bắt.</p>
+                    </div>
+
+                    <h2>Bắt đầu khám phá</h2>
+                    <p>Hãy chọn một chủ đề ở thanh menu bên trái (nhóm <strong>Phân tích</strong> hoặc <strong>Công cụ</strong>). Nếu bạn là người mới, hãy bắt đầu từ <strong>Phân tích Tổng quan</strong> và <strong>Phân tích Chuyên sâu (Deep Dive)</strong>.</p>
                 </div>
 
-                <h2>Bắt đầu khám phá</h2>
-                <p>Hãy chọn một chủ đề ở thanh menu bên trái để bắt đầu tìm hiểu. Nếu bạn là người mới, chúng tôi khuyên bạn nên bắt đầu bằng phần <strong>Phân tích Tổng quan</strong>.</p>
+                <div class="lang-en">
+                    <p>Welcome to <strong>Deeplott Wiki</strong>. This is the official knowledge base explaining all statistical algorithms, probability models, Machine Learning engines, and analytical tools used in Deeplott across all 4 supported games: <strong>Mega 6/45</strong>, <strong>Power 6/55</strong>, <strong>Lotto 5/35</strong>, and <strong>Keno</strong>.</p>
+                    
+                    <h2>Why Analyze Lottery Data?</h2>
+                    <p>Many people assume lotteries are purely blind luck. Yet over a large historical dataset (hundreds to thousands of draws), numbers consistently exhibit characteristic <strong>Statistical Distributions &amp; Fluctuation Patterns</strong>.</p>
+                    
+                    <p>Deeplott <strong>cannot</strong> predict future winning numbers with 100% certainty. Instead, Deeplott <strong>empowers you to</strong>:</p>
+                    <ul>
+                        <li>Filter out combinations with extremely low statistical likelihood (e.g., 01-02-03-04-05-06 or extreme sum outliers).</li>
+                        <li>Detect recurring structural patterns: consecutive runs, repeat numbers, lead-follow chains, Apriori association rules, and Markov transitions.</li>
+                        <li>Quantify draw anomalies and omission pressure using Chi-Square, Entropy, Poisson, Omission Pressure, K-Nearest Neighbors (KNN), and Machine Learning.</li>
+                        <li>Validate strategies against historical draws with <strong>Backtest</strong> and <strong>Time Machine</strong> before picking your tickets.</li>
+                    </ul>
+
+                    <div class="note-box">
+                        <h4><i class="fas fa-info-circle"></i> Built for Everyone</h4>
+                        <p>You do not need a math degree to understand these concepts. Every page is written in clear, intuitive language paired with concrete examples.</p>
+                    </div>
+
+                    <h2>Getting Started</h2>
+                    <p>Pick any topic from the left sidebar under <strong>Analytics</strong> or <strong>Tools</strong>. If you are new, we recommend starting with <strong>General Overview</strong> and <strong>Deep Dive</strong>.</p>
+                </div>
             </div>
         </main>
     </div>

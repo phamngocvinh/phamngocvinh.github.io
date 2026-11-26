@@ -1,99 +1,85 @@
 <!DOCTYPE html>
 <html lang="vi">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chu kỳ rỗng - Deeplott Wiki</title>
+    <title data-vi="Chu kỳ rỗng - Deeplott Wiki" data-en="Empty Cycle - Deeplott Wiki">Chu kỳ rỗng - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
     <div class="app-container">
         <aside class="sidebar glass-panel" id="sidebar-container"></aside>
-
+        
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Phân tích Chu kỳ rỗng (Empty Cycle)</h1>
-                <p class="subtitle">Đo lường "sức ép" xuất hiện của các nhóm số</p>
+                <h1 class="lang-vi">Phân tích Chu kỳ rỗng (Empty Cycle)</h1>
+                <h1 class="lang-en">Empty Cycle Analysis</h1>
+                <p class="subtitle lang-vi">Đo lường sức ép xuất hiện của cả một nhóm số (Đầu, Đuôi, Khoảng, Chẵn/Lẻ)</p>
+                <p class="subtitle lang-en">Measuring group-level omission pressure across prefixes, suffixes, ranges &amp; parity</p>
             </div>
             <div class="content-body">
-                <p>Nếu Lô Gan (Overdue) chỉ theo dõi <strong>từng con số lẻ</strong>, thì Chu kỳ rỗng (Empty Cycle) theo
-                    dõi sự vắng mặt của <strong>cả một nhóm số</strong>. Thuật toán này giúp chúng ta trả lời câu hỏi:
-                    <em>"Đã bao lâu rồi bảng kết quả không xuất hiện bất kỳ con số nào thuộc nhóm này?"</em></p>
+                <div class="lang-vi">
+                    <p>Nếu Gan (Overdue) theo dõi <strong>từng con số đơn lẻ</strong>, thì Chu kỳ rỗng (Empty Cycle) theo dõi sự vắng mặt của <strong>cả một nhóm số</strong> qua các kỳ quay (áp dụng cho Mega 6/45, Power 6/55, Lotto 5/35).</p>
 
-                <h2>1. Deeplott chia nhóm số như thế nào?</h2>
-                <p>Thay vì nhìn vào 45 hay 55 con số một cách lộn xộn, thuật toán gom chúng lại thành các bộ đặc trưng:
-                </p>
-                <ul>
-                    <li><i class="fas fa-sort-numeric-up"></i> <strong>Nhóm Đầu số (Prefix):</strong> Ví dụ nhóm Đầu 2
-                        (20, 21, ..., 29).</li>
-                    <li><i class="fas fa-sort-numeric-down"></i> <strong>Nhóm Đuôi số (Suffix):</strong> Ví dụ nhóm Đuôi
-                        4 (04, 14, 24, 34, 44).</li>
-                    <li><i class="fas fa-arrows-alt-h"></i> <strong>Nhóm Khoảng (Range):</strong> Chia bàn cờ làm 3 khúc
-                        (Ví dụ: 01-15, 16-30, 31-45).</li>
-                    <li><i class="fas fa-balance-scale"></i> <strong>Nhóm Chẵn/Lẻ áp đảo:</strong> Theo dõi khi nào số
-                        Chẵn lấn át số Lẻ (số lượng Chẵn > Lẻ) và ngược lại.</li>
-                </ul>
+                    <h2>1. Cách Deeplott chia nhóm số</h2>
+                    <ul>
+                        <li><strong>Nhóm Đầu số (Prefix):</strong> Ví dụ Đầu 2 (20–29).</li>
+                        <li><strong>Nhóm Đuôi số (Suffix):</strong> Ví dụ Đuôi 4 (04, 14, 24, 34, 44).</li>
+                        <li><strong>Nhóm Khoảng (Range):</strong> Chia bảng số thành các vùng (Thấp, Trung, Cao).</li>
+                        <li><strong>Nhóm Chẵn/Lẻ áp đảo:</strong> Theo dõi chuỗi kỳ vắng bóng trạng thái Chẵn &gt; Lẻ hoặc Lẻ &gt; Chẵn.</li>
+                    </ul>
 
-                <h2>2. Các chỉ số cốt lõi</h2>
-                <p>Với mỗi nhóm, hệ thống AI ngầm duyệt qua toàn bộ lịch sử (hàng ngàn kỳ quay) để tính ra 3 chỉ số:</p>
-                <ul>
-                    <li><strong>Nhịp trễ hiện tại (Current Gap):</strong> Số kỳ liên tiếp gần đây nhất mà nhóm này KHÔNG
-                        xuất hiện.</li>
-                    <li><strong>Kỷ lục trễ (Historical Max):</strong> Thời gian vắng mặt lâu nhất trong lịch sử của nhóm
-                        này.</li>
-                    <li><strong>Nhịp trễ trung bình (Historical Avg):</strong> Thông thường, cứ bao nhiêu kỳ thì nhóm
-                        này sẽ ra một lần?</li>
-                </ul>
+                    <h2>2. Công thức Hệ số Áp suất (Pressure)</h2>
+                    <div class="math-block">
+                        $\text{Pressure } (P) = \frac{\text{Nhịp trễ hiện tại (Current Gap)}}{\text{Nhịp trễ trung bình lịch sử (Historical Avg)}}$
+                    </div>
 
-                <h2>3. Công thức tính "Áp suất" (Pressure)</h2>
-                <p>Đây là <strong>trái tim của thuật toán Chu kỳ rỗng</strong>. Để biết một nhóm số có đang "chín muồi"
-                    để xuất hiện hay không, Deeplott không nhìn vào con số trễ tuyệt đối, mà dùng phép chia để tính ra
-                    Hệ số Áp suất:</p>
+                    <div class="example-box">
+                        <h4><i class="fas fa-fire"></i> Ví dụ: Nhóm Đuôi 9</h4>
+                        <p>Trung bình cứ <strong>2 kỳ</strong> sẽ có ít nhất 1 số Đuôi 9 ($\text{Avg}=2$). Hiện tại đã <strong>4 kỳ liên tiếp</strong> vắng Đuôi 9 ($\text{Gap}=4$) $\Rightarrow P = 4 / 2 = \mathbf{2.0}$ (Báo động đỏ — sức nén cực cao).</p>
+                    </div>
 
-                <div class="math-block">
-                    $\text{Áp suất (P)} = \frac{\text{Nhịp trễ hiện tại}}{\text{Nhịp trễ trung bình lịch sử}}$
+                    <h2>3. Thang màu Áp suất</h2>
+                    <ul>
+                        <li><strong style="color: var(--nord11);">Đỏ ($P \ge 2.0$):</strong> Trễ gấp đôi trung bình — báo động cực đại.</li>
+                        <li><strong style="color: var(--nord12);">Cam ($1.5 \le P &lt; 2.0$):</strong> Đang tích lũy áp suất.</li>
+                        <li><strong style="color: var(--nord13);">Vàng ($1.0 \le P &lt; 1.5$):</strong> Vượt ngưỡng trung bình.</li>
+                        <li><strong style="color: var(--nord14);">Xanh ($P &lt; 1.0$):</strong> Bình thường.</li>
+                    </ul>
                 </div>
 
-                <div class="example-box">
-                    <h4><i class="fas fa-fire"></i> Ví dụ thực tế: Nhóm Đuôi 9</h4>
-                    <p>Giả sử qua phân tích hàng nghìn kỳ, Deeplott nhận thấy <strong>nhóm Đuôi 9</strong> (09, 19, 29,
-                        39...) trung bình cứ <strong>2 kỳ</strong> sẽ xuất hiện một lần ($\text{Avg} = 2$).</p>
-                    <p>Nhưng ở thời điểm hiện tại, đã <strong>4 kỳ liên tiếp</strong> không có số Đuôi 9 nào rơi ra
-                        ($\text{Current Gap} = 4$).</p>
-                    <p>Ta áp dụng công thức: <strong>Áp suất P = 4 / 2 = 2.0</strong></p>
-                    <p>=> <strong>Ý nghĩa:</strong> Nhóm này đang trễ gấp đôi so với bình thường! Sức nén (áp suất) đang
-                        rất cao và xác suất bùng nổ ở kỳ tiếp theo là cực lớn.</p>
+                <div class="lang-en">
+                    <p>While Overdue analysis tracks <strong>individual numbers</strong>, Empty Cycle tracks the prolonged absence of an <strong>entire group of numbers</strong> (for Mega 6/45, Power 6/55, Lotto 5/35).</p>
+
+                    <h2>1. Number Grouping Dimensions</h2>
+                    <ul>
+                        <li><strong>Prefix Groups:</strong> e.g., 20s (20–29).</li>
+                        <li><strong>Suffix Groups:</strong> e.g., ending in 4 (04, 14, 24, 34, 44).</li>
+                        <li><strong>Range Zones:</strong> Low, Mid, and High zones.</li>
+                        <li><strong>Parity Dominance:</strong> Tracks streaks where Even &gt; Odd or Odd &gt; Even has been absent.</li>
+                    </ul>
+
+                    <h2>2. Pressure Formula</h2>
+                    <div class="math-block">
+                        $\text{Pressure } (P) = \frac{\text{Current Gap}}{\text{Historical Average Gap}}$
+                    </div>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-fire"></i> Example: Suffix 9</h4>
+                        <p>If numbers ending in 9 appear once every <strong>2 draws</strong> on average ($\text{Avg}=2$), and have been absent for <strong>4 consecutive draws</strong> ($\text{Gap}=4$), then $P = 4 / 2 = \mathbf{2.0}$ (Red alert — high compression).</p>
+                    </div>
+
+                    <h2>3. Pressure Color Scale</h2>
+                    <ul>
+                        <li><strong style="color: var(--nord11);">Red ($P \ge 2.0$):</strong> Double the average gap — peak alert.</li>
+                        <li><strong style="color: var(--nord12);">Orange ($1.5 \le P &lt; 2.0$):</strong> Building pressure.</li>
+                        <li><strong style="color: var(--nord13);">Yellow ($1.0 \le P &lt; 1.5$):</strong> Above historical average.</li>
+                        <li><strong style="color: var(--nord14);">Green ($P &lt; 1.0$):</strong> Normal cycle.</li>
+                    </ul>
                 </div>
-
-                <h2>4. Đọc màu sắc Áp suất trong ứng dụng</h2>
-                <p>Dựa vào mã nguồn, Deeplott đã tự động phân loại mức độ rủi ro qua màu sắc để bạn không cần tự tính
-                    toán:</p>
-                <ul>
-                    <li><span style="color: var(--nord11); font-weight: bold;">Màu Đỏ (P ≥ 2.0 - Báo động cực
-                            đại):</span> Nhóm trễ gấp đôi bình thường. Đây là lúc tuyệt vời để "nuôi" nhóm này.</li>
-                    <li><span style="color: var(--nord12); font-weight: bold;">Màu Cam (P từ 1.5 đến 1.9 - Đang tích
-                            lũy):</span> Nhóm đang bắt đầu khan hiếm.</li>
-                    <li><span style="color: var(--nord13); font-weight: bold;">Màu Vàng (P từ 1.0 đến 1.4 - Có dấu
-                            hiệu):</span> Nhóm trễ bằng đúng nhịp trung bình lịch sử.</li>
-                    <li><span style="color: var(--nord14); font-weight: bold;">Màu Xanh (P < 1.0 - Bình thường):</span>
-                                Nhóm vừa mới ra hoặc nhịp độ ra đang rất đều, chưa có gì bất thường.</li>
-                </ul>
-
-                <div class="note-box">
-                    <h4><i class="fas fa-exclamation-triangle"></i> Lưu ý về Kỷ lục (Benchmarking)</h4>
-                    <p>Dù Áp suất cao là dấu hiệu tốt để chọn số, nhưng hãy luôn nhìn vào chỉ số <strong>Kỷ lục trễ
-                            (Max)</strong>. Nếu nhịp trễ hiện tại đang quá gần với Kỷ lục lịch sử, có thể nhóm số đó
-                        đang rơi vào trạng thái "ngủ đông" bất thường. Ứng dụng sẽ hiển thị biểu tượng ngọn lửa <i
-                            class="fas fa-local-fire-department" style="color: orange;"></i> cảnh báo bạn khi nhóm số
-                        chuẩn bị phá vỡ kỷ lục.</p>
-                </div>
-
             </div>
         </main>
     </div>
     <script src="js/menu.js"></script>
 </body>
-
 </html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chuỗi Liên Tiếp - Deeplott Wiki</title>
+    <title data-vi="Chuỗi Liên Tiếp - Deeplott Wiki" data-en="Consecutive Runs - Deeplott Wiki">Chuỗi Liên Tiếp - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,44 +12,55 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Phân Tích Chuỗi Liên Tiếp</h1>
-                <p class="subtitle">Xác suất để xuất hiện các con số liền kề nhau</p>
+                <h1 class="lang-vi">Phân Tích Chuỗi Liên Tiếp</h1>
+                <h1 class="lang-en">Consecutive Runs Analysis</h1>
+                <p class="subtitle lang-vi">Xác suất xuất hiện các cặp, bộ ba con số liền kề nhau</p>
+                <p class="subtitle lang-en">Probability of adjacent consecutive numbers appearing in a draw</p>
             </div>
             <div class="content-body">
-                <p>Chuỗi liên tiếp (Consecutive sequence) là hiện tượng khi trong một kỳ quay có xuất hiện 2, 3 hoặc nhiều con số liền kề nhau theo thứ tự đếm (ví dụ: 12-13, hoặc 25-26-27).</p>
+                <div class="lang-vi">
+                    <p>Chuỗi liên tiếp (Consecutive sequence) xảy ra khi trong cùng một kỳ quay có 2, 3 hoặc nhiều con số đứng liền kề nhau (ví dụ: 12-13 hoặc 25-26-27).</p>
 
-                <h2>1. Có bao nhiêu bộ số có chứa chuỗi liên tiếp?</h2>
-                <p>Bài toán này thuộc về lĩnh vực Toán Tổ Hợp (Combinatorics). Để tính số lượng các tổ hợp <strong>KHÔNG</strong> chứa bất kỳ chuỗi liên tiếp nào (tức là không có 2 số nào đứng cạnh nhau), chúng ta sử dụng công thức chọn $k$ phần tử từ $N$ phần tử sao cho không có 2 phần tử nào kề nhau:</p>
-                
-                <div class="math-block">
-                    $C(N - k + 1, k) = \frac{(N - k + 1)!}{k!(N - 2k + 1)!}$
-                </div>
-                
-                <p>Trong đó:<br>
-                - $N$ là tổng số quả bóng (ví dụ 45 trong Mega 6/45).<br>
-                - $k$ là số quả bóng được rút ra (ví dụ 6).</p>
+                    <h2>1. Công thức Tổ hợp</h2>
+                    <p>Số lượng tổ hợp $k$ số lấy từ $N$ số sao cho <strong>KHÔNG</strong> có bất kỳ 2 số nào kề nhau là:</p>
+                    <div class="math-block">
+                        $C(N - k + 1, k) = \frac{(N - k + 1)!}{k!(N - 2k + 1)!}$
+                    </div>
 
-                <div class="example-box">
-                    <h4><i class="fas fa-lightbulb"></i> Ví dụ với xổ số Mega 6/45</h4>
-                    <p>Tổng số tất cả các vé có thể có là $C(45, 6) = 8,145,060$ vé.</p>
-                    <p>Số vé <strong>không có</strong> cặp số liên tiếp nào là: $C(45 - 6 + 1, 6) = C(40, 6) = 3,838,380$ vé.</p>
-                    <p>=> Số vé <strong>CÓ CHỨA ÍT NHẤT</strong> một chuỗi liên tiếp (2 số liền nhau trở lên) là:<br>
-                    $8,145,060 - 3,838,380 = 4,306,680$ vé.</p>
-                    <p>Xác suất: $4,306,680 / 8,145,060 \approx 52.88\%$</p>
-                </div>
+                    <div class="example-box">
+                        <h4><i class="fas fa-lightbulb"></i> Ví dụ với Mega 6/45</h4>
+                        <p>Tổng số vé: $C(45, 6) = 8,145,060$.<br>
+                        Số vé <strong>không có</strong> cặp liên tiếp: $C(40, 6) = 3,838,380$.<br>
+                        $\Rightarrow$ Xác suất <strong>CÓ ÍT NHẤT 1 cặp liên tiếp</strong> là $\frac{8,145,060 - 3,838,380}{8,145,060} \approx \mathbf{52.88\%}$.</p>
+                    </div>
 
-                <div class="note-box">
-                    <h4><i class="fas fa-exclamation-triangle"></i> Kết luận đáng ngạc nhiên</h4>
-                    <p>Nhiều người nghĩ rằng việc xuất hiện ví dụ như <strong>14, 15</strong> trong kết quả là rất hiếm. Nhưng toán học chỉ ra rằng: Có đến <strong>gần 53%</strong> số kỳ quay sẽ xuất hiện ít nhất một cặp số liên tiếp! Vì vậy, việc chọn 1 cặp số liên tiếp trong vé của bạn không phải là một ý tưởng tồi.</p>
+                    <div class="note-box">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Kết luận</h4>
+                        <p>Hơn <strong>52%</strong> các kỳ quay Mega 6/45 có ít nhất một cặp số liên tiếp! Tuy nhiên, chuỗi 3 số liên tiếp chỉ chiếm dưới 5%, và chuỗi 4 số trở lên cực kỳ hiếm (&lt; 0.1%).</p>
+                    </div>
                 </div>
 
-                <h2>2. Chuỗi dài hơn (3, 4, 5 số liên tiếp)</h2>
-                <p>Mặc dù chuỗi 2 số (cặp) rất phổ biến, xác suất để xuất hiện chuỗi 3 số (ví dụ: 10,11,12) sẽ giảm đi rất mạnh, và chuỗi 4 hay 5 số là cực kỳ hiếm gặp.</p>
-                <ul>
-                    <li>Xác suất chuỗi 3 số liền nhau: Dưới 5%</li>
-                    <li>Xác suất chuỗi 4 số liền nhau: Dưới 0.1%</li>
-                </ul>
-                <p>Do đó, bộ lọc của Deeplott thường khuyên người dùng tránh chọn các chuỗi dài hơn 3 con số.</p>
+                <div class="lang-en">
+                    <p>A consecutive sequence occurs when two, three, or more adjacent numbers appear in the same draw (e.g., 12-13 or 25-26-27).</p>
+
+                    <h2>1. Combinatorial Formula</h2>
+                    <p>The number of $k$-number combinations drawn from $N$ numbers with <strong>NO</strong> adjacent pairs is:</p>
+                    <div class="math-block">
+                        $C(N - k + 1, k) = \frac{(N - k + 1)!}{k!(N - 2k + 1)!}$
+                    </div>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-lightbulb"></i> Mega 6/45 Example</h4>
+                        <p>Total combinations: $C(45, 6) = 8,145,060$.<br>
+                        Combinations with <strong>NO</strong> consecutive pair: $C(40, 6) = 3,838,380$.<br>
+                        $\Rightarrow$ Probability of <strong>AT LEAST ONE consecutive pair</strong> is $\frac{8,145,060 - 3,838,380}{8,145,060} \approx \mathbf{52.88\%}$.</p>
+                    </div>
+
+                    <div class="note-box">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Key Takeaway</h4>
+                        <p>Over <strong>52%</strong> of Mega 6/45 draws contain at least one consecutive pair! However, 3-in-a-row runs occur under 5% of the time, and 4+ consecutive numbers are extremely rare (&lt; 0.1%).</p>
+                    </div>
+                </div>
             </div>
         </main>
     </div>

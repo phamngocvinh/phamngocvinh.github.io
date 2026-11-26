@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-vi="Ma trận Xu hướng - Deeplott Wiki" data-en="Trend Matrix - Deeplott Wiki">Ma trận Xu hướng - Deeplott Wiki</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar glass-panel" id="sidebar-container"></aside>
+        
+        <main class="main-content glass-panel">
+            <div class="content-header">
+                <h1 class="lang-vi">Ma Trận Xu Hướng (Trend Matrix)</h1>
+                <h1 class="lang-en">Trend Matrix</h1>
+                <p class="subtitle lang-vi">Theo dõi động lượng tăng/giảm tần suất qua các cửa sổ kỳ quay trượt</p>
+                <p class="subtitle lang-en">Tracking frequency momentum across rolling historical draw windows</p>
+            </div>
+            <div class="content-body">
+                <div class="lang-vi">
+                    <p><strong>Ma trận Xu hướng</strong> hiển thị bảng lưới toàn bộ các con số qua nhiều lát cắt thời gian gần nhất, giúp bạn nhìn rõ một con số đang ở giai đoạn "lên nóng", "duy trì đều" hay "hạ nhiệt".</p>
+
+                    <h2>1. Động lượng Ngắn hạn vs. Dài hạn</h2>
+                    <p>Bằng cách so sánh tần suất trong cửa sổ ngắn hạn (ví dụ 10–20 kỳ gần nhất) với đường cơ sở dài hạn (100+ kỳ), hệ thống tính ra độ dốc xu hướng (Momentum):</p>
+                    <div class="math-block">
+                        $\text{Momentum} = f_{\text{ngắn hạn}} - f_{\text{dài hạn}}$
+                    </div>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-table-cells"></i> Cách đọc Ma trận</h4>
+                        <ul>
+                            <li><strong>Ô sáng liên tiếp ở các cột gần nhất:</strong> Con số đang vào chu kỳ nóng (Hot Streak).</li>
+                            <li><strong>Khoảng trắng kéo dài ở các cột cuối:</strong> Con số đang nguội dần hoặc bước vào pha gan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lang-en">
+                    <p>The <strong>Trend Matrix</strong> visualizes every number across sequential time slices, making it easy to spot whether a number is heating up, steady, or cooling down.</p>
+
+                    <h2>1. Short-Term vs. Long-Term Momentum</h2>
+                    <p>By comparing short-window hit rates (e.g., last 10–20 draws) against long-term baselines (100+ draws), Deeplott computes frequency momentum:</p>
+                    <div class="math-block">
+                        $\text{Momentum} = f_{\text{short-term}} - f_{\text{long-term}}$
+                    </div>
+
+                    <div class="example-box">
+                        <h4><i class="fas fa-table-cells"></i> Reading the Matrix</h4>
+                        <ul>
+                            <li><strong>Dense highlights in recent columns:</strong> Number is entering a hot streak.</li>
+                            <li><strong>Consecutive empty cells at the right edge:</strong> Cooling phase or emerging skip streak.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/menu.js"></script>
+</body>
+</html>

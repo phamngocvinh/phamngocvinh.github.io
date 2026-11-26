@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tỷ lệ Cơ bản - Deeplott Wiki</title>
+    <title data-vi="Tỷ lệ Chẵn/Lẻ & Lớn/Nhỏ - Deeplott Wiki" data-en="Odd/Even & High/Low - Deeplott Wiki">Tỷ lệ Chẵn/Lẻ &amp; Lớn/Nhỏ - Deeplott Wiki</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,47 +12,62 @@
         
         <main class="main-content glass-panel">
             <div class="content-header">
-                <h1>Tỷ lệ Chẵn/Lẻ & Lớn/Nhỏ</h1>
-                <p class="subtitle">Các bộ lọc căn bản và quyền lực nhất trong xổ số</p>
+                <h1 class="lang-vi">Tỷ lệ Chẵn/Lẻ &amp; Lớn/Nhỏ</h1>
+                <h1 class="lang-en">Odd/Even &amp; High/Low Ratios</h1>
+                <p class="subtitle lang-vi">Các bộ lọc cân bằng cơ bản và hiệu quả nhất trong xổ số</p>
+                <p class="subtitle lang-en">The most fundamental and effective balance filters in lottery analysis</p>
             </div>
             <div class="content-body">
-                <p>Đây là hai chỉ số quan trọng giúp người chơi đánh giá nhanh "độ cân bằng" của một bộ số. Hầu hết các kỳ quay thực tế đều tuân theo các quy luật cân bằng này.</p>
+                <div class="lang-vi">
+                    <p>Đây là hai chỉ số cốt lõi giúp đánh giá nhanh "độ cân bằng" của một bộ số. Phần lớn các kỳ quay thực tế đều dao động quanh vùng cân bằng.</p>
 
-                <h2>1. Phân Bố Chẵn / Lẻ (Even / Odd)</h2>
-                <p><i class="fas fa-balance-scale"></i> Khi chọn 6 số từ tập hợp gồm cả số chẵn và số lẻ, xác suất để vé của bạn rơi vào các tỷ lệ Chẵn:Lẻ khác nhau tuân theo <strong>Phân phối siêu bội (Hypergeometric Distribution)</strong>.</p>
+                    <h2>1. Phân bố Chẵn / Lẻ (Even / Odd)</h2>
+                    <p><i class="fas fa-balance-scale"></i> Xác suất để vé của bạn rơi vào một tỷ lệ Chẵn:Lẻ cụ thể tuân theo <strong>Phân phối Siêu bội (Hypergeometric Distribution)</strong>:</p>
+                    <div class="math-block">
+                        $P(X = k) = \frac{C(K, k) \times C(N - K, n - k)}{C(N, n)}$
+                    </div>
+                    <p>Với Mega 6/45 ($N=45, K=22 \text{ số chẵn}, n=6$):</p>
+                    <div class="example-box">
+                        <h4><i class="fas fa-dice"></i> Xác suất thực tế (6/45)</h4>
+                        <ul>
+                            <li>Tỷ lệ <strong>3 Chẵn : 3 Lẻ</strong> chiếm khoảng <strong>33%</strong>.</li>
+                            <li>Tỷ lệ <strong>2:4</strong> và <strong>4:2</strong> cộng lại chiếm khoảng <strong>48%</strong>.</li>
+                            <li>Tỷ lệ <strong>6 Chẵn : 0 Lẻ</strong> chỉ chiếm khoảng <strong>0.9%</strong>.</li>
+                        </ul>
+                        <p>Chiến thuật: Luôn ưu tiên vùng cân bằng <strong>3:3, 2:4 hoặc 4:2</strong>.</p>
+                    </div>
 
-                <div class="math-block">
-                    $P(X = k) = \frac{C(K, k) \times C(N - K, n - k)}{C(N, n)}$
-                </div>
-                
-                <p>Giải thích đối với xổ số 6/45:<br>
-                - $N = 45$ (Tổng số quả bóng).<br>
-                - $K = 22$ (Số quả bóng Chẵn).<br>
-                - $n = 6$ (Số quả rút ra trong 1 vé).<br>
-                - $k$ là số lượng bóng Chẵn bạn muốn có trong vé (từ 0 đến 6).</p>
+                    <h2>2. Phân bố Lớn / Nhỏ (High / Low)</h2>
+                    <p><i class="fas fa-sort-amount-up"></i> Bảng số được chia đôi tại điểm giữa (ví dụ 6/45: Nhỏ 01–22, Lớn 23–45). Các bộ số cân bằng hai nửa luôn chiếm ưu thế áp đảo.</p>
 
-                <div class="example-box">
-                    <h4><i class="fas fa-dice"></i> Xác suất thực tế (6/45)</h4>
-                    <ul>
-                        <li>Tỷ lệ <strong>3 Chẵn : 3 Lẻ</strong> chiếm khoảng <strong>33%</strong>.</li>
-                        <li>Tỷ lệ <strong>2 Chẵn : 4 Lẻ</strong> và <strong>4 Chẵn : 2 Lẻ</strong> chiếm khoảng <strong>48%</strong>.</li>
-                        <li>Tỷ lệ <strong>6 Chẵn : 0 Lẻ</strong> (toàn chẵn) chỉ chiếm <strong>0.9%</strong>!</li>
-                    </ul>
-                    <p>Chiến thuật: Luôn ưu tiên các tỷ lệ <strong>3:3, 2:4 hoặc 4:2</strong>. Tránh các bộ số lệch hoàn toàn về một bên.</p>
-                </div>
-
-                <h2>2. Phân Bố Lớn / Nhỏ (Big / Small)</h2>
-                <p><i class="fas fa-sort-amount-up"></i> Bảng số được chia làm 2 nửa. Ví dụ ở trò 6/45, nửa <strong>Nhỏ (Small)</strong> là từ 01 đến 22, nửa <strong>Lớn (Big)</strong> là từ 23 đến 45.</p>
-                
-                <div class="example-box">
-                    <h4><i class="fas fa-mountain"></i> Quy luật cân bằng Cao/Thấp</h4>
-                    <p>Tương tự như Chẵn/Lẻ, các bộ số lý tưởng thường có sự pha trộn giữa hai nửa bảng số. Một kỳ quay có cả 6 số đều nằm ở nửa dưới (từ 01-10 chẳng hạn) là cực kỳ hiếm gặp.</p>
+                    <h2>3. Vùng trống theo Dải số (Decade Blank Zones)</h2>
+                    <p><i class="fas fa-layer-group"></i> Khi chia bảng số thành các đầu chục (01–09, 10–19, 20–29...), luôn có 1–2 đầu chục vắng mặt trong mỗi kỳ quay.</p>
                 </div>
 
-                <h2>3. Vùng trống (Blank Zones)</h2>
-                <p><i class="fas fa-layer-group"></i> Khi chia bảng số thành các khoảng nhỏ (ví dụ 1-9, 10-19, 20-29...), hiếm khi tất cả các khoảng đều có số xuất hiện. Luôn có những "vùng trống" không có con số nào.</p>
-                <div class="note-box">
-                    <p>Phân tích này giúp bạn mạnh dạn "loại bỏ" một số nhóm số nhất định để tập trung vào các nhóm có khả năng về cao hơn.</p>
+                <div class="lang-en">
+                    <p>These two core metrics quickly evaluate how balanced a number set is. Real-world draws overwhelmingly cluster near balanced ratios.</p>
+
+                    <h2>1. Odd / Even Distribution</h2>
+                    <p><i class="fas fa-balance-scale"></i> The probability of getting $k$ even numbers in a draw follows the <strong>Hypergeometric Distribution</strong>:</p>
+                    <div class="math-block">
+                        $P(X = k) = \frac{C(K, k) \times C(N - K, n - k)}{C(N, n)}$
+                    </div>
+                    <p>For Mega 6/45 ($N=45, K=22 \text{ even numbers}, n=6$):</p>
+                    <div class="example-box">
+                        <h4><i class="fas fa-dice"></i> Empirical Odds (6/45)</h4>
+                        <ul>
+                            <li><strong>3 Even : 3 Odd</strong> accounts for ~<strong>33%</strong> of draws.</li>
+                            <li><strong>2:4</strong> and <strong>4:2</strong> combined account for ~<strong>48%</strong>.</li>
+                            <li><strong>6 Even : 0 Odd</strong> occurs only ~<strong>0.9%</strong> of the time.</li>
+                        </ul>
+                        <p>Strategy: Favor balanced ratios like <strong>3:3, 2:4, or 4:2</strong>.</p>
+                    </div>
+
+                    <h2>2. High / Low Distribution</h2>
+                    <p><i class="fas fa-sort-amount-up"></i> Splits the number pool at the midpoint (e.g., 6/45: Low 01–22, High 23–45). Well-mixed sets across both halves dominate historical outcomes.</p>
+
+                    <h2>3. Decade Blank Zones</h2>
+                    <p><i class="fas fa-layer-group"></i> Dividing the board into tens (01–09, 10–19, 20–29...), almost every draw leaves 1–2 decade groups empty.</p>
                 </div>
             </div>
         </main>
