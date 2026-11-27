@@ -10,28 +10,29 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
 
         :root {
-            --nord0: #2e3440;
-            --nord1: #3b4252;
-            --nord2: #434c5e;
-            --nord3: #4c566a;
-            --nord4: #d8dee9;
-            --nord5: #e5e9f0;
-            --nord6: #eceff4;
-            --nord8: #88c0d0;
-            --nord9: #81a1c1;
-            --nord10: #5e81ac;
+            --bg-base: #1a1b26;
+            --bg-elevated: #24283b;
+            --bg-highlight: #2f354d;
+            --glass-fill: rgba(36, 40, 59, 0.55);
+            --glass-border: rgba(122, 162, 247, 0.18);
+            --text-primary: #d3dbf7;
+            --text-strong: #eef2ff;
+            --text-muted: #828dbb;
+            --accent-blue: #7aa2f7;
+            --accent-cyan: #7dcfff;
+            --accent-purple: #bb9af7;
         }
 
         body {
-            background-color: var(--nord0);
-            color: var(--nord4);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
         }
 
-        .nord-text-bright { color: var(--nord6); }
-        .nord-text-accent { color: var(--nord8); }
-        .nord-border { border-color: var(--nord3); }
+        .nord-text-bright { color: var(--text-strong); }
+        .nord-text-accent { color: var(--accent-blue); }
+        .nord-border { border-color: var(--glass-border); }
         
         .nav-link {
             position: relative;
@@ -45,7 +46,7 @@
             height: 1px;
             bottom: -2px;
             left: 0;
-            background-color: var(--nord8);
+            background-color: var(--accent-blue);
             transition: width 0.3s ease;
         }
 
@@ -54,32 +55,37 @@
         }
 
         .glass-card {
-            background: rgba(59, 66, 82, 0.4);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(76, 86, 106, 0.5);
+            background: var(--glass-fill);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .glass-card:hover {
             transform: translateY(-8px);
-            background: rgba(59, 66, 82, 0.6);
-            border-color: var(--nord8);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            background: rgba(36, 40, 59, 0.78);
+            border-color: rgba(122, 162, 247, 0.45);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
         }
 
         .tag {
-            background: var(--nord2);
+            background: var(--bg-highlight);
+            color: var(--text-primary);
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
 
         .hero-gradient {
-            background: radial-gradient(circle at 10% 20%, rgba(136, 192, 208, 0.1) 0%, transparent 40%);
+            background:
+                radial-gradient(circle at 15% 20%, rgba(122, 162, 247, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 10%, rgba(125, 207, 255, 0.08) 0%, transparent 40%);
         }
     </style>
 </head>
-<body class="antialiased selection:bg-[#88c0d0] selection:text-[#2e3440]">
+<body class="antialiased selection:bg-[#7aa2f7] selection:text-[#1a1b26]">
 
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 px-6 py-6 transition-all duration-300">
@@ -99,9 +105,9 @@
             <div class="max-w-2xl">
                 <p class="text-sm nord-text-accent font-mono mb-4 tracking-tight">// Software Developer & Project Manager</p>
                 <h1 class="text-5xl md:text-7xl font-bold nord-text-bright mb-8 leading-[1.1]">
-                    Solving <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#88c0d0] to-[#81a1c1]">everyday problems</span> with lean code.
+                    Solving <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#bb9af7]">everyday problems</span> with lean code.
                 </h1>
-                <p class="text-lg text-gray-400 mb-10 leading-relaxed font-light">
+                <p class="text-lg text-[#828dbb] mb-10 leading-relaxed font-light">
                     I build minimal applications that tackle small but meaningful challenges in life, blending logic with linguistic precision.
                 </p>
                 <div class="flex items-center space-x-8">
@@ -118,8 +124,8 @@
     <section id="projects" class="py-32 px-6">
         <div class="max-w-5xl mx-auto">
             <div class="flex flex-col mb-20">
-                <h2 class="text-xs uppercase tracking-[0.3em] text-gray-500 mb-4">Projects</h2>
-                <div class="h-[1px] w-12 bg-[#88c0d0]"></div>
+                <h2 class="text-xs uppercase tracking-[0.3em] text-[#828dbb] mb-4">Projects</h2>
+                <div class="h-[1px] w-12 bg-[#7aa2f7]"></div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -134,11 +140,11 @@
                             </div>
                         </div>
                         <h3 class="text-2xl font-semibold nord-text-bright mb-4">Zenith Studio</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        <p class="text-[#828dbb] text-sm leading-relaxed mb-6">
                             Digital solutions with absolute simplicity and superior performance.    
                         </p>
                     </div>
-                    <a href="/zenith/index.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest nord-text-accent hover:nord-text-bright transition-colors">
+                    <a href="/zenith/index.html" class="inline-flex items-center text-xs font-bold uppercase tracking-widest nord-text-accent hover:text-[#eef2ff] transition-colors">
                         View Details <i data-lucide="external-link" class="w-3 h-3 ml-2"></i>
                     </a>
                 </div>
@@ -154,11 +160,11 @@
                             </div>
                         </div>
                         <h3 class="text-2xl font-semibold nord-text-bright mb-4">GitHub Open Sources</h3>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        <p class="text-[#828dbb] text-sm leading-relaxed mb-6">
                             Crafting efficient code and data-centric solutions to solve real-world problems, one repository at a time.
                         </p>
                     </div>
-                    <a href="https://github.com/phamngocvinh" class="inline-flex items-center text-xs font-bold uppercase tracking-widest nord-text-accent hover:nord-text-bright transition-colors">
+                    <a href="https://github.com/phamngocvinh" class="inline-flex items-center text-xs font-bold uppercase tracking-widest nord-text-accent hover:text-[#eef2ff] transition-colors">
                         View Details <i data-lucide="external-link" class="w-3 h-3 ml-2"></i>
                     </a>
                 </div>
@@ -167,43 +173,43 @@
     </section>
 
     <!-- About & Skills -->
-    <section id="about" class="py-32 px-6 bg-[#3b4252]/20">
+    <section id="about" class="py-32 px-6 bg-[#24283b]/30">
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-16">
             <div class="md:col-span-7">
-                <h2 class="text-xs uppercase tracking-[0.3em] text-gray-500 mb-8">The Philosophy</h2>
-                <p class="text-2xl text-gray-300 leading-relaxed font-light">
+                <h2 class="text-xs uppercase tracking-[0.3em] text-[#828dbb] mb-8">The Philosophy</h2>
+                <p class="text-2xl text-[#d3dbf7] leading-relaxed font-light">
                     "I believe technology should be invisible. My focus is on <span class="nord-text-bright font-normal">minimal solutions</span> that tackle the 'little things' that matter."
                 </p>
             </div>
             <div class="md:col-span-5">
-                <h2 class="text-xs uppercase tracking-[0.3em] text-gray-500 mb-8">Expertise</h2>
+                <h2 class="text-xs uppercase tracking-[0.3em] text-[#828dbb] mb-8">Expertise</h2>
                 <div class="grid grid-cols-1 gap-y-6 text-sm">
                     <div class="flex items-center space-x-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-[#88c0d0]"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-[#7aa2f7]"></div>
                         <div>
                             <span class="block font-bold nord-text-bright">Fullstack Development</span>
-                            <span class="text-gray-500 text-[11px]">Front-End, Back-End, Mobile & Database</span>
+                            <span class="text-[#828dbb] text-[11px]">Front-End, Back-End, Mobile & Database</span>
                         </div>
                     </div>
                     <div class="flex items-center space-x-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-[#88c0d0]"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-[#7aa2f7]"></div>
                         <div>
                             <span class="block font-bold nord-text-bright">Multilingual Communicator</span>
-                            <span class="text-gray-500 text-[11px]">Professional English & Japanese</span>
+                            <span class="text-[#828dbb] text-[11px]">Professional English & Japanese</span>
                         </div>
                     </div>
                     <div class="flex items-center space-x-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-[#88c0d0]"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-[#7aa2f7]"></div>
                         <div>
                             <span class="block font-bold nord-text-bright">Project Management</span>
-                            <span class="text-gray-400 text-[11px]">Agile Methodologies & Delivery Control</span>
+                            <span class="text-[#828dbb] text-[11px]">Agile Methodologies & Delivery Control</span>
                         </div>
                     </div>
                     <div class="flex items-center space-x-3">
-                        <div class="w-1.5 h-1.5 rounded-full bg-[#88c0d0]"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-[#7aa2f7]"></div>
                         <div>
                             <span class="block font-bold nord-text-bright">UX-First Minimalism</span>
-                            <span class="text-gray-400 text-[11px]">Focus on Purpose over Features</span>
+                            <span class="text-[#828dbb] text-[11px]">Focus on Purpose over Features</span>
                         </div>
                     </div>
                 </div>
@@ -215,20 +221,20 @@
     <section id="contact" class="py-40 px-6 text-center">
         <div class="max-w-2xl mx-auto">
             <h2 class="text-4xl md:text-5xl font-bold nord-text-bright mb-8">Let's build something meaningful.</h2>
-            <a href="mailto:hello@example.com" class="text-xl nord-text-accent hover:nord-text-bright transition-colors border-b border-[#4c566a] pb-2">
+            <a href="mailto:hello@example.com" class="text-xl nord-text-accent hover:text-[#eef2ff] transition-colors border-b border-[#7aa2f7]/30 pb-2">
                 phamngocvinh@live.com
             </a>
             <div class="flex justify-center space-x-10 mt-16">
-                <a href="https://github.com/phamngocvinh" class="text-gray-400 hover:nord-text-bright transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
-                <a href="https://www.linkedin.com/in/phamngocvinh932" class="text-gray-400 hover:nord-text-bright transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
-                <a href="https://www.captionfy.io/user/VinhGalaxy" class="text-gray-400 hover:nord-text-bright transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+                <a href="https://github.com/phamngocvinh" class="text-[#828dbb] hover:text-[#eef2ff] transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                <a href="https://www.linkedin.com/in/phamngocvinh932" class="text-[#828dbb] hover:text-[#eef2ff] transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="https://www.captionfy.io/user/VinhGalaxy" class="text-[#828dbb] hover:text-[#eef2ff] transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 px-6 border-t border-[#3b4252]/30">
-        <div class="max-w-5xl mx-auto flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-gray-600">
+    <footer class="py-12 px-6 border-t border-[#7aa2f7]/15">
+        <div class="max-w-5xl mx-auto flex justify-between items-center text-[10px] uppercase tracking-[0.2em] text-[#828dbb]">
             <p>© 2026 Pham Ngoc Vinh Portfolio</p>
             <p>Minimal & Lean</p>
         </div>
@@ -241,10 +247,10 @@
         window.addEventListener('scroll', () => {
             const nav = document.querySelector('nav');
             if (window.scrollY > 50) {
-                nav.classList.add('bg-[#2e3440]/80', 'backdrop-blur-md', 'py-4');
+                nav.classList.add('bg-[#1a1b26]/85', 'backdrop-blur-md', 'py-4');
                 nav.classList.remove('py-6');
             } else {
-                nav.classList.remove('bg-[#2e3440]/80', 'backdrop-blur-md', 'py-4');
+                nav.classList.remove('bg-[#1a1b26]/85', 'backdrop-blur-md', 'py-4');
                 nav.classList.add('py-6');
             }
         });

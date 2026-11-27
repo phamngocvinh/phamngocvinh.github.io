@@ -13,24 +13,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Nord Theme Palette */
-            --nord0: #2e3440;
-            --nord1: #3b4252;
-            --nord2: #434c5e;
-            --nord3: #4c566a;
-            --nord4: #d8dee9;
-            --nord5: #e5e9f0;
-            --nord6: #eceff4;
-            --nord7: #8fbcbb;
-            --nord8: #88c0d0;
-            --nord9: #81a1c1;
-            --nord10: #5e81ac;
+            /* Tokyo Night Palette */
+            --bg-base: #1a1b26;
+            --bg-elevated: #24283b;
+            --bg-highlight: #2f354d;
+            --glass-fill: rgba(36, 40, 59, 0.65);
+            --glass-border: rgba(122, 162, 247, 0.2);
+            --text-primary: #d3dbf7;
+            --text-strong: #eef2ff;
+            --text-muted: #828dbb;
+            --accent-blue: #7aa2f7;
+            --accent-cyan: #7dcfff;
+            --accent-purple: #bb9af7;
         }
 
         body {
             font-family: 'Inter', sans-serif;
-            background-color: var(--nord0);
-            color: var(--nord6);
+            background-color: var(--bg-base);
+            color: var(--text-strong);
             min-height: 100vh;
             overflow-x: hidden;
             scroll-behavior: smooth;
@@ -38,14 +38,14 @@
 
         /* Glassmorphism Square */
         .glass-panel {
-            background: rgba(46, 52, 64, 0.7);
+            background: var(--glass-fill);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(143, 188, 187, 0.2);
+            border: 1px solid var(--glass-border);
         }
 
         .nord-gradient-text {
-            background: linear-gradient(135deg, var(--nord7) 0%, var(--nord9) 100%);
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 50%, var(--accent-purple) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -56,12 +56,12 @@
         }
 
         .lean-border {
-            border: 1px solid rgba(136, 192, 208, 0.3);
+            border: 1px solid rgba(122, 162, 247, 0.25);
         }
 
         .btn-lean {
-            background: var(--nord8);
-            color: var(--nord0);
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            color: #11131c;
             transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
             font-weight: 700;
             text-transform: uppercase;
@@ -70,8 +70,7 @@
 
         .btn-lean:hover {
             transform: scale(1.05);
-            background: var(--nord7);
-            box-shadow: 0 0 20px rgba(136, 192, 208, 0.4);
+            box-shadow: 0 0 24px rgba(122, 162, 247, 0.4);
         }
 
         .nav-link {
@@ -80,7 +79,7 @@
         }
 
         .nav-link:hover {
-            color: var(--nord8);
+            color: var(--accent-blue);
         }
 
         section {
@@ -89,20 +88,20 @@
 
         .project-card {
             transition: all 0.4s ease;
-            background: rgba(59, 66, 82, 0.4);
+            background: rgba(36, 40, 59, 0.45);
             position: relative;
         }
 
         .project-card:hover {
-            background: rgba(67, 76, 94, 0.6);
-            border-color: var(--nord8);
+            background: rgba(47, 53, 77, 0.65);
+            border-color: var(--accent-blue);
         }
 
         /* Decorative Zenith Line */
         .zenith-line {
             width: 1px;
             height: 80px;
-            background: var(--nord8);
+            background: var(--accent-blue);
             margin-bottom: 2rem;
         }
 
@@ -120,14 +119,14 @@
             font-weight: 800;
             letter-spacing: 0.3em;
             text-transform: uppercase;
-            color: var(--nord8);
+            color: var(--accent-blue);
             margin-top: 2rem;
             transition: all 0.3s ease;
         }
 
         .view-project-btn:hover {
             gap: 20px;
-            color: var(--nord7);
+            color: var(--accent-cyan);
         }
 
         /* ĐỊNH DẠNG ICON TRONG CARD DỰ ÁN - TĂNG KÍCH THƯỚC CỰC ĐẠI */
@@ -136,7 +135,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--nord1);
+            background: var(--bg-elevated);
             overflow: hidden;
         }
 
@@ -144,18 +143,18 @@
         .project-icon-wrapper svg {
             width: 220px !important;  /* Ép kích thước icon lên 220px */
             height: 220px !important;
-            color: var(--nord8);
+            color: var(--accent-blue);
             transition: all 0.7s cubic-bezier(0.19, 1, 0.22, 1);
             stroke-width: 0.75px; /* Giảm độ dày để icon to không bị thô */
-            opacity: 0.8;
+            opacity: 0.85;
         }
         
         .project-card:hover .project-icon-wrapper i,
         .project-card:hover .project-icon-wrapper svg {
             transform: scale(1.1) rotate(-2deg);
-            color: var(--nord7);
+            color: var(--accent-cyan);
             opacity: 1;
-            filter: drop-shadow(0 0 30px rgba(143, 188, 187, 0.3));
+            filter: drop-shadow(0 0 30px rgba(125, 207, 255, 0.35));
         }
 
         /* Hiệu ứng kính cho icon */
@@ -163,9 +162,9 @@
             position: absolute;
             width: 150px;
             height: 150px;
-            background: var(--nord8);
+            background: var(--accent-blue);
             filter: blur(80px);
-            opacity: 0.05;
+            opacity: 0.08;
             z-index: 0;
         }
 
@@ -182,13 +181,13 @@
         }
     </style>
 </head>
-<body class="selection:bg-nord8 selection:text-nord0">
+<body class="selection:bg-[#7aa2f7] selection:text-[#1a1b26]">
 
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 p-6">
         <div class="max-w-7xl mx-auto flex justify-between items-center glass-panel px-10 py-5 lean-border">
             <div class="text-xl font-extrabold tracking-[0.3em]">
-                <a href="#" class="nord-gradient-text">ZENITH<span class="text-white">STUDIO</span></a>
+                <a href="#" class="nord-gradient-text">ZENITH<span class="text-[#eef2ff]">STUDIO</span></a>
             </div>
             <div class="hidden md:flex space-x-12 text-[10px] uppercase tracking-[0.4em] font-bold">
                 <a href="#vision" class="nav-link">Vision</a>
@@ -196,7 +195,7 @@
                 <a href="#services" class="nav-link">Services</a>
             </div>
             <div>
-                <a href="#contact" class="text-[9px] font-bold border border-nord8/40 px-6 py-3 hover:bg-nord8 hover:text-nord0 transition-all tracking-widest">GET IN TOUCH</a>
+                <a href="#contact" class="text-[9px] font-bold border border-[#7aa2f7]/40 px-6 py-3 hover:bg-[#7aa2f7] hover:text-[#1a1b26] transition-all tracking-widest">GET IN TOUCH</a>
             </div>
         </div>
     </nav>
@@ -204,39 +203,39 @@
     <!-- Hero Section -->
     <header class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative">
         <div class="zenith-line"></div>
-        <h2 class="text-xs uppercase tracking-[1em] text-nord7 mb-8">Lean • Minimal • Glass</h2>
+        <h2 class="text-xs uppercase tracking-[1em] text-[#7dcfff] mb-8">Lean • Minimal • Glass</h2>
         <h1 class="text-5xl md:text-8xl font-black mb-12 tracking-tighter leading-none">
             REACH THE <br><span class="nord-gradient-text">NEXT PEAK.</span>
         </h1>
-        <p class="max-w-xl text-nord4 text-sm md:text-base mb-16 leading-relaxed font-light uppercase tracking-[0.2em]">
+        <p class="max-w-xl text-[#d3dbf7] text-sm md:text-base mb-16 leading-relaxed font-light uppercase tracking-[0.2em]">
             We architect digital solutions with absolute simplicity and superior performance.
         </p>
         <div class="flex flex-col md:flex-row gap-0">
             <a href="#work" class="btn-lean px-14 py-6 text-sm">Explore Portfolio</a>
-            <a href="#contact" class="border border-nord4/20 px-14 py-6 text-sm font-bold hover:bg-nord4/10 transition-all uppercase tracking-widest">Start a Project</a>
+            <a href="#contact" class="border border-[#7aa2f7]/30 px-14 py-6 text-sm font-bold hover:bg-[#24283b] transition-all uppercase tracking-widest">Start a Project</a>
         </div>
 
         <!-- Abstract Background Element -->
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-nord8/10 -z-10 rotate-12"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] border border-[#7aa2f7]/10 -z-10 rotate-12"></div>
     </header>
 
     <!-- Vision Section -->
     <section id="vision" class="max-w-7xl mx-auto">
         <div class="grid md:grid-cols-2 gap-20 items-center">
             <div class="glass-panel p-16 lean-border">
-                <h3 class="text-xs uppercase tracking-[0.5em] text-nord8 font-bold mb-8">The Zenith Philosophy</h3>
-                <h4 class="text-4xl font-bold mb-10 leading-tight text-nord6">Simplicity is <br>Sophistication.</h4>
-                <p class="text-nord4 mb-12 font-light leading-loose">
+                <h3 class="text-xs uppercase tracking-[0.5em] text-[#7aa2f7] font-bold mb-8">The Zenith Philosophy</h3>
+                <h4 class="text-4xl font-bold mb-10 leading-tight text-[#eef2ff]">Simplicity is <br>Sophistication.</h4>
+                <p class="text-[#d3dbf7] mb-12 font-light leading-loose">
                     At Zenith Studio, we believe that minimalism isn't about having less, but having exactly enough. 
                     We apply Lean methodologies to eliminate waste and focus purely on core value.
                 </p>
                 <div class="space-y-6">
                     <div class="flex items-center gap-6">
-                        <div class="w-10 h-10 border border-nord8/30 flex items-center justify-center text-nord8 text-xs font-bold">01</div>
+                        <div class="w-10 h-10 border border-[#7aa2f7]/30 flex items-center justify-center text-[#7aa2f7] text-xs font-bold">01</div>
                         <span class="text-[10px] uppercase tracking-widest font-bold">Peak Performance</span>
                     </div>
                     <div class="flex items-center gap-6">
-                        <div class="w-10 h-10 border border-nord8/30 flex items-center justify-center text-nord8 text-xs font-bold">02</div>
+                        <div class="w-10 h-10 border border-[#7aa2f7]/30 flex items-center justify-center text-[#7aa2f7] text-xs font-bold">02</div>
                         <span class="text-[10px] uppercase tracking-widest font-bold">Translucent Interfaces</span>
                     </div>
                 </div>
@@ -245,56 +244,56 @@
                 <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full drop-shadow-2xl">
                     <defs>
                         <linearGradient id="peakGradient" x1="200" y1="80" x2="200" y2="220" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#eceff4" stop-opacity="0.25"/>
-                            <stop offset="100%" stop-color="#eceff4" stop-opacity="0.05"/>
+                            <stop offset="0%" stop-color="#eef2ff" stop-opacity="0.25"/>
+                            <stop offset="100%" stop-color="#eef2ff" stop-opacity="0.05"/>
                         </linearGradient>    
                         
                         <linearGradient id="edgeGradient" x1="120" y1="80" x2="280" y2="220" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#8fbcbb" stop-opacity="0.8"/>
-                            <stop offset="50%" stop-color="#88c0d0" stop-opacity="0.2"/>
-                            <stop offset="100%" stop-color="#81a1c1" stop-opacity="0.6"/>
+                            <stop offset="0%" stop-color="#7dcfff" stop-opacity="0.8"/>
+                            <stop offset="50%" stop-color="#7aa2f7" stop-opacity="0.25"/>
+                            <stop offset="100%" stop-color="#bb9af7" stop-opacity="0.6"/>
                         </linearGradient>
 
                         <linearGradient id="backMountain" x1="200" y1="100" x2="200" y2="220" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#5e81ac"/>
-                            <stop offset="100%" stop-color="#3b4252"/>
+                            <stop offset="0%" stop-color="#7aa2f7"/>
+                            <stop offset="100%" stop-color="#24283b"/>
                         </linearGradient>
                     </defs>
 
                     <path d="M60 220 L160 100 L230 180 L300 110 L380 220 Z" fill="url(#backMountain)" opacity="0.4" />
-                    <path d="M100 220 L210 90 L320 220 Z" fill="#81a1c1" opacity="0.25" />
+                    <path d="M100 220 L210 90 L320 220 Z" fill="#bb9af7" opacity="0.22" />
 
                     <g>
                         <path d="M130 220 L240 70 L350 220 Z" 
                               fill="url(#peakGradient)" 
                               stroke="url(#edgeGradient)" 
                               stroke-width="1.5" />
-                        <path d="M240 70 L240 220" stroke="#eceff4" stroke-opacity="0.2" stroke-width="1" />
-                        <path d="M240 70 L265 105 L240 90 L215 105 Z" fill="#eceff4" fill-opacity="0.8" />
+                        <path d="M240 70 L240 220" stroke="#eef2ff" stroke-opacity="0.2" stroke-width="1" />
+                        <path d="M240 70 L265 105 L240 90 L215 105 Z" fill="#eef2ff" fill-opacity="0.8" />
                     </g>
 
-                    <rect x="100" y="235" width="200" height="1" fill="#88c0d0" opacity="0.4" />
+                    <rect x="100" y="235" width="200" height="1" fill="#7aa2f7" opacity="0.4" />
                 </svg>
             </div>
         </div>
     </section>
 
     <!-- Portfolio Section -->
-    <section id="work" class="bg-nord1/30">
+    <section id="work" class="bg-[#24283b]/30">
         <div class="max-w-7xl mx-auto">
             <div class="mb-24 flex flex-col md:flex-row justify-between items-end gap-8">
                 <div>
-                    <h2 class="text-xs uppercase tracking-[0.5em] text-nord7 font-bold mb-4">// Selected Works</h2>
+                    <h2 class="text-xs uppercase tracking-[0.5em] text-[#7dcfff] font-bold mb-4">// Selected Works</h2>
                     <h3 class="text-5xl font-bold">The Apex Projects</h3>
                 </div>
-                <p class="text-nord3 uppercase text-[10px] tracking-widest font-bold max-w-xs text-right">
+                <p class="text-[#828dbb] uppercase text-[10px] tracking-widest font-bold max-w-xs text-right">
                     Products of precision and geometric architecture.
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-px bg-nord3/20">
+            <div class="grid md:grid-cols-2 gap-px bg-[#7aa2f7]/15">
                 <!-- Project Item 1 -->
-                <div class="project-card p-16 border border-nord3/10 overflow-hidden">
+                <div class="project-card p-16 border border-[#7aa2f7]/10 overflow-hidden">
                     <div class="project-icon-wrapper mb-12 relative">
                         <div class="icon-bg-blur"></div>
                         <!-- Lucide Icon: LayoutDashboard -->
@@ -302,10 +301,10 @@
                     </div>
                     <div class="flex justify-between items-center mb-6">
                         <h4 class="text-2xl font-bold">Deeplott</h4>
-                        <span class="text-[10px] px-3 py-1 border border-nord8/30 text-nord8 uppercase">2026</span>
+                        <span class="text-[10px] px-3 py-1 border border-[#7aa2f7]/30 text-[#7aa2f7] uppercase">2026</span>
                     </div>
-                    <p class="text-nord4 text-sm font-light mb-4 leading-relaxed">The ultimate Big Data assistant, turning complex statistics into winning strategies through advanced heatmaps and predictive analytics.</p>
-                    <div class="flex gap-4 opacity-40">
+                    <p class="text-[#d3dbf7] text-sm font-light mb-4 leading-relaxed">The ultimate Big Data assistant, turning complex statistics into winning strategies through advanced heatmaps and predictive analytics.</p>
+                    <div class="flex gap-4 opacity-50">
                         <span class="text-[9px] font-bold uppercase tracking-tighter">Analysis</span>
                         <span class="text-[9px] font-bold uppercase tracking-tighter">Mobile</span>
                     </div>
@@ -316,7 +315,7 @@
                 </div>
 
                 <!-- Project Item 2 -->
-                <div class="project-card p-16 border border-nord3/10 overflow-hidden">
+                <div class="project-card p-16 border border-[#7aa2f7]/10 overflow-hidden">
                     <div class="project-icon-wrapper mb-12 relative">
                         <div class="icon-bg-blur"></div>
                         <!-- Lucide Icon: Orbit -->
@@ -324,10 +323,10 @@
                     </div>
                     <div class="flex justify-between items-center mb-6">
                         <h4 class="text-2xl font-bold">Brain Benchmark</h4>
-                        <span class="text-[10px] px-3 py-1 border border-nord8/30 text-nord8 uppercase">New</span>
+                        <span class="text-[10px] px-3 py-1 border border-[#7aa2f7]/30 text-[#7aa2f7] uppercase">New</span>
                     </div>
-                    <p class="text-nord4 text-sm font-light mb-4 leading-relaxed">Sharpen your mind and track your cognitive performance with a comprehensive suite of scientifically designed challenges.</p>
-                    <div class="flex gap-4 opacity-40">
+                    <p class="text-[#d3dbf7] text-sm font-light mb-4 leading-relaxed">Sharpen your mind and track your cognitive performance with a comprehensive suite of scientifically designed challenges.</p>
+                    <div class="flex gap-4 opacity-50">
                         <span class="text-[9px] font-bold uppercase tracking-tighter">Game</span>
                         <span class="text-[9px] font-bold uppercase tracking-tighter">Mobile</span>
                     </div>
@@ -338,7 +337,7 @@
                 </div>
 
                 <!-- Project Item 3 -->
-                <div class="project-card p-16 border border-nord3/10 overflow-hidden">
+                <div class="project-card p-16 border border-[#7aa2f7]/10 overflow-hidden">
                     <div class="project-icon-wrapper mb-12 relative">
                         <div class="icon-bg-blur"></div>
                         <!-- Lucide Icon: Stethoscope -->
@@ -346,10 +345,10 @@
                     </div>
                     <div class="flex justify-between items-center mb-6">
                         <h4 class="text-2xl font-bold">Dr. Prompt</h4>
-                        <span class="text-[10px] px-3 py-1 border border-nord8/30 text-nord8 uppercase">New</span>
+                        <span class="text-[10px] px-3 py-1 border border-[#7aa2f7]/30 text-[#7aa2f7] uppercase">New</span>
                     </div>
-                    <p class="text-nord4 text-sm font-light mb-4 leading-relaxed">A clinical puzzle game for prompt engineering. Cut fluff, keep key facts, and structure 4-block prompts to cure rambling AI requests.</p>
-                    <div class="flex gap-4 opacity-40">
+                    <p class="text-[#d3dbf7] text-sm font-light mb-4 leading-relaxed">A clinical puzzle game for prompt engineering. Cut fluff, keep key facts, and structure 4-block prompts to cure rambling AI requests.</p>
+                    <div class="flex gap-4 opacity-50">
                         <span class="text-[9px] font-bold uppercase tracking-tighter">Game</span>
                         <span class="text-[9px] font-bold uppercase tracking-tighter">Mobile</span>
                     </div>
@@ -364,40 +363,40 @@
 
     <!-- Expertise / Services -->
     <section id="services" class="max-w-7xl mx-auto">
-        <div class="grid md:grid-cols-3 gap-0 border border-nord3/20">
-            <div class="p-16 border-r border-nord3/20 glass-panel">
-                <div class="w-8 h-1 bg-nord8 mb-10"></div>
+        <div class="grid md:grid-cols-3 gap-0 border border-[#7aa2f7]/20">
+            <div class="p-16 border-r border-[#7aa2f7]/20 glass-panel">
+                <div class="w-8 h-1 bg-[#7aa2f7] mb-10"></div>
                 <h4 class="text-lg font-bold mb-6 uppercase tracking-widest">Lean Design</h4>
-                <p class="text-nord4 text-sm leading-loose font-light">Focused on function. Eliminating noise. Clean and intuitive interfaces.</p>
+                <p class="text-[#d3dbf7] text-sm leading-loose font-light">Focused on function. Eliminating noise. Clean and intuitive interfaces.</p>
             </div>
-            <div class="p-16 border-r border-nord3/20 bg-nord8 text-nord0">
-                <div class="w-8 h-1 bg-nord0 mb-10"></div>
+            <div class="p-16 border-r border-[#7aa2f7]/20 bg-gradient-to-br from-[#7aa2f7] to-[#7dcfff] text-[#11131c]">
+                <div class="w-8 h-1 bg-[#11131c] mb-10"></div>
                 <h4 class="text-lg font-bold mb-6 uppercase tracking-widest">Digital Engineering</h4>
-                <p class="text-nord1 text-sm leading-loose font-bold">Building applications with optimized code and hyper-fast loading speeds.</p>
+                <p class="text-[#1a1b26] text-sm leading-loose font-bold">Building applications with optimized code and hyper-fast loading speeds.</p>
             </div>
             <div class="p-16 glass-panel">
-                <div class="w-8 h-1 bg-nord8 mb-10"></div>
+                <div class="w-8 h-1 bg-[#7aa2f7] mb-10"></div>
                 <h4 class="text-lg font-bold mb-6 uppercase tracking-widest">Glass UI</h4>
-                <p class="text-nord4 text-sm leading-loose font-light">Utilizing depth and transparency to create modern, professional aesthetics.</p>
+                <p class="text-[#d3dbf7] text-sm leading-loose font-light">Utilizing depth and transparency to create modern, professional aesthetics.</p>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="max-w-7xl mx-auto border-t border-nord3/20">
+    <section id="contact" class="max-w-7xl mx-auto border-t border-[#7aa2f7]/20">
         <div class="grid md:grid-cols-2 gap-24">
             <div>
                 <h3 class="text-6xl font-black mb-12 tracking-tighter">Build with <br><span class="nord-gradient-text">Zenith.</span></h3>
-                <p class="text-nord4 text-lg font-light mb-12">Ready to take your product to the next peak?</p>
-                <a href="mailto:zenith.studio.ltd@gmail.com" class="text-3xl font-bold border-b-2 border-nord8 pb-4 hover:text-nord8 transition-colors">zenith.studio.ltd@gmail.com</a>
+                <p class="text-[#d3dbf7] text-lg font-light mb-12">Ready to take your product to the next peak?</p>
+                <a href="mailto:zenith.studio.ltd@gmail.com" class="text-3xl font-bold border-b-2 border-[#7aa2f7] pb-4 hover:text-[#7aa2f7] transition-colors">zenith.studio.ltd@gmail.com</a>
             </div>
             <div class="glass-panel p-12 lean-border">
-                <h4 class="text-xs font-bold uppercase tracking-[0.3em] mb-10 text-nord7">Studio Office</h4>
-                <div class="space-y-8 text-nord4 font-light text-sm uppercase tracking-widest leading-loose">
+                <h4 class="text-xs font-bold uppercase tracking-[0.3em] mb-10 text-[#7dcfff]">Studio Office</h4>
+                <div class="space-y-8 text-[#d3dbf7] font-light text-sm uppercase tracking-widest leading-loose">
                     <p>Da Nang City, Vietnam</p>
                     <div class="flex gap-8">
-                        <a href="https://www.linkedin.com/in/phamngocvinh932" class="hover:text-nord8 transition-colors">linkedIn</a>
-                        <a href="https://phamngocvinh.github.io/" class="hover:text-nord8 transition-colors">GitHub</a>
+                        <a href="https://www.linkedin.com/in/phamngocvinh932" class="hover:text-[#7aa2f7] transition-colors">linkedIn</a>
+                        <a href="https://phamngocvinh.github.io/" class="hover:text-[#7aa2f7] transition-colors">GitHub</a>
                     </div>
                 </div>
             </div>
@@ -405,8 +404,8 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-20 bg-nord0 border-t border-nord3/10 text-center">
-        <p class="text-[9px] uppercase tracking-[0.8em] text-nord3 font-bold">
+    <footer class="py-20 bg-[#1a1b26] border-t border-[#7aa2f7]/15 text-center">
+        <p class="text-[9px] uppercase tracking-[0.8em] text-[#828dbb] font-bold">
             &copy; 2026 ZENITH STUDIO • PROVIDING LEAN & MINIMAL SOLUTIONS
         </p>
     </footer>

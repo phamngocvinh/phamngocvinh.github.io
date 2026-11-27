@@ -10,60 +10,68 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
 
         :root {
-            --nord0: #2e3440;
-            --nord1: #3b4252;
-            --nord2: #434c5e;
-            --nord3: #4c566a;
-            --nord4: #d8dee9;
-            --nord6: #eceff4;
-            --nord8: #88c0d0;
-            --nord9: #81a1c1;
-            --nord10: #5e81ac;
-            --nord13: #ebcb8b;
-            --nord14: #a3be8c;
+            --bg-base: #1a1b26;
+            --bg-elevated: #24283b;
+            --bg-highlight: #2f354d;
+            --glass-fill: rgba(36, 40, 59, 0.55);
+            --glass-border: rgba(122, 162, 247, 0.18);
+            --text-primary: #d3dbf7;
+            --text-strong: #eef2ff;
+            --text-muted: #828dbb;
+            --accent-blue: #7aa2f7;
+            --accent-cyan: #7dcfff;
+            --accent-purple: #bb9af7;
+            --accent-green: #9ece6a;
+            --accent-yellow: #e0af68;
+            --accent-red: #f7768e;
         }
 
         body {
-            background-color: var(--nord0);
-            color: var(--nord4);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
         }
 
-        .nord-text-bright { color: var(--nord6); }
-        .nord-text-accent { color: var(--nord8); }
-        .nord-border { border-color: var(--nord3); }
+        .nord-text-bright { color: var(--text-strong); }
+        .nord-text-accent { color: var(--accent-blue); }
+        .nord-border { border-color: var(--glass-border); }
         
         .glass-card {
-            background: rgba(59, 66, 82, 0.4);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(136, 192, 208, 0.1);
+            background: var(--glass-fill);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .glass-card:hover {
             transform: translateY(-8px);
-            background: rgba(59, 66, 82, 0.6);
-            border-color: var(--nord8);
+            background: rgba(36, 40, 59, 0.78);
+            border-color: rgba(122, 162, 247, 0.45);
         }
 
         .hero-gradient {
-            background: radial-gradient(circle at 50% -20%, rgba(136, 192, 208, 0.15) 0%, transparent 50%);
+            background:
+                radial-gradient(circle at 20% 0%, rgba(122, 162, 247, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 20%, rgba(125, 207, 255, 0.08) 0%, transparent 45%);
         }
 
         .feature-icon {
-            background: linear-gradient(135deg, var(--nord1) 0%, var(--nord2) 100%);
+            background: linear-gradient(135deg, rgba(122, 162, 247, 0.18) 0%, rgba(125, 207, 255, 0.08) 100%);
+            border: 1px solid rgba(122, 162, 247, 0.22);
         }
 
         .cta-button {
-            background-color: var(--nord8);
-            color: var(--nord0);
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            color: #11131c;
             transition: all 0.3s ease;
         }
 
         .cta-button:hover {
-            background-color: var(--nord9);
             transform: scale(1.05);
+            box-shadow: 0 10px 28px rgba(122, 162, 247, 0.35);
         }
 
         .pulse {
@@ -82,13 +90,13 @@
             position: absolute;
             right: 0;
             top: 100%;
-            background: var(--nord1);
-            border: 1px solid var(--nord3);
+            background: var(--bg-elevated);
+            border: 1px solid var(--glass-border);
             border-radius: 8px;
             margin-top: 8px;
             overflow: hidden;
             min-width: 120px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
         }
         .lang-dropdown.show { display: block; }
         .lang-item {
@@ -97,24 +105,24 @@
             font-size: 11px;
             transition: background 0.2s;
         }
-        .lang-item:hover { background: var(--nord2); }
+        .lang-item:hover { background: var(--bg-highlight); }
     </style>
 </head>
-<body class="antialiased selection:bg-[#88c0d0] selection:text-[#2e3440]">
+<body class="antialiased selection:bg-[#7aa2f7] selection:text-[#1a1b26]">
 
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 px-6 py-6 transition-all duration-300 backdrop-blur-md">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
             <a href="#" class="text-xl font-extrabold tracking-[0.1em] nord-text-bright flex items-center">
-                <i data-lucide="brain" class="w-6 h-6 mr-2 text-[#88c0d0]"></i>BRAIN BENCHMARK.
+                <i data-lucide="brain" class="w-6 h-6 mr-2 text-[#7aa2f7]"></i>BRAIN BENCHMARK.
             </a>
             <div class="hidden md:flex items-center space-x-8 text-[11px] uppercase tracking-widest font-bold">
-                <a href="#benchmarks" class="hover:text-[#88c0d0] transition-colors" data-i18n="nav-tests">Tests</a>
-                <a href="#download" class="hover:text-[#88c0d0] transition-colors text-[#88c0d0]" data-i18n="nav-download">Download</a>
+                <a href="#benchmarks" class="hover:text-[#7aa2f7] transition-colors" data-i18n="nav-tests">Tests</a>
+                <a href="#download" class="hover:text-[#7aa2f7] transition-colors text-[#7aa2f7]" data-i18n="nav-download">Download</a>
                 
                 <!-- Language Switcher -->
                 <div class="relative ml-4">
-                    <button id="langToggle" class="flex items-center space-x-1 border border-nord3 px-3 py-1 rounded-full hover:border-nord8 transition-colors">
+                    <button id="langToggle" class="flex items-center space-x-1 border border-[#7aa2f7]/30 px-3 py-1 rounded-full hover:border-[#7aa2f7] transition-colors">
                         <i data-lucide="languages" class="w-3 h-3"></i>
                         <span id="currentLangLabel">EN</span>
                         <i data-lucide="chevron-down" class="w-3 h-3 opacity-50"></i>
@@ -135,9 +143,9 @@
             <div class="text-center lg:text-left">
                 <p class="text-xs nord-text-accent font-mono mb-4 tracking-[0.3em] uppercase" data-i18n="hero-tagline">// Brain Performance Benchmarking</p>
                 <h1 class="text-5xl md:text-7xl font-extrabold nord-text-bright mb-6 leading-tight" id="hero-title">
-                    Measure your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#88c0d0] to-[#a3be8c]">brain's limits.</span>
+                    Measure your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">brain's limits.</span>
                 </h1>
-                <p class="text-lg text-gray-400 mb-10 leading-relaxed font-light max-w-xl mx-auto lg:mx-0" data-i18n="hero-desc">
+                <p class="text-lg text-[#828dbb] mb-10 leading-relaxed font-light max-w-xl mx-auto lg:mx-0" data-i18n="hero-desc">
                     Brain Benchmark is the standard tool for testing reaction time, memory, and cognitive processing. Are you truly above average?
                 </p>
                 <div class="flex flex-wrap justify-center lg:justify-start gap-4">
@@ -148,16 +156,16 @@
             </div>
             
             <div class="relative flex justify-center">
-                <div class="glass-card w-full max-w-md p-8 rounded-[3rem] border-nord8/20">
+                <div class="glass-card w-full max-w-md p-8 rounded-[3rem] border-[#7aa2f7]/20">
                     <div class="flex flex-col items-center py-10">
                         <div class="relative mb-10">
-                            <i data-lucide="zap" class="w-32 h-32 text-[#ebcb8b] pulse"></i>
+                            <i data-lucide="zap" class="w-32 h-32 text-[#e0af68] pulse"></i>
                         </div>
                         <div class="w-full space-y-4">
-                            <div class="h-4 bg-nord2 rounded-full w-full overflow-hidden">
-                                <div class="h-full bg-nord8 w-5/6"></div>
+                            <div class="h-4 bg-[#2f354d] rounded-full w-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-[#7aa2f7] to-[#7dcfff] w-5/6"></div>
                             </div>
-                            <div class="flex justify-between text-[10px] font-mono uppercase tracking-widest text-nord3">
+                            <div class="flex justify-between text-[10px] font-mono uppercase tracking-widest text-[#828dbb]">
                                 <span data-i18n="hero-score">Ranking Score</span>
                                 <span data-i18n="hero-percentile">Top 12% Worldwide</span>
                             </div>
@@ -172,31 +180,31 @@
     <section id="benchmarks" class="py-32 px-6">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-24">
-                <h2 class="text-xs uppercase tracking-[0.4em] text-gray-500 mb-4" data-i18n="tests-label">The Tests</h2>
+                <h2 class="text-xs uppercase tracking-[0.4em] text-[#828dbb] mb-4" data-i18n="tests-label">The Tests</h2>
                 <h3 class="text-4xl font-bold nord-text-bright text-center" data-i18n="tests-title">Brain Benchmark Tests</h3>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <div class="glass-card p-10 rounded-3xl">
                     <div class="w-14 h-14 rounded-2xl feature-icon flex items-center justify-center mb-8">
-                        <i data-lucide="zap" class="w-7 h-7 text-[#ebcb8b]"></i>
+                        <i data-lucide="zap" class="w-7 h-7 text-[#e0af68]"></i>
                     </div>
                     <h4 class="text-2xl font-bold nord-text-bright mb-4" data-i18n="test-1-title">Reaction Time</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="test-1-desc">Measure your physical response time to rapid visual stimuli.</p>
+                    <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-1-desc">Measure your physical response time to rapid visual stimuli.</p>
                 </div>
                 <div class="glass-card p-10 rounded-3xl">
                     <div class="w-14 h-14 rounded-2xl feature-icon flex items-center justify-center mb-8">
-                        <i data-lucide="grid" class="w-7 h-7 text-[#88c0d0]"></i>
+                        <i data-lucide="grid" class="w-7 h-7 text-[#7aa2f7]"></i>
                     </div>
                     <h4 class="text-2xl font-bold nord-text-bright mb-4" data-i18n="test-2-title">Visual Memory</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="test-2-desc">Explore your brain's ability to store and recall spatial visual patterns.</p>
+                    <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-2-desc">Explore your brain's ability to store and recall spatial visual patterns.</p>
                 </div>
                 <div class="glass-card p-10 rounded-3xl">
                     <div class="w-14 h-14 rounded-2xl feature-icon flex items-center justify-center mb-8">
-                        <i data-lucide="type" class="w-7 h-7 text-[#a3be8c]"></i>
+                        <i data-lucide="type" class="w-7 h-7 text-[#9ece6a]"></i>
                     </div>
                     <h4 class="text-2xl font-bold nord-text-bright mb-4" data-i18n="test-3-title">Verbal Memory</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-6" data-i18n="test-3-desc">Evaluate your ability to memorize words and recognize new vs. old linguistic info.</p>
+                    <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-3-desc">Evaluate your ability to memorize words and recognize new vs. old linguistic info.</p>
                 </div>
             </div>
         </div>
@@ -206,7 +214,7 @@
     <section id="download" class="py-40 px-6 text-center">
         <div class="max-w-3xl mx-auto">
             <h2 class="text-5xl font-extrabold nord-text-bright mb-8" data-i18n="dl-title">Improve your stats.</h2>
-            <p class="text-gray-400 mb-16 text-lg" data-i18n="dl-desc">Download Brain Benchmark and begin your brain optimization journey today.</p>
+            <p class="text-[#828dbb] mb-16 text-lg" data-i18n="dl-desc">Download Brain Benchmark and begin your brain optimization journey today.</p>
             
             <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
                 <!-- App Store iOS -->
@@ -221,8 +229,8 @@
         </div>
     </section>
 
-    <footer class="py-12 px-6 border-t border-[#3b4252]/30 bg-[#2e3440]">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-gray-600 gap-8">
+    <footer class="py-12 px-6 border-t border-[#7aa2f7]/15 bg-[#1a1b26]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-[#828dbb] gap-8">
             <div class="flex items-center font-bold nord-text-bright">
                 BRAIN BENCHMARK BY ZENITH STUDIO
             </div>
@@ -243,7 +251,7 @@
                 "nav-about": "About",
                 "nav-download": "Download",
                 "hero-tagline": "// Brain Performance Benchmarking",
-                "hero-title": 'Measure your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#88c0d0] to-[#a3be8c]">brain\'s limits.</span>',
+                "hero-title": 'Measure your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">brain\'s limits.</span>',
                 "hero-desc": "Brain Benchmark is the standard tool for testing reaction time, memory, and cognitive processing. Are you truly above average?",
                 "hero-cta": "Test Now",
                 "hero-score": "Ranking Score",
@@ -266,7 +274,7 @@
                 "nav-about": "Về dự án",
                 "nav-download": "Tải ứng dụng",
                 "hero-tagline": "// Đo lường hiệu suất não bộ",
-                "hero-title": 'Đo lường <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#88c0d0] to-[#a3be8c]">giới hạn não bộ</span> của bạn.',
+                "hero-title": 'Đo lường <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">giới hạn não bộ</span> của bạn.',
                 "hero-desc": "Brain Benchmark là công cụ tiêu chuẩn để kiểm tra tốc độ phản xạ, khả năng ghi nhớ và xử lý thông tin. Bạn có thực sự vượt trội hơn mức trung bình?",
                 "hero-cta": "Kiểm tra ngay",
                 "hero-score": "Điểm xếp hạng",
@@ -289,7 +297,7 @@
                 "nav-about": "プロジェクト",
                 "nav-download": "ダウンロード",
                 "hero-tagline": "// 脳パフォーマンスのベンチマーク",
-                "hero-title": 'あなたの<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#88c0d0] to-[#a3be8c]">脳の限界</span>を測定。',
+                "hero-title": 'あなたの<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">脳の限界</span>を測定。',
                 "hero-desc": "Brain Benchmarkは、反応速度、記憶力、認知処理をテストするための標準ツールです。あなたは本当に平均以上ですか？",
                 "hero-cta": "今すぐテスト",
                 "hero-score": "ランキングスコア",

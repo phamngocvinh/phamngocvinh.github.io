@@ -11,90 +11,99 @@
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
 
         :root {
-            --nord0: #2e3440;
-            --nord1: #3b4252;
-            --nord2: #434c5e;
-            --nord3: #4c566a;
-            --nord4: #d8dee9;
-            --nord5: #e5e9f0;
-            --nord6: #eceff4;
-            --nord8: #88c0d0;
-            --nord9: #81a1c1;
-            --nord10: #5e81ac;
-            --nord14: #a3be8c;
+            --bg-base: #1a1b26;
+            --bg-elevated: #24283b;
+            --bg-highlight: #2f354d;
+            --glass-fill: rgba(36, 40, 59, 0.55);
+            --glass-border: rgba(122, 162, 247, 0.18);
+            --text-primary: #d3dbf7;
+            --text-strong: #eef2ff;
+            --text-muted: #828dbb;
+            --accent-blue: #7aa2f7;
+            --accent-cyan: #7dcfff;
+            --accent-purple: #bb9af7;
+            --accent-green: #9ece6a;
+            --accent-yellow: #e0af68;
+            --accent-red: #f7768e;
         }
 
         body {
-            background-color: var(--nord0);
-            color: var(--nord4);
+            background-color: var(--bg-base);
+            color: var(--text-primary);
             font-family: 'Inter', sans-serif;
             scroll-behavior: smooth;
         }
 
         .nord-text-bright {
-            color: var(--nord6);
+            color: var(--text-strong);
         }
 
         .nord-text-accent {
-            color: var(--nord8);
+            color: var(--accent-blue);
         }
 
         .nord-border {
-            border-color: var(--nord3);
+            border-color: var(--glass-border);
         }
 
         .glass-card {
-            background: rgba(59, 66, 82, 0.4);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(76, 86, 106, 0.5);
+            background: var(--glass-fill);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .glass-card:hover {
             transform: translateY(-8px);
-            background: rgba(59, 66, 82, 0.6);
-            border-color: var(--nord8);
+            background: rgba(36, 40, 59, 0.78);
+            border-color: rgba(122, 162, 247, 0.45);
         }
 
         .hero-gradient {
-            background: radial-gradient(circle at 50% -20%, rgba(136, 192, 208, 0.15) 0%, transparent 50%);
+            background:
+                radial-gradient(circle at 20% 0%, rgba(122, 162, 247, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 20%, rgba(125, 207, 255, 0.08) 0%, transparent 45%);
         }
 
         .feature-icon {
-            background: linear-gradient(135deg, var(--nord1) 0%, var(--nord2) 100%);
+            background: linear-gradient(135deg, rgba(122, 162, 247, 0.18) 0%, rgba(125, 207, 255, 0.08) 100%);
+            border: 1px solid rgba(122, 162, 247, 0.22);
         }
 
         .cta-button {
-            background-color: var(--nord8);
-            color: var(--nord0);
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            color: #11131c;
             transition: all 0.3s ease;
         }
 
         .cta-button:hover {
-            background-color: var(--nord9);
             transform: scale(1.05);
+            box-shadow: 0 10px 28px rgba(122, 162, 247, 0.35);
         }
 
         .cta-button-disabled {
-            background-color: var(--nord3);
-            color: var(--nord4);
+            background-color: rgba(36, 40, 59, 0.8);
+            color: var(--text-muted);
+            border: 1px solid rgba(130, 141, 187, 0.25);
             opacity: 0.7;
             cursor: not-allowed;
         }
     </style>
 </head>
 
-<body class="antialiased selection:bg-[#88c0d0] selection:text-[#2e3440]">
+<body class="antialiased selection:bg-[#7aa2f7] selection:text-[#1a1b26]">
 
     <!-- Navigation -->
     <nav class="fixed top-0 w-full z-50 px-6 py-6 transition-all duration-300 backdrop-blur-sm">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
             <a href="#" class="text-lg font-bold tracking-[0.2em] nord-text-bright">DEEPLOTT.</a>
             <div class="hidden md:flex space-x-10 text-[11px] uppercase tracking-widest font-semibold">
-                <a href="#features" class="hover:text-[#88c0d0] transition-colors">Tính năng</a>
-                <a href="#why-us" class="hover:text-[#88c0d0] transition-colors">Tại sao chọn Deeplott</a>
-                <a href="#wiki" id="nav-wiki" class="hover:text-[#88c0d0] transition-colors"></a>
-                <a href="#download" class="hover:text-[#88c0d0] transition-colors">Tải ngay</a>
+                <a href="#features" class="hover:text-[#7aa2f7] transition-colors">Tính năng</a>
+                <a href="#why-us" class="hover:text-[#7aa2f7] transition-colors">Tại sao chọn Deeplott</a>
+                <a href="#wiki" id="nav-wiki" class="hover:text-[#7aa2f7] transition-colors"></a>
+                <a href="#download" class="hover:text-[#7aa2f7] transition-colors">Tải ngay</a>
             </div>
         </div>
     </nav>
@@ -107,10 +116,10 @@
                     minh</p>
                 <h1 class="text-5xl md:text-6xl font-bold nord-text-bright mb-6 leading-[1.1]">
                     Biến những con số khô khan thành <span
-                        class="text-transparent bg-clip-text bg-gradient-to-r from-[#88c0d0] to-[#a3be8c]">cơ hội thực
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">cơ hội thực
                         tế.</span>
                 </h1>
-                <p class="text-lg text-gray-400 mb-10 leading-relaxed font-light">
+                <p class="text-lg text-[#828dbb] mb-10 leading-relaxed font-light">
                     Deeplott là trợ lý hàng đầu giúp bạn theo dõi, phân tích và giải mã quy luật Vietlott dựa trên nền
                     tảng Big Data. Chơi khoa học thay vì chỉ dựa vào may mắn.
                 </p>
@@ -120,35 +129,35 @@
                         <i data-lucide="download" class="w-4 h-4 mr-2"></i> Tải Deeplott Ngay
                     </a>
                     <a href="#features"
-                        class="px-8 py-4 border border-[#4c566a] rounded-xl font-bold uppercase text-xs tracking-widest hover:bg-[#3b4252] transition-colors">
+                        class="px-8 py-4 border border-[#7aa2f7]/30 rounded-xl font-bold uppercase text-xs tracking-widest hover:bg-[#24283b] transition-colors">
                         Khám phá tính năng
                     </a>
                 </div>
             </div>
             <div class="relative">
                 <div class="glass-card p-4 rounded-[2rem] relative z-10">
-                    <div class="bg-[#2e3440] rounded-xl overflow-hidden border nord-border">
+                    <div class="bg-[#1a1b26] rounded-xl overflow-hidden border nord-border">
                         <div class="p-6 border-b nord-border flex justify-between items-center">
                             <span
-                                class="text-xs font-mono text-gray-500 uppercase tracking-tighter">Heatmap_Matrix_Analysis</span>
+                                class="text-xs font-mono text-[#828dbb] uppercase tracking-tighter">Heatmap_Matrix_Analysis</span>
                             <div class="flex space-x-1">
-                                <div class="w-2 h-2 rounded-full bg-[#bf616a]"></div>
-                                <div class="w-2 h-2 rounded-full bg-[#ebcb8b]"></div>
-                                <div class="w-2 h-2 rounded-full bg-[#a3be8c]"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#f7768e]"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#e0af68]"></div>
+                                <div class="w-2 h-2 rounded-full bg-[#9ece6a]"></div>
                             </div>
                         </div>
                         <div class="p-8 grid grid-cols-7 gap-2">
                             <script>
                                 for (let i = 1; i <= 35; i++) {
                                     const op = Math.random();
-                                    document.write(`<div class="h-8 rounded-sm bg-[#88c0d0]" style="opacity: ${op < 0.2 ? 0.1 : op}"></div>`);
+                                    document.write(`<div class="h-8 rounded-sm bg-[#7aa2f7]" style="opacity: ${op < 0.2 ? 0.1 : op}"></div>`);
                                 }
                             </script>
                         </div>
                     </div>
                 </div>
-                <div class="absolute -top-10 -right-10 w-64 h-64 bg-[#88c0d0]/5 blur-[80px]"></div>
-                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-[#a3be8c]/5 blur-[80px]"></div>
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-[#7aa2f7]/10 blur-[80px]"></div>
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-[#9ece6a]/10 blur-[80px]"></div>
             </div>
         </div>
     </section>
@@ -157,7 +166,7 @@
     <section id="features" class="py-32 px-6">
         <div class="max-w-6xl mx-auto">
             <div class="text-center mb-24">
-                <h2 class="text-xs uppercase tracking-[0.3em] text-gray-500 mb-4">Core Capabilities</h2>
+                <h2 class="text-xs uppercase tracking-[0.3em] text-[#828dbb] mb-4">Core Capabilities</h2>
                 <h3 class="text-3xl md:text-4xl font-bold nord-text-bright">Công cụ chuyên sâu</h3>
             </div>
 
@@ -168,7 +177,7 @@
                         <i data-lucide="grid" class="w-6 h-6 nord-text-accent"></i>
                     </div>
                     <h4 class="text-xl font-bold nord-text-bright mb-4">Bản đồ Nhiệt (Heatmap)</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">Nhận diện vùng "Số Nóng" dày đặc và vùng "Số Lạnh"
+                    <p class="text-[#828dbb] text-sm leading-relaxed">Nhận diện vùng "Số Nóng" dày đặc và vùng "Số Lạnh"
                         đã lâu chưa về qua tần suất và độ trễ.</p>
                 </div>
 
@@ -178,7 +187,7 @@
                         <i data-lucide="bar-chart-2" class="w-6 h-6 nord-text-accent"></i>
                     </div>
                     <h4 class="text-xl font-bold nord-text-bright mb-4">Thống kê & Biểu đồ</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">Theo dõi biến thiên tổng giá trị, chẵn/lẻ, to/xỉu
+                    <p class="text-[#828dbb] text-sm leading-relaxed">Theo dõi biến thiên tổng giá trị, chẵn/lẻ, to/xỉu
                         và các cặp số thường xuyên xuất hiện cùng nhau.</p>
                 </div>
 
@@ -188,7 +197,7 @@
                         <i data-lucide="alert-triangle" class="w-6 h-6 nord-text-accent"></i>
                     </div>
                     <h4 class="text-xl font-bold nord-text-bright mb-4">Cảnh báo Ngưỡng rơi</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">Tự động báo động khi một bộ số sắp chạm ngưỡng kỷ
+                    <p class="text-[#828dbb] text-sm leading-relaxed">Tự động báo động khi một bộ số sắp chạm ngưỡng kỷ
                         lục "gan", giúp nắm bắt thời điểm vàng.</p>
                 </div>
 
@@ -198,7 +207,7 @@
                         <i data-lucide="trending-up" class="w-6 h-6 nord-text-accent"></i>
                     </div>
                     <h4 class="text-xl font-bold nord-text-bright mb-4">Số Kéo & Số Nợ</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">Khám phá thuật toán dẫn dắt Lead & Follow và chỉ số
+                    <p class="text-[#828dbb] text-sm leading-relaxed">Khám phá thuật toán dẫn dắt Lead & Follow và chỉ số
                         Overdue để đánh giá độ "khát" của số.</p>
                 </div>
 
@@ -208,7 +217,7 @@
                         <i data-lucide="shield-check" class="w-6 h-6 nord-text-accent"></i>
                     </div>
                     <h4 class="text-xl font-bold nord-text-bright mb-4">Kiểm tra Chất lượng</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">Chấm điểm bộ số dựa trên lịch sử trúng thưởng và
+                    <p class="text-[#828dbb] text-sm leading-relaxed">Chấm điểm bộ số dựa trên lịch sử trúng thưởng và
                         các chỉ số thống kê xác suất thực tế.</p>
                 </div>
 
@@ -218,7 +227,7 @@
                         <i data-lucide="heart" class="w-6 h-6 nord-text-accent"></i>
                     </div>
                     <h4 class="text-xl font-bold nord-text-bright mb-4">Quản lý Yêu thích</h4>
-                    <p class="text-gray-400 text-sm leading-relaxed">Lưu trữ không giới hạn bộ số tâm đắc, hỗ trợ soạn
+                    <p class="text-[#828dbb] text-sm leading-relaxed">Lưu trữ không giới hạn bộ số tâm đắc, hỗ trợ soạn
                         tin nhắn mua vé SMS nhanh và chính xác.</p>
                 </div>
             </div>
@@ -226,42 +235,42 @@
     </section>
 
     <!-- Why Choose Section -->
-    <section id="why-us" class="py-32 px-6 bg-[#3b4252]/20">
+    <section id="why-us" class="py-32 px-6 bg-[#24283b]/30">
         <div class="max-w-6xl mx-auto">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
                 <div>
-                    <h2 class="text-xs uppercase tracking-[0.3em] text-gray-500 mb-4">The Advantage</h2>
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#828dbb] mb-4">The Advantage</h2>
                     <h3 class="text-3xl font-bold nord-text-bright mb-8">Tại sao nên chọn Deeplott?</h3>
                     <ul class="space-y-6">
                         <li class="flex items-start space-x-4">
-                            <div class="mt-1"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#a3be8c]"></i></div>
+                            <div class="mt-1"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#9ece6a]"></i></div>
                             <div>
                                 <span class="block font-bold nord-text-bright">Dữ liệu chính xác</span>
-                                <span class="text-sm text-gray-500">Cập nhật kết quả Vietlott mới nhất ngay sau mỗi kỳ
+                                <span class="text-sm text-[#828dbb]">Cập nhật kết quả Vietlott mới nhất ngay sau mỗi kỳ
                                     quay số.</span>
                             </div>
                         </li>
                         <li class="flex items-start space-x-4">
-                            <div class="mt-1"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#a3be8c]"></i></div>
+                            <div class="mt-1"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#9ece6a]"></i></div>
                             <div>
                                 <span class="block font-bold nord-text-bright">Trực quan hóa dữ liệu</span>
-                                <span class="text-sm text-gray-500">Biến các bảng số phức tạp thành biểu đồ trực quan,
+                                <span class="text-sm text-[#828dbb]">Biến các bảng số phức tạp thành biểu đồ trực quan,
                                     dễ hiểu.</span>
                             </div>
                         </li>
                         <li class="flex items-start space-x-4">
-                            <div class="mt-1"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#a3be8c]"></i></div>
+                            <div class="mt-1"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#9ece6a]"></i></div>
                             <div>
                                 <span class="block font-bold nord-text-bright">Bảo mật & Riêng tư</span>
-                                <span class="text-sm text-gray-500">Dữ liệu cá nhân và bộ số yêu thích của bạn được mã
+                                <span class="text-sm text-[#828dbb]">Dữ liệu cá nhân và bộ số yêu thích của bạn được mã
                                     hóa an toàn tuyệt đối.</span>
                             </div>
                         </li>
                         <li class="flex items-start space-x-4">
-                            <div class="mt-1"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#a3be8c]"></i></div>
+                            <div class="mt-1"><i data-lucide="check-circle-2" class="w-5 h-5 text-[#9ece6a]"></i></div>
                             <div>
                                 <span class="block font-bold nord-text-bright">Cập nhật liên tục</span>
-                                <span class="text-sm text-gray-500">Hệ thống thuật toán phân tích được tối ưu hóa dựa
+                                <span class="text-sm text-[#828dbb]">Hệ thống thuật toán phân tích được tối ưu hóa dựa
                                     trên biến động dữ liệu mới nhất.</span>
                             </div>
                         </li>
@@ -270,11 +279,11 @@
                 <div class="grid grid-cols-2 gap-6">
                     <div class="glass-card p-10 rounded-3xl text-center">
                         <div class="text-4xl font-bold nord-text-accent mb-2">99%</div>
-                        <div class="text-[10px] uppercase tracking-widest text-gray-500">Dữ liệu chuẩn</div>
+                        <div class="text-[10px] uppercase tracking-widest text-[#828dbb]">Dữ liệu chuẩn</div>
                     </div>
                     <div class="glass-card p-10 rounded-3xl text-center mt-8">
                         <div class="text-4xl font-bold nord-text-accent mb-2">24/7</div>
-                        <div class="text-[10px] uppercase tracking-widest text-gray-500">Hỗ trợ dữ liệu</div>
+                        <div class="text-[10px] uppercase tracking-widest text-[#828dbb]">Hỗ trợ dữ liệu</div>
                     </div>
                 </div>
             </div>
@@ -288,34 +297,34 @@
                 <!-- Minh họa trực quan cho Wiki -->
                 <div class="relative group">
                     <div
-                        class="absolute -inset-1 bg-gradient-to-r from-[#88c0d0] to-[#a3be8c] rounded-[2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
+                        class="absolute -inset-1 bg-gradient-to-r from-[#7aa2f7] to-[#9ece6a] rounded-[2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200">
                     </div>
                     <div class="glass-card p-8 rounded-[2rem] relative z-10">
                         <div class="flex flex-col space-y-6">
                             <div class="flex items-center space-x-4">
-                                <div class="w-10 h-10 rounded-full bg-[#88c0d0]/20 flex items-center justify-center">
-                                    <i data-lucide="book-open" class="w-5 h-5 text-[#88c0d0]"></i>
+                                <div class="w-10 h-10 rounded-full bg-[#7aa2f7]/20 flex items-center justify-center">
+                                    <i data-lucide="book-open" class="w-5 h-5 text-[#7aa2f7]"></i>
                                 </div>
                                 <span id="wiki-illu-title"
-                                    class="text-[10px] font-mono text-gray-500 uppercase tracking-widest"></span>
+                                    class="text-[10px] font-mono text-[#828dbb] uppercase tracking-widest"></span>
                             </div>
                             <div class="space-y-3 font-mono text-[9px]">
-                                <div id="wiki-illu-1" class="text-[#88c0d0]/70"></div>
-                                <div id="wiki-illu-2" class="text-[#a3be8c]/70"></div>
-                                <div id="wiki-illu-3" class="text-[#ebcb8b]/70"></div>
+                                <div id="wiki-illu-1" class="text-[#7aa2f7]/80"></div>
+                                <div id="wiki-illu-2" class="text-[#9ece6a]/80"></div>
+                                <div id="wiki-illu-3" class="text-[#e0af68]/80"></div>
                             </div>
                             <div class="pt-4 grid grid-cols-2 gap-4">
                                 <div
-                                    class="p-4 bg-[#2e3440] rounded-xl border border-[#4c566a] flex flex-col items-center">
-                                    <i data-lucide="sigma" class="w-6 h-6 text-[#ebcb8b] mb-2"></i>
+                                    class="p-4 bg-[#1a1b26] rounded-xl border border-[#7aa2f7]/20 flex flex-col items-center">
+                                    <i data-lucide="sigma" class="w-6 h-6 text-[#e0af68] mb-2"></i>
                                     <span id="label-poisson"
-                                        class="text-[8px] uppercase tracking-tighter text-gray-500"></span>
+                                        class="text-[8px] uppercase tracking-tighter text-[#828dbb]"></span>
                                 </div>
                                 <div
-                                    class="p-4 bg-[#2e3440] rounded-xl border border-[#4c566a] flex flex-col items-center">
-                                    <i data-lucide="line-chart" class="w-6 h-6 text-[#a3be8c] mb-2"></i>
+                                    class="p-4 bg-[#1a1b26] rounded-xl border border-[#7aa2f7]/20 flex flex-col items-center">
+                                    <i data-lucide="line-chart" class="w-6 h-6 text-[#9ece6a] mb-2"></i>
                                     <span id="label-knn"
-                                        class="text-[8px] uppercase tracking-tighter text-gray-500"></span>
+                                        class="text-[8px] uppercase tracking-tighter text-[#828dbb]"></span>
                                 </div>
                             </div>
                         </div>
@@ -324,11 +333,11 @@
 
                 <!-- Nội dung văn bản giới thiệu Wiki -->
                 <div>
-                    <h2 id="wiki-tag" class="text-xs uppercase tracking-[0.3em] text-gray-500 mb-4">Knowledge & Theory
+                    <h2 id="wiki-tag" class="text-xs uppercase tracking-[0.3em] text-[#828dbb] mb-4">Knowledge & Theory
                     </h2>
                     <h3 id="wiki-title" class="text-3xl md:text-4xl font-bold nord-text-bright mb-6 leading-tight">Khám
                         phá thuật toán Deeplott chuyên sâu</h3>
-                    <p id="wiki-desc" class="text-gray-400 mb-10 leading-relaxed font-light">
+                    <p id="wiki-desc" class="text-[#828dbb] mb-10 leading-relaxed font-light">
                         Tìm hiểu các nguyên lý khoa học đằng sau việc phân tích dữ liệu xổ số. Từ phân phối Poisson đến
                         các mô hình AI, Wiki Deeplott cung cấp hướng dẫn chi tiết giúp bạn làm chủ mọi con số.
                     </p>
@@ -346,7 +355,7 @@
     <section id="download" class="py-40 px-6 text-center">
         <div class="max-w-3xl mx-auto">
             <h2 class="text-4xl md:text-5xl font-bold nord-text-bright mb-8">Làm chủ những con số ngay hôm nay.</h2>
-            <p class="text-gray-400 mb-12">Nâng tầm chiến thuật chơi Vietlott của bạn với trợ lý dữ liệu hàng đầu.</p>
+            <p class="text-[#828dbb] mb-12">Nâng tầm chiến thuật chơi Vietlott của bạn với trợ lý dữ liệu hàng đầu.</p>
 
             <div class="flex flex-col md:flex-row justify-center items-start gap-8">
                 <!-- App Store Column -->
@@ -368,7 +377,7 @@
                 </div>
             </div>
 
-            <p class="mt-20 text-[10px] text-gray-600 italic max-w-lg mx-auto leading-relaxed">
+            <p class="mt-20 text-[10px] text-[#828dbb]/80 italic max-w-lg mx-auto leading-relaxed">
                 Lưu ý: Ứng dụng chỉ cung cấp dữ liệu thống kê và phân tích, không bao gồm chức năng cá cược hoặc cam kết
                 tỷ lệ trúng thưởng 100%.
             </p>
@@ -376,15 +385,15 @@
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 px-6 border-t border-[#3b4252]/30">
+    <footer class="py-12 px-6 border-t border-[#7aa2f7]/15">
         <div
-            class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-gray-600 gap-6">
+            class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-[#828dbb] gap-6">
             <p>© 2026 DEEPLOTT ANALYTICS</p>
             <div class="flex space-x-8">
                 <a href="policy.html" class="hover:text-white transition-colors">Privacy Policy</a>
                 <a href="term.html" class="hover:text-white transition-colors">Terms of Service</a>
             </div>
-            <p>Nordic Minimalism</p>
+            <p>Tokyo Night Edition</p>
         </div>
     </footer>
 
@@ -428,10 +437,10 @@
         window.addEventListener('scroll', () => {
             const nav = document.querySelector('nav');
             if (window.scrollY > 50) {
-                nav.classList.add('bg-[#2e3440]/90', 'py-4', 'border-b', 'nord-border');
+                nav.classList.add('bg-[#1a1b26]/90', 'py-4', 'border-b', 'nord-border');
                 nav.classList.remove('py-6');
             } else {
-                nav.classList.remove('bg-[#2e3440]/90', 'py-4', 'border-b', 'nord-border');
+                nav.classList.remove('bg-[#1a1b26]/90', 'py-4', 'border-b', 'nord-border');
                 nav.classList.add('py-6');
             }
         });
