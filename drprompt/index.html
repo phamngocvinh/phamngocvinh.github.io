@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Prompt | Viện đặc trị prompt lan man — Zenith Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-base: #1a1b26;
+            --bg-elevated: #24283b;
+            --glass-fill: rgba(36, 40, 59, 0.55);
+            --glass-border: rgba(122, 162, 247, 0.18);
+            --text-primary: #d3dbf7;
+            --text-strong: #eef2ff;
+            --text-muted: #828dbb;
+            --accent-blue: #7aa2f7;
+            --accent-cyan: #7dcfff;
+            --accent-purple: #bb9af7;
+            --accent-green: #9ece6a;
+            --accent-yellow: #e0af68;
+            --accent-red: #f7768e;
+            --monitor: #0b0d13;
+            --monitor-glow: #7cf0b4;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .glass-card {
+            background: var(--glass-fill);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            background: rgba(36, 40, 59, 0.78);
+            border-color: rgba(122, 162, 247, 0.45);
+        }
+
+        .monitor-screen {
+            background: var(--monitor);
+            border: 1px solid rgba(124, 240, 180, 0.22);
+            box-shadow: 0 0 40px rgba(124, 240, 180, 0.06);
+        }
+
+        .hero-gradient {
+            background:
+                radial-gradient(circle at 20% 0%, rgba(122, 162, 247, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 20%, rgba(124, 240, 180, 0.08) 0%, transparent 45%);
+        }
+
+        .feature-icon {
+            background: linear-gradient(135deg, rgba(122, 162, 247, 0.18) 0%, rgba(125, 207, 255, 0.08) 100%);
+            border: 1px solid rgba(122, 162, 247, 0.22);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
+            color: #11131c;
+            transition: all 0.25s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(122, 162, 247, 0.35);
+        }
+
+        .cta-button-disabled {
+            background-color: rgba(36, 40, 59, 0.8);
+            color: var(--text-muted);
+            border: 1px solid rgba(130, 141, 187, 0.25);
+            cursor: not-allowed;
+        }
+
+        .strike-cut {
+            text-decoration: line-through;
+            text-decoration-color: var(--accent-red);
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-[#7aa2f7] selection:text-[#1a1b26]">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 px-6 py-5 transition-all duration-300 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="w-8 h-8 rounded-lg bg-[#7aa2f7]/15 border border-[#7aa2f7]/40 flex items-center justify-center text-[#7dcfff] font-mono-code text-sm font-bold group-hover:border-[#7cf0b4] transition-colors">
+                    Rx
+                </span>
+                <span class="text-base font-extrabold tracking-[0.18em] text-[#eef2ff]">DR. PROMPT.</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8 text-[11px] uppercase tracking-widest font-semibold text-[#828dbb]">
+                <a href="#mechanics" class="hover:text-[#7dcfff] transition-colors" data-i18n="navMechanics">Cơ chế</a>
+                <a href="#chapters" class="hover:text-[#7dcfff] transition-colors" data-i18n="navChapters">6 Chương</a>
+                <a href="#editions" class="hover:text-[#7dcfff] transition-colors" data-i18n="navEditions">Phiên bản</a>
+                <a href="#download" class="hover:text-[#7dcfff] transition-colors" data-i18n="navDownload">Tải game</a>
+            </div>
+
+            <button id="langToggle" class="px-3.5 py-2 rounded-lg bg-[#24283b]/80 hover:bg-[#24283b] border border-[#7aa2f7]/30 text-[11px] font-bold uppercase tracking-widest text-[#eef2ff] transition-all">
+                EN
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center px-6 hero-gradient pt-28 pb-20">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+                <p class="text-xs sm:text-sm text-[#7cf0b4] font-mono-code mb-4 tracking-tight" data-i18n="heroKicker">
+                    // Viện đặc trị prompt lan man · Zenith Studio
+                </p>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#eef2ff] mb-6 leading-[1.1] tracking-tight" data-i18n="heroTitle">
+                    Cắt chữ thừa.<br>
+                    Giữ dữ kiện.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#7cf0b4]">Trị dứt bệnh prompt.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-[#d3dbf7]/80 mb-9 leading-relaxed font-light" data-i18n="heroDesc">
+                    Không cần gõ lại một chữ nào. Vào vai bác sĩ trực xử lý các "bệnh nhân" prompt dài dòng từ đồng nghiệp: cắt đoạn nhiễu, nén câu rườm rà, sắp xếp 4 khối chuẩn và đính kèm đúng file để đạt 5 sao.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#download" class="cta-button px-7 py-4 rounded-xl font-bold uppercase text-xs tracking-widest flex items-center">
+                        <i data-lucide="smartphone" class="w-4 h-4 mr-2"></i>
+                        <span data-i18n="heroCtaPrimary">Sắp ra mắt Mobile</span>
+                    </a>
+                    <a href="#mechanics" class="px-7 py-4 border border-[#7aa2f7]/30 rounded-xl font-bold uppercase text-xs tracking-widest text-[#eef2ff] hover:bg-[#24283b] transition-colors flex items-center">
+                        <i data-lucide="stethoscope" class="w-4 h-4 mr-2 text-[#7dcfff]"></i>
+                        <span data-i18n="heroCtaSecondary">Xem cách chơi</span>
+                    </a>
+                </div>
+
+                <!-- Quick Stats Strip -->
+                <div class="mt-10 pt-8 border-t border-[#7aa2f7]/15 grid grid-cols-3 gap-4 max-w-md">
+                    <div>
+                        <div class="text-2xl font-extrabold text-[#eef2ff] font-mono-code">27</div>
+                        <div class="text-[11px] uppercase tracking-wider text-[#828dbb]" data-i18n="statLevels">Ca bệnh / 6 Chương</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-extrabold text-[#7cf0b4] font-mono-code">10</div>
+                        <div class="text-[11px] uppercase tracking-wider text-[#828dbb]" data-i18n="statChallenges">Thử thách khắc nghiệt</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-extrabold text-[#e0af68] font-mono-code">0</div>
+                        <div class="text-[11px] uppercase tracking-wider text-[#828dbb]" data-i18n="statAds">Quảng cáo / Cày cuốc</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive-looking Clinical Triage Mockup -->
+            <div class="lg:col-span-6 relative">
+                <div class="glass-card p-5 sm:p-6 rounded-[1.75rem] relative z-10">
+                    <!-- Top Bar -->
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#7aa2f7]/15">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#7cf0b4] animate-pulse"></span>
+                            <span class="text-xs font-mono-code text-[#828dbb] uppercase tracking-wider" data-i18n="mockHeader">CASE #C1-02 · TRIAGE_MONITOR</span>
+                        </div>
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-[#7cf0b4]/10 text-[#7cf0b4] border border-[#7cf0b4]/25">
+                            48 / 60 words
+                        </span>
+                    </div>
+
+                    <!-- Patient Prompt Segments -->
+                    <div class="space-y-3 text-xs sm:text-sm font-mono-code">
+                        <div class="p-3.5 rounded-xl bg-[#f7768e]/10 border border-[#f7768e]/25 flex items-start justify-between gap-3">
+                            <p class="strike-cut leading-relaxed" data-i18n="mockSeg1">
+                                "Chào AI thân mến, hôm nay trời hơi mưa nên mình nhờ bạn giúp chút việc này nhé, mong bạn thông cảm..."
+                            </p>
+                            <span class="shrink-0 px-2 py-0.5 rounded bg-[#f7768e]/20 text-[#f7768e] text-[10px] font-bold uppercase" data-i18n="tagCut">Cắt</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-[#e0af68]/10 border border-[#e0af68]/25 flex items-start justify-between gap-3">
+                            <p class="text-[#eef2ff] leading-relaxed" data-i18n="mockSeg2">
+                                "Viết email xin lỗi khách hàng doanh nghiệp vì sự cố gián đoạn thanh toán lúc 14:00."
+                            </p>
+                            <span class="shrink-0 px-2 py-0.5 rounded bg-[#e0af68]/20 text-[#e0af68] text-[10px] font-bold uppercase" data-i18n="tagCompress">Nén</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-[#9ece6a]/10 border border-[#9ece6a]/25 flex items-start justify-between gap-3">
+                            <p class="text-[#eef2ff] leading-relaxed" data-i18n="mockSeg3">
+                                "Giữ giọng văn trang trọng, nêu rõ thời gian khắc phục trong 2 giờ, không hứa bồi thường tiền mặt."
+                            </p>
+                            <span class="shrink-0 px-2 py-0.5 rounded bg-[#9ece6a]/20 text-[#9ece6a] text-[10px] font-bold uppercase" data-i18n="tagKeep">Giữ</span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Monitor Result -->
+                    <div class="monitor-screen mt-4 p-4 rounded-xl flex items-center justify-between">
+                        <div>
+                            <div class="text-[10px] uppercase tracking-widest text-[#7cf0b4]/70 font-mono-code" data-i18n="mockVerdictLabel">PHÁN QUYẾT</div>
+                            <div class="text-sm font-bold text-[#eef2ff]" data-i18n="mockVerdictTitle">Đủ dữ kiện · Dưới trần từ</div>
+                        </div>
+                        <div class="flex items-center gap-1 text-[#e0af68]">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-8 -right-8 w-64 h-64 bg-[#7aa2f7]/10 blur-[90px] pointer-events-none"></div>
+                <div class="absolute -bottom-8 -left-8 w-64 h-64 bg-[#7cf0b4]/10 blur-[90px] pointer-events-none"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mechanics Section -->
+    <section id="mechanics" class="py-28 px-6 border-t border-[#7aa2f7]/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-xs uppercase tracking-[0.3em] text-[#7dcfff] font-mono-code mb-4" data-i18n="mechKicker">// Cơ chế cốt lõi</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-[#eef2ff]" data-i18n="mechTitle">Ba lăng kính phẫu thuật Prompt</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Card 1 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center mb-6">
+                        <i data-lucide="scissors" class="w-6 h-6 text-[#f7768e]"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-3" data-i18n="m1Title">Cắt, Nén hoặc Giữ</h4>
+                    <p class="text-[#d3dbf7]/75 text-sm leading-relaxed" data-i18n="m1Desc">
+                        Không gõ phím dài dòng. Mỗi đoạn chỉ có 3 thao tác: Giữ nguyên dữ kiện sống còn, Nén câu rườm rà hoặc Cắt bỏ lời xã giao vô nghĩa.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center mb-6">
+                        <i data-lucide="layers" class="w-6 h-6 text-[#7aa2f7]"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-3" data-i18n="m2Title">Cấu trúc 4 Khối chuẩn</h4>
+                    <p class="text-[#d3dbf7]/75 text-sm leading-relaxed" data-i18n="m2Desc">
+                        Từ Chương 2, phân loại từng đoạn vào đúng 4 khối bất biến: Vai trò → Nhiệm vụ → Ngữ cảnh → Ràng buộc để AI hiểu đúng ngay lần đầu.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center mb-6">
+                        <i data-lucide="paperclip" class="w-6 h-6 text-[#7dcfff]"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-3" data-i18n="m3Title">Kẹp File & Ngân sách Token</h4>
+                    <p class="text-[#d3dbf7]/75 text-sm leading-relaxed" data-i18n="m3Desc">
+                        Từ Chương 3, chọn đúng tài liệu đính kèm. Kẹp thừa file vừa ngốn ngân sách token vừa khiến AI bị nhiễu thông tin.
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center mb-6">
+                        <i data-lucide="award" class="w-6 h-6 text-[#e0af68]"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-3" data-i18n="m4Title">Chấm điểm 1–5 Sao</h4>
+                    <p class="text-[#d3dbf7]/75 text-sm leading-relaxed" data-i18n="m4Desc">
+                        Engine cục bộ chấm điểm minh bạch theo mục tiêu ca bệnh. Đạt 4 sao để qua ca, 5 sao để nhận vương miện. Không có thua vĩnh viễn.
+                    </p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center mb-6">
+                        <i data-lucide="flame" class="w-6 h-6 text-[#bb9af7]"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-3" data-i18n="m5Title">Thử thách & Dụng cụ trực</h4>
+                    <p class="text-[#d3dbf7]/75 text-sm leading-relaxed" data-i18n="m5Desc">
+                        10 màn Thử thách khắc nghiệt cùng 6 dụng cụ hỗ trợ (Ống nghe, Máy đo trần, Kính lúp, Hội chẩn...) giúp bạn gỡ bí khi gặp ca khó.
+                    </p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center mb-6">
+                        <i data-lucide="wifi-off" class="w-6 h-6 text-[#7cf0b4]"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-3" data-i18n="m6Title">Chơi Offline & Đồng bộ Cloud</h4>
+                    <p class="text-[#d3dbf7]/75 text-sm leading-relaxed" data-i18n="m6Desc">
+                        Chấm điểm và lưu tiến trình ngay trên máy. Hỗ trợ bảng xếp hạng, thành tựu & đồng bộ Cloud qua Google Play Games và Apple Game Center.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 Chapters Roadmap -->
+    <section id="chapters" class="py-28 px-6 bg-[#24283b]/30 border-t border-[#7aa2f7]/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div>
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#7cf0b4] font-mono-code mb-3" data-i18n="chapKicker">// Lộ trình 6 Khoa điều trị</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-[#eef2ff]" data-i18n="chapTitle">27 ca bệnh từ cơ bản đến đại phẫu</h3>
+                </div>
+                <p class="text-sm text-[#828dbb] max-w-md" data-i18n="chapSubtitle">
+                    Mỗi chương mở khóa một kỹ năng viết prompt thực chiến, đi kèm Sổ tay Kỹ thuật giải thích nguyên lý đằng sau.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-mono-code text-[#7aa2f7] font-bold">CH.01</span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#7cf0b4]/15 text-[#7cf0b4] font-semibold" data-i18n="freeBadge">Miễn phí</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-2" data-i18n="c1Title">Cấp cứu Prompt</h4>
+                    <p class="text-xs text-[#828dbb] leading-relaxed" data-i18n="c1Desc">6 ca nền tảng: loại bỏ câu xã giao, giữ tên, số liệu và mốc thời gian quan trọng.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-mono-code text-[#7aa2f7] font-bold">CH.02</span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#7aa2f7]/15 text-[#7aa2f7] font-semibold" data-i18n="c2Badge">5 ca</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-2" data-i18n="c2Title">Cấu trúc 4 Khối</h4>
+                    <p class="text-xs text-[#828dbb] leading-relaxed" data-i18n="c2Desc">Sắp xếp prompt vào khung Vai trò, Nhiệm vụ, Ngữ cảnh, Ràng buộc một cách kỷ luật.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-mono-code text-[#7aa2f7] font-bold">CH.03</span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#7aa2f7]/15 text-[#7aa2f7] font-semibold" data-i18n="c3Badge">4 ca</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-2" data-i18n="c3Title">Kẹp File & Ngữ cảnh</h4>
+                    <p class="text-xs text-[#828dbb] leading-relaxed" data-i18n="c3Desc">Chọn đúng tài liệu cần đính kèm và cân đối ngân sách token cho từng yêu cầu.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-mono-code text-[#bb9af7] font-bold">CH.04</span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#bb9af7]/15 text-[#bb9af7] font-semibold" data-i18n="c4Badge">4 ca</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-2" data-i18n="c4Title">Khuôn mẫu Đầu ra</h4>
+                    <p class="text-xs text-[#828dbb] leading-relaxed" data-i18n="c4Desc">Ép định dạng JSON, bảng biểu, script và kiểm soát chặt chẽ dữ liệu đầu ra.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-mono-code text-[#bb9af7] font-bold">CH.05</span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#bb9af7]/15 text-[#bb9af7] font-semibold" data-i18n="c5Badge">4 ca</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-2" data-i18n="c5Title">Dụng cụ AI</h4>
+                    <p class="text-xs text-[#828dbb] leading-relaxed" data-i18n="c5Desc">Xử lý bài toán tra cứu, tính toán và phối hợp công cụ mà không để AI tự bịa số liệu.</p>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl">
+                    <div class="flex justify-between items-center mb-3">
+                        <span class="text-xs font-mono-code text-[#f7768e] font-bold">CH.06</span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#f7768e]/15 text-[#f7768e] font-semibold" data-i18n="c6Badge">4 ca</span>
+                    </div>
+                    <h4 class="text-lg font-bold text-[#eef2ff] mb-2" data-i18n="c6Title">Đại phẫu Tổng lực</h4>
+                    <p class="text-xs text-[#828dbb] leading-relaxed" data-i18n="c6Desc">Kết hợp toàn bộ 3 lăng kính chữ, khối và file trên những ca bệnh phức tạp nhất.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editions / Monetization -->
+    <section id="editions" class="py-28 px-6 border-t border-[#7aa2f7]/10">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-xs uppercase tracking-[0.3em] text-[#e0af68] font-mono-code mb-3" data-i18n="edKicker">// Mua 1 lần · Không quảng cáo</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-[#eef2ff] mb-4" data-i18n="edTitle">Trải nghiệm miễn phí, mở khóa trọn đời</h3>
+                <p class="text-sm text-[#828dbb]" data-i18n="edSubtitle">Không thuê bao định kỳ. Không quảng cáo chen ngang. Chơi offline trọn đời.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Free Trial -->
+                <div class="glass-card p-7 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] font-mono-code uppercase tracking-widest text-[#7cf0b4]" data-i18n="tier1Tag">Bản dùng thử</span>
+                        <h4 class="text-xl font-bold text-[#eef2ff] mt-2 mb-1" data-i18n="tier1Name">Miễn phí</h4>
+                        <div class="text-2xl font-extrabold text-[#eef2ff] font-mono-code mb-6">$0</div>
+                        <ul class="space-y-3 text-xs text-[#d3dbf7]/80">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#7cf0b4] shrink-0"></i><span data-i18n="tier1F1">Trọn bộ Chương 1 (6 ca)</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#7cf0b4] shrink-0"></i><span data-i18n="tier1F2">Ca mở đầu Chương 2 & Thử thách 1</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#7cf0b4] shrink-0"></i><span data-i18n="tier1F3">Không quảng cáo</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Standard -->
+                <div class="glass-card p-7 rounded-2xl flex flex-col justify-between border-[#7aa2f7]/40">
+                    <div>
+                        <span class="text-[10px] font-mono-code uppercase tracking-widest text-[#7aa2f7]" data-i18n="tier2Tag">Mua 1 lần</span>
+                        <h4 class="text-xl font-bold text-[#eef2ff] mt-2 mb-1" data-i18n="tier2Name">Gói Tiêu chuẩn</h4>
+                        <div class="text-2xl font-extrabold text-[#7dcfff] font-mono-code mb-6">$2.99</div>
+                        <ul class="space-y-3 text-xs text-[#d3dbf7]/80">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#7dcfff] shrink-0"></i><span data-i18n="tier2F1">Mở khóa trọn bộ Chương 2–6</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#7dcfff] shrink-0"></i><span data-i18n="tier2F2">Mở khóa toàn bộ Thử thách 2–10</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#7dcfff] shrink-0"></i><span data-i18n="tier2F3">Chơi offline trọn đời</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Supporter -->
+                <div class="glass-card p-7 rounded-2xl flex flex-col justify-between border-[#e0af68]/45">
+                    <div>
+                        <span class="text-[10px] font-mono-code uppercase tracking-widest text-[#e0af68]" data-i18n="tier3Tag">Ủng hộ Indie</span>
+                        <h4 class="text-xl font-bold text-[#eef2ff] mt-2 mb-1" data-i18n="tier3Name">Bác sĩ Hảo tâm</h4>
+                        <div class="text-2xl font-extrabold text-[#e0af68] font-mono-code mb-6">$4.99</div>
+                        <ul class="space-y-3 text-xs text-[#d3dbf7]/80">
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#e0af68] shrink-0"></i><span data-i18n="tier3F1">Toàn bộ quyền lợi Gói Tiêu chuẩn</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#e0af68] shrink-0"></i><span data-i18n="tier3F2">+60 Xu tiếp tế & Bộ 3 món hiếm</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-[#e0af68] shrink-0"></i><span data-i18n="tier3F3">Huy hiệu & Viền vàng trên Hồ sơ</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="py-32 px-6 text-center border-t border-[#7aa2f7]/10">
+        <div class="max-w-3xl mx-auto">
+            <p class="text-xs font-mono-code uppercase tracking-[0.3em] text-[#7cf0b4] mb-4" data-i18n="dlKicker">// Sẵn sàng nhận ca trực?</p>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-[#eef2ff] mb-6" data-i18n="dlTitle">Rèn tư duy Prompt mỗi ngày.</h2>
+            <p class="text-[#828dbb] mb-12 text-sm sm:text-base" data-i18n="dlDesc">
+                Phiên bản iOS & Android đang trong giai đoạn hoàn thiện cuối cùng để phát hành trên App Store và Google Play.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-5">
+                <button type="button" disabled class="cta-button-disabled px-8 py-4 rounded-2xl font-bold flex items-center justify-center w-full sm:w-auto gap-3">
+                    <i data-lucide="apple" class="w-5 h-5"></i>
+                    <span>App Store</span>
+                    <span class="text-[10px] font-mono-code uppercase px-2 py-0.5 rounded bg-[#7aa2f7]/15 text-[#7dcfff]" data-i18n="comingSoon">Coming Soon</span>
+                </button>
+
+                <button type="button" disabled class="cta-button-disabled px-8 py-4 rounded-2xl font-bold flex items-center justify-center w-full sm:w-auto gap-3">
+                    <i data-lucide="play" class="w-5 h-5"></i>
+                    <span>Google Play</span>
+                    <span class="text-[10px] font-mono-code uppercase px-2 py-0.5 rounded bg-[#7cf0b4]/15 text-[#7cf0b4]" data-i18n="comingSoon">Coming Soon</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-[#7aa2f7]/15">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-[#828dbb] gap-6">
+            <p>© 2026 DR. PROMPT • ZENITH STUDIO LTD</p>
+            <div class="flex space-x-8">
+                <a href="policy.html" class="hover:text-[#eef2ff] transition-colors">Privacy Policy</a>
+                <a href="term.html" class="hover:text-[#eef2ff] transition-colors">Terms of Service</a>
+                <a href="../zenith/index.html" class="hover:text-[#7dcfff] transition-colors">Zenith Studio</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const i18n = {
+            vi: {
+                navMechanics: 'Cơ chế',
+                navChapters: '6 Chương',
+                navEditions: 'Phiên bản',
+                navDownload: 'Tải game',
+                heroKicker: '// Viện đặc trị prompt lan man · Zenith Studio',
+                heroTitle: 'Cắt chữ thừa.<br>Giữ dữ kiện.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#7cf0b4]">Trị dứt bệnh prompt.</span>',
+                heroDesc: 'Không cần gõ lại một chữ nào. Vào vai bác sĩ trực xử lý các "bệnh nhân" prompt dài dòng từ đồng nghiệp: cắt đoạn nhiễu, nén câu rườm rà, sắp xếp 4 khối chuẩn và đính kèm đúng file để đạt 5 sao.',
+                heroCtaPrimary: 'Sắp ra mắt Mobile',
+                heroCtaSecondary: 'Xem cách chơi',
+                statLevels: 'Ca bệnh / 6 Chương',
+                statChallenges: 'Thử thách khắc nghiệt',
+                statAds: 'Quảng cáo / Cày cuốc',
+                mockHeader: 'CA #C1-02 · TRIAGE_MONITOR',
+                mockSeg1: '"Chào AI thân mến, hôm nay trời hơi mưa nên mình nhờ bạn giúp chút việc này nhé, mong bạn thông cảm..."',
+                mockSeg2: '"Viết email xin lỗi khách hàng doanh nghiệp vì sự cố gián đoạn thanh toán lúc 14:00."',
+                mockSeg3: '"Giữ giọng văn trang trọng, nêu rõ thời gian khắc phục trong 2 giờ, không hứa bồi thường tiền mặt."',
+                tagCut: 'Cắt',
+                tagCompress: 'Nén',
+                tagKeep: 'Giữ',
+                mockVerdictLabel: 'PHÁN QUYẾT',
+                mockVerdictTitle: 'Đủ dữ kiện · Dưới trần từ',
+                mechKicker: '// Cơ chế cốt lõi',
+                mechTitle: 'Ba lăng kính phẫu thuật Prompt',
+                m1Title: 'Cắt, Nén hoặc Giữ',
+                m1Desc: 'Không gõ phím dài dòng. Mỗi đoạn chỉ có 3 thao tác: Giữ nguyên dữ kiện sống còn, Nén câu rườm rà hoặc Cắt bỏ lời xã giao vô nghĩa.',
+                m2Title: 'Cấu trúc 4 Khối chuẩn',
+                m2Desc: 'Từ Chương 2, phân loại từng đoạn vào đúng 4 khối bất biến: Vai trò → Nhiệm vụ → Ngữ cảnh → Ràng buộc để AI hiểu đúng ngay lần đầu.',
+                m3Title: 'Kẹp File & Ngân sách Token',
+                m3Desc: 'Từ Chương 3, chọn đúng tài liệu đính kèm. Kẹp thừa file vừa ngốn ngân sách token vừa khiến AI bị nhiễu thông tin.',
+                m4Title: 'Chấm điểm 1–5 Sao',
+                m4Desc: 'Engine cục bộ chấm điểm minh bạch theo mục tiêu ca bệnh. Đạt 4 sao để qua ca, 5 sao để nhận vương miện. Không có thua vĩnh viễn.',
+                m5Title: 'Thử thách & Dụng cụ trực',
+                m5Desc: '10 màn Thử thách khắc nghiệt cùng 6 dụng cụ hỗ trợ (Ống nghe, Máy đo trần, Kính lúp, Hội chẩn...) giúp bạn gỡ bí khi gặp ca khó.',
+                m6Title: 'Chơi Offline & Đồng bộ Cloud',
+                m6Desc: 'Chấm điểm và lưu tiến trình ngay trên máy. Hỗ trợ bảng xếp hạng, thành tựu & đồng bộ Cloud qua Google Play Games và Apple Game Center.',
+                chapKicker: '// Lộ trình 6 Khoa điều trị',
+                chapTitle: '27 ca bệnh từ cơ bản đến đại phẫu',
+                chapSubtitle: 'Mỗi chương mở khóa một kỹ năng viết prompt thực chiến, đi kèm Sổ tay Kỹ thuật giải thích nguyên lý đằng sau.',
+                freeBadge: 'Miễn phí',
+                c1Title: 'Cấp cứu Prompt',
+                c1Desc: '6 ca nền tảng: loại bỏ câu xã giao, giữ tên, số liệu và mốc thời gian quan trọng.',
+                c2Badge: '5 ca',
+                c2Title: 'Cấu trúc 4 Khối',
+                c2Desc: 'Sắp xếp prompt vào khung Vai trò, Nhiệm vụ, Ngữ cảnh, Ràng buộc một cách kỷ luật.',
+                c3Badge: '4 ca',
+                c3Title: 'Kẹp File & Ngữ cảnh',
+                c3Desc: 'Chọn đúng tài liệu cần đính kèm và cân đối ngân sách token cho từng yêu cầu.',
+                c4Badge: '4 ca',
+                c4Title: 'Khuôn mẫu Đầu ra',
+                c4Desc: 'Ép định dạng JSON, bảng biểu, script và kiểm soát chặt chẽ dữ liệu đầu ra.',
+                c5Badge: '4 ca',
+                c5Title: 'Dụng cụ AI',
+                c5Desc: 'Xử lý bài toán tra cứu, tính toán và phối hợp công cụ mà không để AI tự bịa số liệu.',
+                c6Badge: '4 ca',
+                c6Title: 'Đại phẫu Tổng lực',
+                c6Desc: 'Kết hợp toàn bộ 3 lăng kính chữ, khối và file trên những ca bệnh phức tạp nhất.',
+                edKicker: '// Mua 1 lần · Không quảng cáo',
+                edTitle: 'Trải nghiệm miễn phí, mở khóa trọn đời',
+                edSubtitle: 'Không thuê bao định kỳ. Không quảng cáo chen ngang. Chơi offline trọn đời.',
+                tier1Tag: 'Bản dùng thử',
+                tier1Name: 'Miễn phí',
+                tier1F1: 'Trọn bộ Chương 1 (6 ca)',
+                tier1F2: 'Ca mở đầu Chương 2 & Thử thách 1',
+                tier1F3: 'Không quảng cáo',
+                tier2Tag: 'Mua 1 lần',
+                tier2Name: 'Gói Tiêu chuẩn',
+                tier2F1: 'Mở khóa trọn bộ Chương 2–6',
+                tier2F2: 'Mở khóa toàn bộ Thử thách 2–10',
+                tier2F3: 'Chơi offline trọn đời',
+                tier3Tag: 'Ủng hộ Indie',
+                tier3Name: 'Bác sĩ Hảo tâm',
+                tier3F1: 'Toàn bộ quyền lợi Gói Tiêu chuẩn',
+                tier3F2: '+60 Xu tiếp tế & Bộ 3 món hiếm',
+                tier3F3: 'Huy hiệu & Viền vàng trên Hồ sơ',
+                dlKicker: '// Sẵn sàng nhận ca trực?',
+                dlTitle: 'Rèn tư duy Prompt mỗi ngày.',
+                dlDesc: 'Phiên bản iOS & Android đang trong giai đoạn hoàn thiện cuối cùng để phát hành trên App Store và Google Play.',
+                comingSoon: 'Sắp ra mắt',
+            },
+            en: {
+                navMechanics: 'Mechanics',
+                navChapters: '6 Chapters',
+                navEditions: 'Editions',
+                navDownload: 'Download',
+                heroKicker: '// Clinic for Rambling Prompts · Zenith Studio',
+                heroTitle: 'Cut the fluff.<br>Keep the facts.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#7cf0b4]">Cure bad prompts.</span>',
+                heroDesc: 'Zero typing required. Step in as the on-call doctor treating bloated prompts from teammates: trim noise, compress wordy lines, sort into 4 blocks, and attach only the right context files to score 5 stars.',
+                heroCtaPrimary: 'Coming to Mobile',
+                heroCtaSecondary: 'How it works',
+                statLevels: 'Cases / 6 Chapters',
+                statChallenges: 'Hardcore Challenges',
+                statAds: 'Ads / Subscriptions',
+                mockHeader: 'CASE #C1-02 · TRIAGE_MONITOR',
+                mockSeg1: '"Dear friendly AI, it is raining today so I hope you do not mind helping me with a tiny favor..."',
+                mockSeg2: '"Write an apology email to enterprise clients for the payment outage at 14:00."',
+                mockSeg3: '"Keep a formal tone, state a 2-hour resolution window, and do not promise cash refunds."',
+                tagCut: 'Cut',
+                tagCompress: 'Compress',
+                tagKeep: 'Keep',
+                mockVerdictLabel: 'VERDICT',
+                mockVerdictTitle: 'All facts kept · Under word cap',
+                mechKicker: '// Core Mechanics',
+                mechTitle: 'Three Surgical Lenses for Prompting',
+                m1Title: 'Cut, Compress, or Keep',
+                m1Desc: 'No tedious retyping. Every segment has three clear actions: keep critical facts, pick a tighter compression, or cut empty pleasantries.',
+                m2Title: '4-Block Structure',
+                m2Desc: 'From Chapter 2, assign each segment to its proper block: Role → Task → Context → Constraints so AI gets it right the first time.',
+                m3Title: 'Context Files & Token Budget',
+                m3Desc: 'From Chapter 3, attach only the files the case truly needs. Extra attachments burn token budget and distract the model.',
+                m4Title: 'Deterministic 1–5 Star Scoring',
+                m4Desc: 'A local scoring engine checks every goal transparently. Score 4 stars to pass, 5 stars for a crown. No permanent fail state.',
+                m5Title: 'Challenges & Clinic Items',
+                m5Desc: 'Tackle 10 hardcore Challenge cases and use 6 optional clinic items (Stethoscope, Word Gauge, Loupe, Consult...) when stuck.',
+                m6Title: 'Offline-First & Cloud Sync',
+                m6Desc: 'Play and score completely offline. Optional leaderboards, achievements, and cloud save via Google Play Games and Apple Game Center.',
+                chapKicker: '// 6-Chapter Curriculum',
+                chapTitle: '27 clinical cases from triage to total surgery',
+                chapSubtitle: 'Each chapter unlocks a practical prompting skill, backed by an in-game Field Manual explaining the principles.',
+                freeBadge: 'Free',
+                c1Title: 'Emergency Prompting',
+                c1Desc: '6 foundational cases: strip filler, preserve names, numbers, and critical deadlines.',
+                c2Badge: '5 cases',
+                c2Title: '4-Block Structure',
+                c2Desc: 'Organize prompts cleanly into Role, Task, Context, and Constraints.',
+                c3Badge: '4 cases',
+                c3Title: 'Files & Context',
+                c3Desc: 'Select only relevant attachments while staying within the token budget.',
+                c4Badge: '4 cases',
+                c4Title: 'Output Schemas',
+                c4Desc: 'Enforce strict JSON, tables, and scripts without ambiguous instructions.',
+                c5Badge: '4 cases',
+                c5Title: 'AI Tools',
+                c5Desc: 'Handle lookups, calculations, and tool calls without letting the model hallucinate.',
+                c6Badge: '4 cases',
+                c6Title: 'Total Surgery',
+                c6Desc: 'Combine words, blocks, and context files on the most demanding multi-constraint cases.',
+                edKicker: '// One-Time Purchase · Zero Ads',
+                edTitle: 'Try free, unlock for life',
+                edSubtitle: 'No recurring subscriptions. Zero ads. Play offline forever.',
+                tier1Tag: 'Free Trial',
+                tier1Name: 'Starter',
+                tier1F1: 'Full Chapter 1 (6 cases)',
+                tier1F2: 'Chapter 2 opener & Challenge 1',
+                tier1F3: 'Zero ads',
+                tier2Tag: 'One-Time',
+                tier2Name: 'Standard Edition',
+                tier2F1: 'Unlock Chapters 2–6',
+                tier2F2: 'Unlock Hardcore Challenges 2–10',
+                tier2F3: 'Lifetime offline access',
+                tier3Tag: 'Indie Supporter',
+                tier3Name: 'Supporter Edition',
+                tier3F1: 'Everything in Standard Edition',
+                tier3F2: '+60 Supply Coins & 3 rare items',
+                tier3F3: 'Golden Supporter Badge & Profile Frame',
+                dlKicker: '// Ready for your shift?',
+                dlTitle: 'Sharpen your prompting instincts.',
+                dlDesc: 'iOS & Android builds are in final polish for App Store and Google Play release.',
+                comingSoon: 'Coming Soon',
+            }
+        };
+
+        let currentLang = 'vi';
+        const toggleBtn = document.getElementById('langToggle');
+
+        function applyLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            toggleBtn.innerText = lang === 'vi' ? 'EN' : 'VI';
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key] !== undefined) {
+                    el.innerHTML = i18n[lang][key];
+                }
+            });
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            applyLang(currentLang === 'vi' ? 'en' : 'vi');
+        });
+
+        lucide.createIcons();
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 40) {
+                nav.classList.add('bg-[#1a1b26]/90', 'py-3.5', 'border-b', 'border-[#7aa2f7]/15');
+                nav.classList.remove('py-5');
+            } else {
+                nav.classList.remove('bg-[#1a1b26]/90', 'py-3.5', 'border-b', 'border-[#7aa2f7]/15');
+                nav.classList.add('py-5');
+            }
+        });
+    </script>
+</body>
+
+</html>
