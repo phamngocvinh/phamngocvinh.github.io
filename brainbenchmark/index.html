@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
 
         :root {
             --bg-base: #1a1b26;
@@ -24,6 +25,8 @@
             --accent-green: #9ece6a;
             --accent-yellow: #e0af68;
             --accent-red: #f7768e;
+            --monitor: #0b0d13;
+            --monitor-glow: #7cf0b4;
         }
 
         body {
@@ -33,29 +36,35 @@
             scroll-behavior: smooth;
         }
 
-        .nord-text-bright { color: var(--text-strong); }
-        .nord-text-accent { color: var(--accent-blue); }
-        .nord-border { border-color: var(--glass-border); }
-        
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
         .glass-card {
             background: var(--glass-fill);
             backdrop-filter: blur(18px) saturate(140%);
             -webkit-backdrop-filter: blur(18px) saturate(140%);
             border: 1px solid var(--glass-border);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .glass-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-6px);
             background: rgba(36, 40, 59, 0.78);
             border-color: rgba(122, 162, 247, 0.45);
+        }
+
+        .monitor-screen {
+            background: var(--monitor);
+            border: 1px solid rgba(124, 240, 180, 0.22);
+            box-shadow: 0 0 40px rgba(124, 240, 180, 0.06);
         }
 
         .hero-gradient {
             background:
                 radial-gradient(circle at 20% 0%, rgba(122, 162, 247, 0.14) 0%, transparent 45%),
-                radial-gradient(circle at 80% 20%, rgba(125, 207, 255, 0.08) 0%, transparent 45%);
+                radial-gradient(circle at 80% 20%, rgba(124, 240, 180, 0.08) 0%, transparent 45%);
         }
 
         .feature-icon {
@@ -66,22 +75,12 @@
         .cta-button {
             background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-cyan) 100%);
             color: #11131c;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .cta-button:hover {
-            transform: scale(1.05);
+            transform: translateY(-2px);
             box-shadow: 0 10px 28px rgba(122, 162, 247, 0.35);
-        }
-
-        .pulse {
-            animation: pulse-animation 2s infinite;
-        }
-
-        @keyframes pulse-animation {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.7; }
-            100% { transform: scale(1); opacity: 1; }
         }
 
         /* Language Switcher Styling */
@@ -92,137 +91,301 @@
             top: 100%;
             background: var(--bg-elevated);
             border: 1px solid var(--glass-border);
-            border-radius: 8px;
+            border-radius: 10px;
             margin-top: 8px;
             overflow: hidden;
-            min-width: 120px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            min-width: 130px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
         }
         .lang-dropdown.show { display: block; }
         .lang-item {
-            padding: 8px 16px;
+            padding: 9px 16px;
             cursor: pointer;
             font-size: 11px;
             transition: background 0.2s;
         }
         .lang-item:hover { background: var(--bg-highlight); }
+
+        #reactionPad {
+            user-select: none;
+            transition: all 0.18s ease;
+        }
     </style>
 </head>
+
 <body class="antialiased selection:bg-[#7aa2f7] selection:text-[#1a1b26]">
 
     <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 px-6 py-6 transition-all duration-300 backdrop-blur-md">
+    <nav class="fixed top-0 w-full z-50 px-6 py-5 transition-all duration-300 backdrop-blur-md">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="#" class="text-xl font-extrabold tracking-[0.1em] nord-text-bright flex items-center">
-                <i data-lucide="brain" class="w-6 h-6 mr-2 text-[#7aa2f7]"></i>BRAIN BENCHMARK.
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="w-8 h-8 rounded-lg bg-[#7aa2f7]/15 border border-[#7aa2f7]/40 flex items-center justify-center text-[#7dcfff] group-hover:border-[#7cf0b4] transition-colors">
+                    <i data-lucide="brain" class="w-4 h-4"></i>
+                </span>
+                <span class="text-base font-extrabold tracking-[0.16em] text-[#eef2ff]">BRAIN BENCHMARK.</span>
             </a>
-            <div class="hidden md:flex items-center space-x-8 text-[11px] uppercase tracking-widest font-bold">
-                <a href="#benchmarks" class="hover:text-[#7aa2f7] transition-colors" data-i18n="nav-tests">Tests</a>
-                <a href="#download" class="hover:text-[#7aa2f7] transition-colors text-[#7aa2f7]" data-i18n="nav-download">Download</a>
-                
-                <!-- Language Switcher -->
-                <div class="relative ml-4">
-                    <button id="langToggle" class="flex items-center space-x-1 border border-[#7aa2f7]/30 px-3 py-1 rounded-full hover:border-[#7aa2f7] transition-colors">
-                        <i data-lucide="languages" class="w-3 h-3"></i>
-                        <span id="currentLangLabel">EN</span>
-                        <i data-lucide="chevron-down" class="w-3 h-3 opacity-50"></i>
-                    </button>
-                    <div id="langDropdown" class="lang-dropdown">
-                        <div class="lang-item" onclick="changeLang('en')">English</div>
-                        <div class="lang-item" onclick="changeLang('vi')">Tiếng Việt</div>
-                        <div class="lang-item" onclick="changeLang('ja')">日本語</div>
-                    </div>
+
+            <div class="hidden md:flex items-center space-x-8 text-[11px] uppercase tracking-widest font-semibold text-[#828dbb]">
+                <a href="#benchmarks" class="hover:text-[#7dcfff] transition-colors" data-i18n="nav-tests">Tests</a>
+                <a href="#methodology" class="hover:text-[#7dcfff] transition-colors" data-i18n="nav-method">Methodology</a>
+                <a href="#download" class="hover:text-[#7dcfff] transition-colors text-[#7aa2f7]" data-i18n="nav-download">Download</a>
+            </div>
+
+            <!-- Language Switcher -->
+            <div class="relative">
+                <button id="langToggle" class="flex items-center space-x-1.5 bg-[#24283b]/80 hover:bg-[#24283b] border border-[#7aa2f7]/30 px-3.5 py-2 rounded-lg text-[11px] font-bold uppercase tracking-widest text-[#eef2ff] transition-all">
+                    <i data-lucide="languages" class="w-3.5 h-3.5 text-[#7dcfff]"></i>
+                    <span id="currentLangLabel">EN</span>
+                    <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i>
+                </button>
+                <div id="langDropdown" class="lang-dropdown">
+                    <div class="lang-item" onclick="changeLang('en')">English</div>
+                    <div class="lang-item" onclick="changeLang('vi')">Tiếng Việt</div>
+                    <div class="lang-item" onclick="changeLang('ja')">日本語</div>
                 </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="min-h-screen flex items-center px-6 hero-gradient pt-20">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div class="text-center lg:text-left">
-                <p class="text-xs nord-text-accent font-mono mb-4 tracking-[0.3em] uppercase" data-i18n="hero-tagline">// Brain Performance Benchmarking</p>
-                <h1 class="text-5xl md:text-7xl font-extrabold nord-text-bright mb-6 leading-tight" id="hero-title">
-                    Measure your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">brain's limits.</span>
+    <section class="min-h-screen flex items-center px-6 hero-gradient pt-28 pb-20">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 text-center lg:text-left">
+                <p class="text-xs sm:text-sm text-[#7cf0b4] font-mono-code mb-4 tracking-tight" data-i18n="hero-tagline">
+                    // Brain Performance Benchmarking · Zenith Studio
+                </p>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#eef2ff] mb-6 leading-[1.1] tracking-tight" id="hero-title">
+                    Measure your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#7cf0b4]">brain's limits.</span>
                 </h1>
-                <p class="text-lg text-[#828dbb] mb-10 leading-relaxed font-light max-w-xl mx-auto lg:mx-0" data-i18n="hero-desc">
+                <p class="text-base sm:text-lg text-[#d3dbf7]/80 mb-9 leading-relaxed font-light max-w-xl mx-auto lg:mx-0" data-i18n="hero-desc">
                     Brain Benchmark is the standard tool for testing reaction time, memory, and cognitive processing. Are you truly above average?
                 </p>
                 <div class="flex flex-wrap justify-center lg:justify-start gap-4">
-                    <a href="#download" class="cta-button px-10 py-5 rounded-2xl font-bold uppercase text-xs tracking-widest flex items-center" data-i18n="hero-cta">
-                        Test Now
+                    <a href="#download" class="cta-button px-8 py-4 rounded-xl font-bold uppercase text-xs tracking-widest flex items-center">
+                        <i data-lucide="smartphone" class="w-4 h-4 mr-2"></i>
+                        <span data-i18n="hero-cta">Download App</span>
+                    </a>
+                    <a href="#benchmarks" class="px-8 py-4 border border-[#7aa2f7]/30 rounded-xl font-bold uppercase text-xs tracking-widest text-[#eef2ff] hover:bg-[#24283b] transition-colors flex items-center">
+                        <i data-lucide="activity" class="w-4 h-4 mr-2 text-[#7dcfff]"></i>
+                        <span data-i18n="hero-cta-secondary">Explore Tests</span>
                     </a>
                 </div>
+
+                <!-- Quick Stats Strip -->
+                <div class="mt-10 pt-8 border-t border-[#7aa2f7]/15 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <div class="text-2xl font-extrabold text-[#eef2ff] font-mono-code">1ms</div>
+                        <div class="text-[11px] uppercase tracking-wider text-[#828dbb]" data-i18n="stat-precision">Timing Precision</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-extrabold text-[#7cf0b4] font-mono-code">3</div>
+                        <div class="text-[11px] uppercase tracking-wider text-[#828dbb]" data-i18n="stat-modules">Core Modules</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-extrabold text-[#e0af68] font-mono-code">100%</div>
+                        <div class="text-[11px] uppercase tracking-wider text-[#828dbb]" data-i18n="stat-privacy">On-Device Scores</div>
+                    </div>
+                </div>
             </div>
-            
-            <div class="relative flex justify-center">
-                <div class="glass-card w-full max-w-md p-8 rounded-[3rem] border-[#7aa2f7]/20">
-                    <div class="flex flex-col items-center py-10">
-                        <div class="relative mb-10">
-                            <i data-lucide="zap" class="w-32 h-32 text-[#e0af68] pulse"></i>
+
+            <!-- Interactive Mini Reaction Test & Telemetry Card -->
+            <div class="lg:col-span-6 relative">
+                <div class="glass-card p-5 sm:p-6 rounded-[1.75rem] relative z-10">
+                    <!-- Top Bar -->
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-[#7aa2f7]/15">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#7cf0b4] animate-pulse"></span>
+                            <span class="text-xs font-mono-code text-[#828dbb] uppercase tracking-wider">COGNITIVE_TELEMETRY · LIVE</span>
                         </div>
-                        <div class="w-full space-y-4">
-                            <div class="h-4 bg-[#2f354d] rounded-full w-full overflow-hidden">
-                                <div class="h-full bg-gradient-to-r from-[#7aa2f7] to-[#7dcfff] w-5/6"></div>
-                            </div>
-                            <div class="flex justify-between text-[10px] font-mono uppercase tracking-widest text-[#828dbb]">
-                                <span data-i18n="hero-score">Ranking Score</span>
-                                <span data-i18n="hero-percentile">Top 12% Worldwide</span>
-                            </div>
+                        <span class="text-[11px] font-mono-code px-2.5 py-1 rounded-md bg-[#7aa2f7]/15 text-[#7dcfff] border border-[#7aa2f7]/30" id="percentileBadge" data-i18n="hero-percentile">
+                            Top 12% Worldwide
+                        </span>
+                    </div>
+
+                    <!-- Interactive Mini Reaction Pad -->
+                    <button id="reactionPad" type="button" class="w-full h-40 rounded-2xl bg-[#1a1b26] border border-[#7aa2f7]/30 hover:border-[#7aa2f7] flex flex-col items-center justify-center p-6 text-center cursor-pointer mb-4">
+                        <i data-lucide="zap" id="reactionIcon" class="w-9 h-9 text-[#e0af68] mb-2"></i>
+                        <div class="text-base font-bold text-[#eef2ff]" id="reactionPrompt" data-i18n="pad-idle-title">Try Mini Reaction Test</div>
+                        <div class="text-xs text-[#828dbb] mt-1 font-mono-code" id="reactionSub" data-i18n="pad-idle-sub">Click here to test your reflex right now</div>
+                    </button>
+
+                    <!-- Telemetry Metrics Strip -->
+                    <div class="grid grid-cols-3 gap-3 mb-4">
+                        <div class="p-3 rounded-xl bg-[#1a1b26]/80 border border-[#7aa2f7]/15">
+                            <div class="text-[10px] font-mono-code uppercase text-[#828dbb]" data-i18n="metric-reaction">Reaction</div>
+                            <div class="text-base font-extrabold text-[#e0af68] font-mono-code" id="liveReactionVal">184 ms</div>
                         </div>
+                        <div class="p-3 rounded-xl bg-[#1a1b26]/80 border border-[#7aa2f7]/15">
+                            <div class="text-[10px] font-mono-code uppercase text-[#828dbb]" data-i18n="metric-visual">Visual</div>
+                            <div class="text-base font-extrabold text-[#7aa2f7] font-mono-code">Lv. 11</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-[#1a1b26]/80 border border-[#7aa2f7]/15">
+                            <div class="text-[10px] font-mono-code uppercase text-[#828dbb]" data-i18n="metric-verbal">Verbal</div>
+                            <div class="text-base font-extrabold text-[#9ece6a] font-mono-code">92 pts</div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Ranking Bar -->
+                    <div class="monitor-screen p-4 rounded-xl">
+                        <div class="flex justify-between text-[10px] font-mono-code uppercase tracking-widest text-[#7cf0b4]/80 mb-2">
+                            <span data-i18n="hero-score">Global Percentile</span>
+                            <span id="percentileText">88 / 100</span>
+                        </div>
+                        <div class="h-2.5 bg-[#24283b] rounded-full w-full overflow-hidden">
+                            <div id="percentileBar" class="h-full bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#7cf0b4] transition-all duration-500" style="width: 88%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-8 -right-8 w-64 h-64 bg-[#7aa2f7]/10 blur-[90px] pointer-events-none"></div>
+                <div class="absolute -bottom-8 -left-8 w-64 h-64 bg-[#7cf0b4]/10 blur-[90px] pointer-events-none"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benchmarks Section -->
+    <section id="benchmarks" class="py-28 px-6 border-t border-[#7aa2f7]/10">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <p class="text-xs uppercase tracking-[0.3em] text-[#7aa2f7] font-mono-code mb-3" data-i18n="tests-label">// The Tests</p>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-[#eef2ff]" data-i18n="tests-title">Brain Benchmark Tests</h2>
+                <p class="text-sm text-[#828dbb] mt-3 max-w-xl mx-auto" data-i18n="tests-subtitle">
+                    Three focused cognitive challenges engineered to isolate speed, spatial recall, and linguistic memory.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center">
+                                <i data-lucide="zap" class="w-6 h-6 text-[#e0af68]"></i>
+                            </div>
+                            <span class="text-[10px] font-mono-code px-2.5 py-1 rounded bg-[#e0af68]/15 text-[#e0af68] uppercase">AVG · 215 ms</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#eef2ff] mb-3" data-i18n="test-1-title">Reaction Time</h3>
+                        <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-1-desc">Measure your physical response time to rapid visual stimuli with millisecond precision.</p>
+                    </div>
+                    <div class="pt-4 border-t border-[#7aa2f7]/10 text-[11px] font-mono-code text-[#7dcfff]" data-i18n="test-1-tag">
+                        Focus · Motor Reflex
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center">
+                                <i data-lucide="grid" class="w-6 h-6 text-[#7aa2f7]"></i>
+                            </div>
+                            <span class="text-[10px] font-mono-code px-2.5 py-1 rounded bg-[#7aa2f7]/15 text-[#7aa2f7] uppercase">GRID · 3x3 → 7x7</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#eef2ff] mb-3" data-i18n="test-2-title">Visual Memory</h3>
+                        <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-2-desc">Explore your brain's ability to store and recall spatial visual patterns under escalating difficulty.</p>
+                    </div>
+                    <div class="pt-4 border-t border-[#7aa2f7]/10 text-[11px] font-mono-code text-[#7dcfff]" data-i18n="test-2-tag">
+                        Spatial · Working Memory
+                    </div>
+                </div>
+
+                <div class="glass-card p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-xl feature-icon flex items-center justify-center">
+                                <i data-lucide="type" class="w-6 h-6 text-[#9ece6a]"></i>
+                            </div>
+                            <span class="text-[10px] font-mono-code px-2.5 py-1 rounded bg-[#9ece6a]/15 text-[#9ece6a] uppercase">SEEN / NEW</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-[#eef2ff] mb-3" data-i18n="test-3-title">Verbal Memory</h3>
+                        <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-3-desc">Evaluate your ability to memorize words and distinguish new vs. previously seen terms.</p>
+                    </div>
+                    <div class="pt-4 border-t border-[#7aa2f7]/10 text-[11px] font-mono-code text-[#7dcfff]" data-i18n="test-3-tag">
+                        Recall · Pattern Recognition
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Benchmarks Section -->
-    <section id="benchmarks" class="py-32 px-6">
+    <!-- Ranking & Methodology Section -->
+    <section id="methodology" class="py-28 px-6 bg-[#24283b]/30 border-t border-[#7aa2f7]/10">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-24">
-                <h2 class="text-xs uppercase tracking-[0.4em] text-[#828dbb] mb-4" data-i18n="tests-label">The Tests</h2>
-                <h3 class="text-4xl font-bold nord-text-bright text-center" data-i18n="tests-title">Brain Benchmark Tests</h3>
-            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <p class="text-xs uppercase tracking-[0.3em] text-[#7cf0b4] font-mono-code mb-3" data-i18n="method-label">// Scoring &amp; Baseline</p>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-[#eef2ff] mb-6 leading-tight" data-i18n="method-title">
+                        Built for fair, repeatable measurement.
+                    </h2>
+                    <p class="text-[#d3dbf7]/80 text-sm sm:text-base leading-relaxed font-light mb-8" data-i18n="method-desc">
+                        Every session is normalized against global cognitive baselines so you can track real improvement over days and weeks—without accounts, ads, or clutter.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-[#9ece6a] shrink-0 mt-0.5"></i>
+                            <span class="text-sm text-[#d3dbf7]" data-i18n="method-b1">Multi-round averaging eliminates lucky clicks and outliers.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-[#9ece6a] shrink-0 mt-0.5"></i>
+                            <span class="text-sm text-[#d3dbf7]" data-i18n="method-b2">Percentile tiers map your score from Beginner to Top 1%.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-[#9ece6a] shrink-0 mt-0.5"></i>
+                            <span class="text-sm text-[#d3dbf7]" data-i18n="method-b3">All history stays local on your device—zero sign-up required.</span>
+                        </div>
+                    </div>
+                </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <div class="glass-card p-10 rounded-3xl">
-                    <div class="w-14 h-14 rounded-2xl feature-icon flex items-center justify-center mb-8">
-                        <i data-lucide="zap" class="w-7 h-7 text-[#e0af68]"></i>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono-code text-[#7cf0b4]">TIER S · TOP 5%</span>
+                            <i data-lucide="award" class="w-4 h-4 text-[#7cf0b4]"></i>
+                        </div>
+                        <div class="text-2xl font-extrabold text-[#eef2ff] font-mono-code mb-1">&lt; 175 ms</div>
+                        <p class="text-xs text-[#828dbb]" data-i18n="tier-s-desc">Elite visual-motor response speed.</p>
                     </div>
-                    <h4 class="text-2xl font-bold nord-text-bright mb-4" data-i18n="test-1-title">Reaction Time</h4>
-                    <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-1-desc">Measure your physical response time to rapid visual stimuli.</p>
-                </div>
-                <div class="glass-card p-10 rounded-3xl">
-                    <div class="w-14 h-14 rounded-2xl feature-icon flex items-center justify-center mb-8">
-                        <i data-lucide="grid" class="w-7 h-7 text-[#7aa2f7]"></i>
+
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono-code text-[#7aa2f7]">TIER A · TOP 15%</span>
+                            <i data-lucide="trending-up" class="w-4 h-4 text-[#7aa2f7]"></i>
+                        </div>
+                        <div class="text-2xl font-extrabold text-[#eef2ff] font-mono-code mb-1">175 – 205 ms</div>
+                        <p class="text-xs text-[#828dbb]" data-i18n="tier-a-desc">Above average cognitive agility.</p>
                     </div>
-                    <h4 class="text-2xl font-bold nord-text-bright mb-4" data-i18n="test-2-title">Visual Memory</h4>
-                    <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-2-desc">Explore your brain's ability to store and recall spatial visual patterns.</p>
-                </div>
-                <div class="glass-card p-10 rounded-3xl">
-                    <div class="w-14 h-14 rounded-2xl feature-icon flex items-center justify-center mb-8">
-                        <i data-lucide="type" class="w-7 h-7 text-[#9ece6a]"></i>
+
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono-code text-[#e0af68]">BASELINE · 50%</span>
+                            <i data-lucide="gauge" class="w-4 h-4 text-[#e0af68]"></i>
+                        </div>
+                        <div class="text-2xl font-extrabold text-[#eef2ff] font-mono-code mb-1">215 – 250 ms</div>
+                        <p class="text-xs text-[#828dbb]" data-i18n="tier-b-desc">Standard human visual reflex range.</p>
                     </div>
-                    <h4 class="text-2xl font-bold nord-text-bright mb-4" data-i18n="test-3-title">Verbal Memory</h4>
-                    <p class="text-[#828dbb] text-sm leading-relaxed mb-6" data-i18n="test-3-desc">Evaluate your ability to memorize words and recognize new vs. old linguistic info.</p>
+
+                    <div class="glass-card p-6 rounded-2xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-mono-code text-[#bb9af7]">OFFLINE FIRST</span>
+                            <i data-lucide="shield-check" class="w-4 h-4 text-[#bb9af7]"></i>
+                        </div>
+                        <div class="text-2xl font-extrabold text-[#eef2ff] font-mono-code mb-1">0 Trackers</div>
+                        <p class="text-xs text-[#828dbb]" data-i18n="tier-c-desc">Pure cognitive testing without distractions.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Download Section -->
-    <section id="download" class="py-40 px-6 text-center">
+    <section id="download" class="py-32 px-6 text-center border-t border-[#7aa2f7]/10">
         <div class="max-w-3xl mx-auto">
-            <h2 class="text-5xl font-extrabold nord-text-bright mb-8" data-i18n="dl-title">Improve your stats.</h2>
-            <p class="text-[#828dbb] mb-16 text-lg" data-i18n="dl-desc">Download Brain Benchmark and begin your brain optimization journey today.</p>
-            
+            <p class="text-xs uppercase tracking-[0.3em] text-[#7cf0b4] font-mono-code mb-4">// Get Started</p>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-[#eef2ff] mb-6" data-i18n="dl-title">Improve your stats.</h2>
+            <p class="text-[#828dbb] mb-12 text-lg font-light" data-i18n="dl-desc">Download Brain Benchmark and begin your brain optimization journey today.</p>
+
             <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
-                <!-- App Store iOS -->
-                <a href="https://apps.apple.com/us/app/id6773550801" class="cta-button px-12 py-6 rounded-2xl font-bold flex items-center w-full sm:w-auto justify-center">
-                    <i data-lucide="apple" class="w-6 h-6 mr-3 fill-current"></i> App Store
+                <a href="https://apps.apple.com/us/app/id6773550801" class="cta-button px-12 py-5 rounded-2xl font-bold flex items-center w-full sm:w-auto justify-center">
+                    <i data-lucide="apple" class="w-5 h-5 mr-3 fill-current"></i> App Store
                 </a>
-                <!-- Google Play Android -->
-                <a href="https://dub.sh/QCLSZjT" class="cta-button px-12 py-6 rounded-2xl font-bold flex items-center w-full sm:w-auto justify-center">
+                <a href="https://dub.sh/QCLSZjT" class="cta-button px-12 py-5 rounded-2xl font-bold flex items-center w-full sm:w-auto justify-center">
                     <i data-lucide="play" class="w-5 h-5 mr-3 fill-current"></i> Google Play
                 </a>
             </div>
@@ -230,40 +393,173 @@
     </section>
 
     <footer class="py-12 px-6 border-t border-[#7aa2f7]/15 bg-[#1a1b26]">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.2em] text-[#828dbb] gap-8">
-            <div class="flex items-center font-bold nord-text-bright">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-[11px] uppercase tracking-[0.2em] text-[#828dbb] gap-6">
+            <div class="font-bold text-[#eef2ff]">
                 BRAIN BENCHMARK BY ZENITH STUDIO
             </div>
-            <div class="flex space-x-10">
-                <a href="policy.html" class="hover:text-white transition-colors" data-i18n="footer-privacy">Privacy Policy</a>
-                <a href="../zenith/index.html" class="hover:text-white transition-colors" data-i18n="footer-contact">Contact</a>
+            <div class="flex space-x-8">
+                <a href="policy.html" class="hover:text-[#eef2ff] transition-colors" data-i18n="footer-privacy">Privacy Policy</a>
+                <a href="../zenith/index.html" class="hover:text-[#eef2ff] transition-colors" data-i18n="footer-contact">Contact</a>
             </div>
+            <div>Tokyo Night Edition</div>
         </div>
     </footer>
 
     <script>
         lucide.createIcons();
 
+        let currentLang = 'en';
+
+        // Interactive Mini Reaction Test
+        const pad = document.getElementById('reactionPad');
+        const promptEl = document.getElementById('reactionPrompt');
+        const subEl = document.getElementById('reactionSub');
+        const liveValEl = document.getElementById('liveReactionVal');
+        const pctBarEl = document.getElementById('percentileBar');
+        const pctTextEl = document.getElementById('percentileText');
+        const pctBadgeEl = document.getElementById('percentileBadge');
+
+        let testState = 'idle'; // idle | waiting | ready
+        let waitTimer = null;
+        let startTime = 0;
+
+        const padCopy = {
+            en: {
+                idleTitle: 'Try Mini Reaction Test',
+                idleSub: 'Click here to test your reflex right now',
+                waitTitle: 'Wait for green...',
+                waitSub: 'Hold steady, do not click yet',
+                readyTitle: 'CLICK NOW!',
+                readySub: 'Tap as fast as you can',
+                earlyTitle: 'Too soon!',
+                earlySub: 'Click to try again',
+                resultSub: 'Click to test again',
+                topPrefix: 'Top',
+                worldwide: 'Worldwide'
+            },
+            vi: {
+                idleTitle: 'Thử Test Phản Xạ Nhanh',
+                idleSub: 'Nhấn vào đây để kiểm tra phản xạ ngay',
+                waitTitle: 'Chờ chuyển xanh...',
+                waitSub: 'Giữ nguyên, chưa nhấn vội',
+                readyTitle: 'NHẤN NGAY!',
+                readySub: 'Chạm nhanh nhất có thể',
+                earlyTitle: 'Nhấn quá sớm!',
+                earlySub: 'Nhấn để thử lại',
+                resultSub: 'Nhấn để thử lại',
+                topPrefix: 'Top',
+                worldwide: 'Toàn cầu'
+            },
+            ja: {
+                idleTitle: 'ミニ反応テストを試す',
+                idleSub: 'ここをクリックして今すぐ測定',
+                waitTitle: '緑になるまで待機...',
+                waitSub: 'まだクリックしないでください',
+                readyTitle: '今すぐクリック！',
+                readySub: 'できるだけ速くタップ',
+                earlyTitle: '早すぎます！',
+                earlySub: 'クリックしてやり直す',
+                resultSub: 'クリックして再テスト',
+                topPrefix: '上位',
+                worldwide: '世界'
+            }
+        };
+
+        function setPadVisual(state) {
+            const copy = padCopy[currentLang];
+            if (state === 'idle') {
+                pad.className = 'w-full h-40 rounded-2xl bg-[#1a1b26] border border-[#7aa2f7]/30 hover:border-[#7aa2f7] flex flex-col items-center justify-center p-6 text-center cursor-pointer mb-4';
+                promptEl.textContent = copy.idleTitle;
+                subEl.textContent = copy.idleSub;
+            } else if (state === 'waiting') {
+                pad.className = 'w-full h-40 rounded-2xl bg-[#f7768e]/15 border border-[#f7768e]/50 flex flex-col items-center justify-center p-6 text-center cursor-pointer mb-4';
+                promptEl.textContent = copy.waitTitle;
+                subEl.textContent = copy.waitSub;
+            } else if (state === 'ready') {
+                pad.className = 'w-full h-40 rounded-2xl bg-[#7cf0b4]/25 border-2 border-[#7cf0b4] flex flex-col items-center justify-center p-6 text-center cursor-pointer mb-4 shadow-[0_0_30px_rgba(124,240,180,0.25)]';
+                promptEl.textContent = copy.readyTitle;
+                subEl.textContent = copy.readySub;
+            } else if (state === 'early') {
+                pad.className = 'w-full h-40 rounded-2xl bg-[#e0af68]/15 border border-[#e0af68]/50 flex flex-col items-center justify-center p-6 text-center cursor-pointer mb-4';
+                promptEl.textContent = copy.earlyTitle;
+                subEl.textContent = copy.earlySub;
+            }
+        }
+
+        pad.addEventListener('click', () => {
+            const copy = padCopy[currentLang];
+            if (testState === 'idle' || testState === 'early') {
+                testState = 'waiting';
+                setPadVisual('waiting');
+                const delay = 1200 + Math.random() * 1800;
+                waitTimer = setTimeout(() => {
+                    testState = 'ready';
+                    startTime = performance.now();
+                    setPadVisual('ready');
+                }, delay);
+            } else if (testState === 'waiting') {
+                clearTimeout(waitTimer);
+                testState = 'early';
+                setPadVisual('early');
+            } else if (testState === 'ready') {
+                const ms = Math.round(performance.now() - startTime);
+                testState = 'idle';
+                pad.className = 'w-full h-40 rounded-2xl bg-[#7aa2f7]/15 border border-[#7aa2f7]/50 flex flex-col items-center justify-center p-6 text-center cursor-pointer mb-4';
+                promptEl.textContent = `${ms} ms`;
+                subEl.textContent = copy.resultSub;
+                liveValEl.textContent = `${ms} ms`;
+
+                const pct = Math.max(5, Math.min(99, Math.round(115 - (ms - 140) * 0.38)));
+                const top = Math.max(1, 100 - pct);
+                pctBarEl.style.width = `${pct}%`;
+                pctTextEl.textContent = `${pct} / 100`;
+                pctBadgeEl.textContent = currentLang === 'ja' ? `${copy.worldwide}${copy.topPrefix} ${top}%` : `${copy.topPrefix} ${top}% ${copy.worldwide}`;
+            }
+        });
+
         // Multi-language content
         const translations = {
             en: {
                 "nav-tests": "Tests",
-                "nav-about": "About",
+                "nav-method": "Methodology",
                 "nav-download": "Download",
-                "hero-tagline": "// Brain Performance Benchmarking",
-                "hero-title": 'Measure your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">brain\'s limits.</span>',
+                "hero-tagline": "// Brain Performance Benchmarking · Zenith Studio",
+                "hero-title": 'Measure your <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#7cf0b4]">brain\'s limits.</span>',
                 "hero-desc": "Brain Benchmark is the standard tool for testing reaction time, memory, and cognitive processing. Are you truly above average?",
-                "hero-cta": "Test Now",
-                "hero-score": "Ranking Score",
+                "hero-cta": "Download App",
+                "hero-cta-secondary": "Explore Tests",
+                "stat-precision": "Timing Precision",
+                "stat-modules": "Core Modules",
+                "stat-privacy": "On-Device Scores",
+                "hero-score": "Global Percentile",
                 "hero-percentile": "Top 12% Worldwide",
-                "tests-label": "The Tests",
+                "pad-idle-title": "Try Mini Reaction Test",
+                "pad-idle-sub": "Click here to test your reflex right now",
+                "metric-reaction": "Reaction",
+                "metric-visual": "Visual",
+                "metric-verbal": "Verbal",
+                "tests-label": "// The Tests",
                 "tests-title": "Brain Benchmark Tests",
+                "tests-subtitle": "Three focused cognitive challenges engineered to isolate speed, spatial recall, and linguistic memory.",
                 "test-1-title": "Reaction Time",
-                "test-1-desc": "Measure your physical response time to rapid visual stimuli.",
+                "test-1-desc": "Measure your physical response time to rapid visual stimuli with millisecond precision.",
+                "test-1-tag": "Focus · Motor Reflex",
                 "test-2-title": "Visual Memory",
-                "test-2-desc": "Explore your brain's ability to store and recall spatial visual patterns.",
+                "test-2-desc": "Explore your brain's ability to store and recall spatial visual patterns under escalating difficulty.",
+                "test-2-tag": "Spatial · Working Memory",
                 "test-3-title": "Verbal Memory",
-                "test-3-desc": "Evaluate your ability to memorize words and recognize new vs. old linguistic info.",
+                "test-3-desc": "Evaluate your ability to memorize words and distinguish new vs. previously seen terms.",
+                "test-3-tag": "Recall · Pattern Recognition",
+                "method-label": "// Scoring & Baseline",
+                "method-title": "Built for fair, repeatable measurement.",
+                "method-desc": "Every session is normalized against global cognitive baselines so you can track real improvement over days and weeks—without accounts, ads, or clutter.",
+                "method-b1": "Multi-round averaging eliminates lucky clicks and outliers.",
+                "method-b2": "Percentile tiers map your score from Beginner to Top 1%.",
+                "method-b3": "All history stays local on your device—zero sign-up required.",
+                "tier-s-desc": "Elite visual-motor response speed.",
+                "tier-a-desc": "Above average cognitive agility.",
+                "tier-b-desc": "Standard human visual reflex range.",
+                "tier-c-desc": "Pure cognitive testing without distractions.",
                 "dl-title": "Improve your stats.",
                 "dl-desc": "Download Brain Benchmark and begin your brain optimization journey today.",
                 "footer-privacy": "Privacy Policy",
@@ -271,22 +567,45 @@
             },
             vi: {
                 "nav-tests": "Thử thách",
-                "nav-about": "Về dự án",
+                "nav-method": "Phương pháp",
                 "nav-download": "Tải ứng dụng",
-                "hero-tagline": "// Đo lường hiệu suất não bộ",
-                "hero-title": 'Đo lường <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">giới hạn não bộ</span> của bạn.',
+                "hero-tagline": "// Đo lường hiệu suất não bộ · Zenith Studio",
+                "hero-title": 'Đo lường <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#7cf0b4]">giới hạn não bộ</span> của bạn.',
                 "hero-desc": "Brain Benchmark là công cụ tiêu chuẩn để kiểm tra tốc độ phản xạ, khả năng ghi nhớ và xử lý thông tin. Bạn có thực sự vượt trội hơn mức trung bình?",
-                "hero-cta": "Kiểm tra ngay",
-                "hero-score": "Điểm xếp hạng",
+                "hero-cta": "Tải Ứng Dụng",
+                "hero-cta-secondary": "Xem bài test",
+                "stat-precision": "Độ chính xác",
+                "stat-modules": "Bài test cốt lõi",
+                "stat-privacy": "Lưu cục bộ",
+                "hero-score": "Phân vị toàn cầu",
                 "hero-percentile": "Top 12% Toàn cầu",
-                "tests-label": "Danh sách",
+                "pad-idle-title": "Thử Test Phản Xạ Nhanh",
+                "pad-idle-sub": "Nhấn vào đây để kiểm tra phản xạ ngay",
+                "metric-reaction": "Phản xạ",
+                "metric-visual": "Hình ảnh",
+                "metric-verbal": "Từ vựng",
+                "tests-label": "// Danh sách",
                 "tests-title": "Các bài kiểm tra Brain Benchmark",
+                "tests-subtitle": "Ba bài kiểm tra tập trung giúp đo lường tách biệt tốc độ, trí nhớ không gian và trí nhớ ngôn ngữ.",
                 "test-1-title": "Phản xạ nhanh",
-                "test-1-desc": "Xác định thời gian phản ứng vật lý của bạn trước các kích thích thị giác nhanh chóng.",
+                "test-1-desc": "Xác định thời gian phản ứng vật lý trước các kích thích thị giác với độ chính xác từng mili-giây.",
+                "test-1-tag": "Tập trung · Phản xạ vận động",
                 "test-2-title": "Trí nhớ hình ảnh",
-                "test-2-desc": "Khám phá khả năng lưu trữ và tái hiện các mẫu hình ảnh không gian của bộ não.",
+                "test-2-desc": "Khám phá khả năng lưu trữ và tái hiện các mẫu hình ảnh không gian theo độ khó tăng dần.",
+                "test-2-tag": "Không gian · Trí nhớ làm việc",
                 "test-3-title": "Trí nhớ từ vựng",
-                "test-3-desc": "Đánh giá khả năng ghi nhớ từ ngữ và nhận diện thông tin ngôn ngữ mới/cũ.",
+                "test-3-desc": "Đánh giá khả năng ghi nhớ từ ngữ và phân biệt từ mới với từ đã xuất hiện.",
+                "test-3-tag": "Ghi nhớ · Nhận diện mẫu",
+                "method-label": "// Xếp hạng & Chuẩn hóa",
+                "method-title": "Đo lường công bằng và nhất quán.",
+                "method-desc": "Mỗi lượt chơi được đối chiếu với ngưỡng chuẩn toàn cầu để bạn theo dõi tiến bộ thực sự qua từng ngày—không cần tài khoản hay quảng cáo.",
+                "method-b1": "Tính trung bình nhiều lượt để loại bỏ nhiễu và bấm nhầm.",
+                "method-b2": "Chia bậc phân vị rõ ràng từ Cơ bản đến Top 1%.",
+                "method-b3": "Lịch sử điểm số lưu cục bộ trên máy, không cần đăng ký.",
+                "tier-s-desc": "Tốc độ phản xạ thị giác - vận động xuất sắc.",
+                "tier-a-desc": "Độ nhạy nhận thức vượt mức trung bình.",
+                "tier-b-desc": "Ngưỡng phản xạ thị giác tiêu chuẩn.",
+                "tier-c-desc": "Trải nghiệm kiểm tra thuần túy, không gây xao nhãng.",
                 "dl-title": "Cải thiện chỉ số của bạn.",
                 "dl-desc": "Tải xuống Brain Benchmark và bắt đầu hành trình tối ưu hóa hiệu suất não bộ ngay hôm nay.",
                 "footer-privacy": "Chính sách bảo mật",
@@ -294,22 +613,45 @@
             },
             ja: {
                 "nav-tests": "テスト",
-                "nav-about": "プロジェクト",
+                "nav-method": "測定方式",
                 "nav-download": "ダウンロード",
-                "hero-tagline": "// 脳パフォーマンスのベンチマーク",
-                "hero-title": 'あなたの<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#9ece6a]">脳の限界</span>を測定。',
+                "hero-tagline": "// 脳パフォーマンスのベンチマーク · Zenith Studio",
+                "hero-title": 'あなたの<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#7aa2f7] via-[#7dcfff] to-[#7cf0b4]">脳の限界</span>を測定。',
                 "hero-desc": "Brain Benchmarkは、反応速度、記憶力、認知処理をテストするための標準ツールです。あなたは本当に平均以上ですか？",
-                "hero-cta": "今すぐテスト",
-                "hero-score": "ランキングスコア",
+                "hero-cta": "アプリを入手",
+                "hero-cta-secondary": "テスト一覧",
+                "stat-precision": "計測精度",
+                "stat-modules": "コアテスト",
+                "stat-privacy": "端末内保存",
+                "hero-score": "世界パーセンタイル",
                 "hero-percentile": "世界トップ 12%",
-                "tests-label": "テスト一覧",
+                "pad-idle-title": "ミニ反応テストを試す",
+                "pad-idle-sub": "ここをクリックして今すぐ測定",
+                "metric-reaction": "反応速度",
+                "metric-visual": "視覚記憶",
+                "metric-verbal": "言語記憶",
+                "tests-label": "// テスト一覧",
                 "tests-title": "Brain Benchmarkテスト",
+                "tests-subtitle": "反応速度・空間記憶・言語記憶を個別に測定する3つの認知テスト。",
                 "test-1-title": "反応速度",
-                "test-1-desc": "視覚刺激に対する身体的な反応時間をミリ秒単位で測定します。",
+                "test-1-desc": "視覚刺激に対する身体的な反応時間をミリ秒単位で正確に測定します。",
+                "test-1-tag": "集中力 · 運動反射",
                 "test-2-title": "視覚記憶",
-                "test-2-desc": "空間的な視覚パターンを保存し、想起する脳の能力を探ります。",
+                "test-2-desc": "段階的に難しくなる空間パターンを記憶し、再現する能力を測ります。",
+                "test-2-tag": "空間認識 · ワーキングメモリ",
                 "test-3-title": "言語記憶",
-                "test-3-desc": "単語を記憶し、新しい言語情報と古い言語情報を識別する能力を評価します。",
+                "test-3-desc": "単語を記憶し、新しい単語と既出の単語を見分ける能力を評価します。",
+                "test-3-tag": "記憶保持 · パターン認識",
+                "method-label": "// スコアリング基準",
+                "method-title": "公平で再現性のある測定設計。",
+                "method-desc": "各セッションは世界の認知ベースラインと比較され、アカウント登録や広告なしで日々の成長を追跡できます。",
+                "method-b1": "複数ラウンドの平均化で偶然や外れ値を排除。",
+                "method-b2": "初級からトップ1%まで明確なランク帯で表示。",
+                "method-b3": "履歴はすべて端末内に保存。登録不要。",
+                "tier-s-desc": "トップクラスの視覚・運動反応速度。",
+                "tier-a-desc": "平均を上回る認知の俊敏性。",
+                "tier-b-desc": "一般的な人間の視覚反応範囲。",
+                "tier-c-desc": "集中を妨げない純粋な測定環境。",
                 "dl-title": "統計を改善する。",
                 "dl-desc": "Brain Benchmarkをダウンロードして、今すぐ脳の最適化の旅を始めましょう。",
                 "footer-privacy": "プライバシーポリシー",
@@ -332,8 +674,10 @@
         });
 
         function changeLang(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
             currentLangLabel.innerText = lang.toUpperCase();
-            
+
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (translations[lang][key]) {
@@ -341,11 +685,26 @@
                 }
             });
 
-            // Special case for hero title as it contains nested span
             if (translations[lang]['hero-title']) {
                 document.getElementById('hero-title').innerHTML = translations[lang]['hero-title'];
             }
+
+            if (testState === 'idle') {
+                setPadVisual('idle');
+            }
         }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-[#1a1b26]/90', 'py-3.5', 'border-b', 'border-[#7aa2f7]/15');
+                nav.classList.remove('py-5');
+            } else {
+                nav.classList.remove('bg-[#1a1b26]/90', 'py-3.5', 'border-b', 'border-[#7aa2f7]/15');
+                nav.classList.add('py-5');
+            }
+        });
     </script>
 </body>
+
 </html>
