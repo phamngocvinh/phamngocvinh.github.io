@@ -4,207 +4,340 @@
 <head>
   <meta charset="UTF-8">
   <title>Resume - Pham Ngoc Vinh</title>
-  <meta name="viewport" content="width=device-width">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css">
-  <link rel="stylesheet" href="./style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/x-icon" href="../assets/icon.svg" />
-  <script src="https://code.jquery.com/jquery-3.6.0.slim.min.js"
-    integrity="sha256-u7e5khyithlIdTpu22PHhENmPcRdFiHRjhAuHcs05RI=" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./style.css">
 </head>
 
-<body>
+<body class="antialiased selection:bg-[#7aa2f7] selection:text-[#1a1b26]">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <div class="resume-wrapper">
-    <section class="profile section-padding">
-      <div class="container">
-        <div class="picture-resume-wrapper">
-          <div class="picture-resume">
-            <span><img src="./avatar.jpg" alt="Hey, it's me" /></span>
+  <!-- Top Action Bar (Hidden in Print) -->
+  <nav class="no-print sticky top-0 z-50 px-4 sm:px-6 py-4 backdrop-blur-md bg-[#1a1b26]/85 border-b border-[#7aa2f7]/15">
+    <div class="max-w-6xl mx-auto flex justify-between items-center gap-4">
+      <a href="../index.html" class="flex items-center gap-2.5 text-xs font-bold uppercase tracking-widest text-[#d3dbf7] hover:text-[#7dcfff] transition-colors">
+        <i data-lucide="arrow-left" class="w-4 h-4 text-[#7aa2f7]"></i>
+        <span data-i18n="navBack">Portfolio</span>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <!-- Language Switcher -->
+        <div class="relative">
+          <button id="langToggle" type="button" class="flex items-center space-x-1.5 bg-[#24283b] hover:bg-[#2f354d] border border-[#7aa2f7]/30 px-3 py-2 rounded-lg text-[11px] font-bold uppercase tracking-widest text-[#eef2ff] transition-all">
+            <i data-lucide="languages" class="w-3.5 h-3.5 text-[#7dcfff]"></i>
+            <span id="currentLangLabel">EN</span>
+            <i data-lucide="chevron-down" class="w-3 h-3 opacity-60"></i>
+          </button>
+          <div id="langDropdown" class="lang-dropdown">
+            <div class="lang-item" onclick="changeLang('en')">English</div>
+            <div class="lang-item" onclick="changeLang('vi')">Tiếng Việt</div>
+            <div class="lang-item" onclick="changeLang('ja')">日本語</div>
           </div>
-          <div class="clearfix"></div>
         </div>
-        <div class="name-wrapper">
-          <h1>Pham Ngoc<br />Vinh</h1>
-        </div>
-        <div class="clearfix"></div>
-        <div class="contact-presentation">
-          <p id="introduce"></p>
-        </div>
-        <div class="contact-info clearfix">
-          <ul class="list-titles">
-            <li>Call</li>
-            <li>Mail</li>
-            <li>Web</li>
-            <li>Home</li>
-          </ul>
-          <ul class="list-content ">
-            <li>+84 862 330 759</li>
-            <li><a href="mailto:phamngocvinh@live.com">phamngocvinh@live.com</a></li>
-            <li><a href="http://phamngocvinh.github.io" target="_blank">phamngocvinh.github.io</a></li>
 
-            <li>Ho Chi Minh, VN</li>
-          </ul>
-        </div>
-        <br>
-        <div class="contact-education clearfix">
-          <ul class="list-titles">
-            <li>Education</li>
-            <li>&nbsp;</li>
-            <li>&nbsp;</li>
-            <li>Japanese</li>
-            <li>English</li>
-          </ul>
-          <ul class="list-content">
-            <li>Bachelor Degree in</li>
-            <li>Software Engineering at</li>
-            <li>Hoa Sen University</li>
-            <li>JLPT N3</li>
-            <li>TOEIC 810</li>
-          </ul>
-        </div>
-        <br>
-        <div class="contact-social clearfix">
-          <ul class="list-titles">
-            <li>GitHub</li>
-            <li>LinkedIn</li>
-            <li>Captionfy</li>
-            <li>Facebook</li>
-          </ul>
-          <ul class="list-content">
-            <li><a href="https://www.github.com/phamngocvinh" target="_blank">phamngocvinh</a></li>
-            <li><a href="https://www.linkedin.com/in/phamngocvinh932" target="_blank">phamngocvinh932</a></li>
-            <li><a href="https://www.captionfy.io/user/VinhGalaxy" target="_blank">VinhGalaxy</a></li>
-            <li><a href="https://www.facebook.com/phamngocvinh932" target="_blank">phamngocvinh932</a></li>
-          </ul>
-        </div>
+        <!-- Print / Export PDF Button -->
+        <button id="printBtn" type="button" onclick="window.print()" class="flex items-center gap-2 bg-gradient-to-r from-[#7aa2f7] to-[#7dcfff] text-[#11131c] px-4 py-2 rounded-lg text-[11px] font-bold uppercase tracking-widest hover:opacity-90 transition-all shadow-lg shadow-[#7aa2f7]/20">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+          <span data-i18n="btnPrint">Export PDF</span>
+        </button>
       </div>
-    </section>
+    </div>
+  </nav>
 
-    <section class="experience section-padding">
-      <div class="container">
-        <h3 class="experience-title">Experiences</h3>
+  <!-- Main Resume Container -->
+  <main class="cv-shell max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <div class="cv-grid grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
 
-        <div class="experience-wrapper">
-          <div class="company-wrapper clearfix">
-            <div class="experience-title">FPT Software DN</div>
-            <div class="time">Jul 2024 - Present</div>
-          </div>
-
-          <div class="job-wrapper clearfix">
-            <div class="experience-title">Developer</div>
-            <div class="company-description">
-              <p>Business Analyst and Developer for migration project</p>
+      <!-- Left Sidebar: Profile, Contact, Education, Social -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="glass-panel rounded-2xl p-7">
+          <!-- Avatar & Name -->
+          <div class="flex items-center gap-5 mb-6">
+            <div class="relative shrink-0">
+              <img src="./avatar.jpg" alt="Pham Ngoc Vinh" class="w-20 h-20 rounded-full object-cover border-2 border-[#7aa2f7]/60 shadow-lg shadow-[#7aa2f7]/15" />
+              <span class="no-print absolute bottom-0.5 right-0.5 w-3.5 h-3.5 rounded-full bg-[#7cf0b4] border-2 border-[#24283b]" title="Available"></span>
             </div>
-          </div>
-          
-          <div class="company-wrapper clearfix">
-            <div class="experience-title">FPT Software DN</div>
-            <div class="time">Jan 2023 - Jun 2024</div>
-          </div>
-
-          <div class="job-wrapper clearfix">
-            <div class="experience-title">Project Manager</div>
-            <div class="company-description">
-              <p>Project Manager for migration project</p>
-            </div>
-          </div>
-          
-          <div class="company-wrapper clearfix">
-            <div class="experience-title">FPT Software DN</div>
-            <div class="time">May 2022 - Dec 2022</div>
-          </div>
-
-          <div class="job-wrapper clearfix">
-            <div class="experience-title">Team Leader</div>
-            <div class="company-description">
-              <p>Working as Project Team Leader</p>
-            </div>
-          </div>
-
-          <div class="company-wrapper clearfix">
-            <div class="experience-title">Aureole IT</div>
-            <div class="time">Mar 2015 - May 2022</div>
-          </div>
-
-          <div class="job-wrapper clearfix">
-            <div class="experience-title">Leader</div>
-            <div class="company-description">
-              <p>Working as leader to develop and managing company's projects</p>
-            </div>
-          </div>
-
-          <div class="company-wrapper clearfix">
-            <div class="experience-title">Mitani Sangyo</div>
-            <div class="time">Jul 2019 - Apr 2021</div>
-          </div>
-
-          <div class="job-wrapper clearfix">
-            <div class="experience-title">Software Engineer</div>
-            <div class="company-description">
-              <p>Working onsite in Tokyo, Japan to develop C# windows program for managing Company's Tire Production
+            <div>
+              <h1 class="text-2xl font-extrabold text-[#eef2ff] tracking-tight leading-tight print-strong">
+                Pham Ngoc<br />Vinh
+              </h1>
+              <p class="text-xs font-mono-code text-[#7dcfff] mt-1 print-accent" data-i18n="roleTag">
+                Developer · Project Manager
               </p>
             </div>
           </div>
 
-          <div class="company-wrapper clearfix">
-            <div class="experience-title">Hokuriku Computer Services</div>
-            <div class="time">Jan 2016 - Dec 2018</div>
+          <!-- Summary / Introduce -->
+          <div class="pt-5 border-t border-[#7aa2f7]/15">
+            <h2 class="text-[11px] font-mono-code uppercase tracking-widest text-[#7aa2f7] mb-3 print-accent" data-i18n="secSummary">
+              // Profile
+            </h2>
+            <ul id="introduce" class="space-y-2 text-xs sm:text-sm text-[#d3dbf7]/90 leading-relaxed print-muted"></ul>
           </div>
 
-          <div class="job-wrapper clearfix">
-            <div class="experience-title">Software Engineer</div>
-            <div class="company-description">
-              <p>Working onsite in Toyama, Japan to develop Java web management system for Electricity Company</p>
+          <!-- Contact Info -->
+          <div class="mt-6 pt-5 border-t border-[#7aa2f7]/15 space-y-3 text-xs sm:text-sm">
+            <h2 class="text-[11px] font-mono-code uppercase tracking-widest text-[#7aa2f7] mb-3 print-accent" data-i18n="secContact">
+              // Contact
+            </h2>
+            <div class="flex items-center gap-3">
+              <i data-lucide="phone" class="w-4 h-4 text-[#7aa2f7] shrink-0"></i>
+              <span class="print-strong">+84 862 330 759</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="mail" class="w-4 h-4 text-[#7aa2f7] shrink-0"></i>
+              <a href="mailto:phamngocvinh@live.com" class="text-[#7dcfff] hover:underline break-all print-accent">phamngocvinh@live.com</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="globe" class="w-4 h-4 text-[#7aa2f7] shrink-0"></i>
+              <a href="https://phamngocvinh.github.io" target="_blank" rel="noopener noreferrer" class="text-[#7dcfff] hover:underline print-accent">phamngocvinh.github.io</a>
+            </div>
+            <div class="flex items-center gap-3">
+              <i data-lucide="map-pin" class="w-4 h-4 text-[#7aa2f7] shrink-0"></i>
+              <span class="print-strong" data-i18n="locationVal">Ho Chi Minh, VN</span>
+            </div>
+          </div>
+
+          <!-- Education & Languages -->
+          <div class="mt-6 pt-5 border-t border-[#7aa2f7]/15 space-y-3 text-xs sm:text-sm">
+            <h2 class="text-[11px] font-mono-code uppercase tracking-widest text-[#7aa2f7] mb-3 print-accent" data-i18n="secEducation">
+              // Education &amp; Languages
+            </h2>
+            <div>
+              <div class="font-semibold text-[#eef2ff] print-strong" data-i18n="eduDegree">Bachelor Degree in Software Engineering</div>
+              <div class="text-xs text-[#828dbb] print-muted" data-i18n="eduSchool">Hoa Sen University</div>
+            </div>
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <div class="p-2.5 rounded-xl bg-[#1a1b26]/70 border border-[#7aa2f7]/15">
+                <div class="text-[10px] font-mono-code uppercase text-[#828dbb] print-muted" data-i18n="langJaLabel">Japanese</div>
+                <div class="text-sm font-bold text-[#eef2ff] print-strong">JLPT N3</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[#1a1b26]/70 border border-[#7aa2f7]/15">
+                <div class="text-[10px] font-mono-code uppercase text-[#828dbb] print-muted" data-i18n="langEnLabel">English</div>
+                <div class="text-sm font-bold text-[#eef2ff] print-strong">TOEIC 810</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="mt-6 pt-5 border-t border-[#7aa2f7]/15">
+            <h2 class="text-[11px] font-mono-code uppercase tracking-widest text-[#7aa2f7] mb-3 print-accent" data-i18n="secSocial">
+              // Social
+            </h2>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <a href="https://www.github.com/phamngocvinh" target="_blank" rel="noopener noreferrer" class="project-pill px-3 py-2 rounded-lg flex items-center gap-2 text-[#d3dbf7] hover:text-[#eef2ff]">
+                <i data-lucide="github" class="w-3.5 h-3.5 text-[#7aa2f7]"></i>
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/phamngocvinh932" target="_blank" rel="noopener noreferrer" class="project-pill px-3 py-2 rounded-lg flex items-center gap-2 text-[#d3dbf7] hover:text-[#eef2ff]">
+                <i data-lucide="linkedin" class="w-3.5 h-3.5 text-[#7dcfff]"></i>
+                <span>LinkedIn</span>
+              </a>
+              <a href="https://www.captionfy.io/user/VinhGalaxy" target="_blank" rel="noopener noreferrer" class="project-pill px-3 py-2 rounded-lg flex items-center gap-2 text-[#d3dbf7] hover:text-[#eef2ff]">
+                <i data-lucide="youtube" class="w-3.5 h-3.5 text-[#e0af68]"></i>
+                <span>Captionfy</span>
+              </a>
+              <a href="https://www.facebook.com/phamngocvinh932" target="_blank" rel="noopener noreferrer" class="project-pill px-3 py-2 rounded-lg flex items-center gap-2 text-[#d3dbf7] hover:text-[#eef2ff]">
+                <i data-lucide="share-2" class="w-3.5 h-3.5 text-[#bb9af7]"></i>
+                <span>Facebook</span>
+              </a>
             </div>
           </div>
         </div>
+      </aside>
 
-        <div class="section-wrapper clearfix">
-          <h3 class="section-title">Skills</h3>
-          <ul>
-            <li class="skill-percentage">Java</li>
-            <li class="skill-percentage">C#</li>
-            <li class="skill-percentage">HTML, CSS, JS</li>
-            <li class="skill-percentage">Python</li>
-            <li class="skill-percentage">Oracle, Postgres</li>
-            <li class="skill-percentage">English</li>
-            <li class="skill-percentage">Japanese</li>
-          </ul>
+      <!-- Right Main Content: Experience, Skills, Side Projects -->
+      <div class="lg:col-span-8 space-y-6">
+
+        <!-- Experiences Section -->
+        <section class="glass-panel rounded-2xl p-7">
+          <div class="flex items-center justify-between mb-7">
+            <h2 class="text-sm font-mono-code uppercase tracking-widest text-[#7aa2f7] font-bold print-accent" data-i18n="secExp">
+              // Experiences
+            </h2>
+            <span class="text-[11px] font-mono-code text-[#828dbb] print-muted">2015 — Present</span>
+          </div>
+
+          <div class="relative border-l border-[#7aa2f7]/25 pl-6 space-y-7">
+            <!-- Exp 1 -->
+            <div class="timeline-item relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#7cf0b4] ring-4 ring-[#1a1b26]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-[#eef2ff] print-strong" data-i18n="exp1Role">Developer</h3>
+                <span class="text-[11px] font-mono-code px-2.5 py-0.5 rounded-full bg-[#7cf0b4]/15 text-[#7cf0b4] border border-[#7cf0b4]/30" data-i18n="exp1Time">Jul 2024 - Present</span>
+              </div>
+              <div class="text-xs font-semibold text-[#7aa2f7] mb-1.5 print-accent">FPT Software DN</div>
+              <p class="text-xs sm:text-sm text-[#828dbb] print-muted" data-i18n="exp1Desc">Business Analyst and Developer for migration project</p>
+            </div>
+
+            <!-- Exp 2 -->
+            <div class="timeline-item relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#7aa2f7] ring-4 ring-[#1a1b26]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-[#eef2ff] print-strong" data-i18n="exp2Role">Project Manager</h3>
+                <span class="text-[11px] font-mono-code text-[#828dbb] print-muted" data-i18n="exp2Time">Jan 2023 - Jun 2024</span>
+              </div>
+              <div class="text-xs font-semibold text-[#7aa2f7] mb-1.5 print-accent">FPT Software DN</div>
+              <p class="text-xs sm:text-sm text-[#828dbb] print-muted" data-i18n="exp2Desc">Project Manager for migration project</p>
+            </div>
+
+            <!-- Exp 3 -->
+            <div class="timeline-item relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#7aa2f7] ring-4 ring-[#1a1b26]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-[#eef2ff] print-strong" data-i18n="exp3Role">Team Leader</h3>
+                <span class="text-[11px] font-mono-code text-[#828dbb] print-muted" data-i18n="exp3Time">May 2022 - Dec 2022</span>
+              </div>
+              <div class="text-xs font-semibold text-[#7aa2f7] mb-1.5 print-accent">FPT Software DN</div>
+              <p class="text-xs sm:text-sm text-[#828dbb] print-muted" data-i18n="exp3Desc">Working as Project Team Leader</p>
+            </div>
+
+            <!-- Exp 4 -->
+            <div class="timeline-item relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#7aa2f7] ring-4 ring-[#1a1b26]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-[#eef2ff] print-strong" data-i18n="exp4Role">Leader</h3>
+                <span class="text-[11px] font-mono-code text-[#828dbb] print-muted" data-i18n="exp4Time">Mar 2015 - May 2022</span>
+              </div>
+              <div class="text-xs font-semibold text-[#7aa2f7] mb-1.5 print-accent">Aureole IT</div>
+              <p class="text-xs sm:text-sm text-[#828dbb] print-muted" data-i18n="exp4Desc">Working as leader to develop and managing company's projects</p>
+            </div>
+
+            <!-- Exp 5 -->
+            <div class="timeline-item relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#bb9af7] ring-4 ring-[#1a1b26]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-[#eef2ff] print-strong" data-i18n="exp5Role">Software Engineer</h3>
+                <span class="text-[11px] font-mono-code text-[#828dbb] print-muted" data-i18n="exp5Time">Jul 2019 - Apr 2021</span>
+              </div>
+              <div class="text-xs font-semibold text-[#bb9af7] mb-1.5 print-accent">Mitani Sangyo · Tokyo, Japan</div>
+              <p class="text-xs sm:text-sm text-[#828dbb] print-muted" data-i18n="exp5Desc">Working onsite in Tokyo, Japan to develop C# windows program for managing Company's Tire Production</p>
+            </div>
+
+            <!-- Exp 6 -->
+            <div class="timeline-item relative">
+              <span class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#bb9af7] ring-4 ring-[#1a1b26]"></span>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold text-[#eef2ff] print-strong" data-i18n="exp6Role">Software Engineer</h3>
+                <span class="text-[11px] font-mono-code text-[#828dbb] print-muted" data-i18n="exp6Time">Jan 2016 - Dec 2018</span>
+              </div>
+              <div class="text-xs font-semibold text-[#bb9af7] mb-1.5 print-accent">Hokuriku Computer Services · Toyama, Japan</div>
+              <p class="text-xs sm:text-sm text-[#828dbb] print-muted" data-i18n="exp6Desc">Working onsite in Toyama, Japan to develop Java web management system for Electricity Company</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills & Side Projects Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Skills -->
+          <section class="md:col-span-5 glass-panel rounded-2xl p-7">
+            <h2 class="text-sm font-mono-code uppercase tracking-widest text-[#7aa2f7] font-bold mb-6 print-accent" data-i18n="secSkills">
+              // Skills
+            </h2>
+            <div class="space-y-4 text-xs sm:text-sm">
+              <div>
+                <div class="flex justify-between mb-1.5"><span class="font-medium text-[#eef2ff] print-strong">Java</span><span class="font-mono-code text-[#828dbb] text-xs">90%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 90%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><span class="font-medium text-[#eef2ff] print-strong">C#</span><span class="font-mono-code text-[#828dbb] text-xs">75%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 75%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><span class="font-medium text-[#eef2ff] print-strong">HTML, CSS, JS</span><span class="font-mono-code text-[#828dbb] text-xs">65%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 65%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><span class="font-medium text-[#eef2ff] print-strong">Python</span><span class="font-mono-code text-[#828dbb] text-xs">60%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 60%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><span class="font-medium text-[#eef2ff] print-strong">Oracle, Postgres</span><span class="font-mono-code text-[#828dbb] text-xs">75%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 75%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><span class="font-medium text-[#eef2ff] print-strong" data-i18n="skillEn">English</span><span class="font-mono-code text-[#828dbb] text-xs">85%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 85%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1.5"><span class="font-medium text-[#eef2ff] print-strong" data-i18n="skillJa">Japanese</span><span class="font-mono-code text-[#828dbb] text-xs">70%</span></div>
+                <div class="skill-track"><div class="skill-fill" style="width: 70%"></div></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Side Projects -->
+          <section class="md:col-span-7 glass-panel rounded-2xl p-7">
+            <h2 class="text-sm font-mono-code uppercase tracking-widest text-[#7aa2f7] font-bold mb-6 print-accent" data-i18n="secProjects">
+              // Side Projects
+            </h2>
+
+            <!-- Featured Zenith Studio Apps -->
+            <div class="mb-5">
+              <div class="text-[10px] font-mono-code uppercase tracking-wider text-[#7cf0b4] mb-2.5 print-accent" data-i18n="subZenith">
+                Zenith Studio · Mobile &amp; Web
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <a href="../deeplott/index.html" class="project-pill p-3 rounded-xl block">
+                  <div class="text-xs font-bold text-[#e0af68] print-accent">Deeplott</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spDeeplott">Big Data Analytics</div>
+                </a>
+                <a href="../brainbenchmark/index.html" class="project-pill p-3 rounded-xl block">
+                  <div class="text-xs font-bold text-[#e0af68] print-accent">Brain Benchmark</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spBrain">Cognitive Test App</div>
+                </a>
+                <a href="../drprompt/index.html" class="project-pill p-3 rounded-xl block">
+                  <div class="text-xs font-bold text-[#e0af68] print-accent">Dr. Prompt</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spPrompt">Prompt Puzzle Game</div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Open Source Tools -->
+            <div>
+              <div class="text-[10px] font-mono-code uppercase tracking-wider text-[#828dbb] mb-2.5 print-muted" data-i18n="subTools">
+                Open Source Utilities
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <a href="https://github.com/phamngocvinh/automatic-engine" target="_blank" rel="noopener noreferrer" class="project-pill p-3 rounded-xl block">
+                  <div class="font-bold text-[#eef2ff] print-strong">Automatic Engine</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spAuto">Tool to rename multiple files</div>
+                </a>
+                <a href="https://phamngocvinh.github.io/regex101" target="_blank" rel="noopener noreferrer" class="project-pill p-3 rounded-xl block">
+                  <div class="font-bold text-[#eef2ff] print-strong">Regex 101</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spRegex">Regular Expression Info &amp; Tutorial</div>
+                </a>
+                <a href="https://github.com/phamngocvinh/excel-tools" target="_blank" rel="noopener noreferrer" class="project-pill p-3 rounded-xl block">
+                  <div class="font-bold text-[#eef2ff] print-strong">Excel Tools</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spExcel">Various Excel Utilities</div>
+                </a>
+                <a href="https://github.com/phamngocvinh/py-checksum" target="_blank" rel="noopener noreferrer" class="project-pill p-3 rounded-xl block">
+                  <div class="font-bold text-[#eef2ff] print-strong">Py Checksum</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spChecksum">Generate &amp; Verify File Hashes</div>
+                </a>
+                <a href="https://github.com/phamngocvinh/galaxy-trader" target="_blank" rel="noopener noreferrer" class="project-pill p-3 rounded-xl block">
+                  <div class="font-bold text-[#eef2ff] print-strong">Galaxy Trader</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spTrader">MetaTrader 5 EA</div>
+                </a>
+                <a href="https://www.captionfy.io/user/VinhGalaxy" target="_blank" rel="noopener noreferrer" class="project-pill p-3 rounded-xl block">
+                  <div class="font-bold text-[#eef2ff] print-strong" data-i18n="spSciTitle">Science Translations</div>
+                  <div class="text-[11px] text-[#828dbb] mt-0.5 print-muted" data-i18n="spSciDesc">Subtitles on Captionfy</div>
+                </a>
+              </div>
+              <div class="mt-3 text-right">
+                <a href="https://github.com/phamngocvinh?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono-code text-[#7dcfff] hover:underline print-accent" data-i18n="spMore">
+                  View all repositories →
+                </a>
+              </div>
+            </div>
+          </section>
         </div>
 
-        <div class="section-wrapper clearfix">
-          <h3 class="section-title">Side Projects</h3>
-          <ul>
-            <li class=""><a class="red-link" href="https://github.com/phamngocvinh/automatic-engine"
-                target="_blank">・Automatic Engine</a>
-              <p>　　Tool to rename multiple files</p>
-            </li>
-            <li class=""><a class="red-link" href="https://phamngocvinh.github.io/regex101" target="_blank">・Regex 101</a>
-              <p>　　Regular Expression Info & Tutorial</p>
-            </li>
-            <li class=""><a class="red-link" href="https://github.com/phamngocvinh/excel-tools" target="_blank">・Excel
-                Tools</a>
-              <p>　　Various Excel Utilities</p>
-            </li>
-            <li class=""><a class="red-link" href="https://github.com/phamngocvinh/py-checksum" target="_blank">・Py
-                Checksum</a>
-              <p>　　Generate & Verify File's Hashes</p>
-            </li>
-            <li class=""><a class="red-link" href="https://github.com/phamngocvinh/galaxy-trader"
-                target="_blank">・Galaxy Trader</a>
-              <p>　　MetaTrader 5 EA</p>
-            </li>
-            <li class=""><a class="red-link" href="https://www.captionfy.io/user/VinhGalaxy" target="_blank">・Science
-                video translations</a></li>
-            <li class=""><a class="red-link" href="https://github.com/phamngocvinh?tab=repositories"
-                target="_blank">・and more...</a></li>
-          </ul>
-        </div>
       </div>
-    </section>
-    <div class="clearfix nord-bg"></div>
-  </div>
+    </div>
+  </main>
+
   <script src="./script.js"></script>
 </body>
 
