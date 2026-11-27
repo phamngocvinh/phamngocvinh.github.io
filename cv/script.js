@@ -1,5 +1,3 @@
-lucide.createIcons();
-
 const yearsOfExp = new Date().getFullYear() - 2015;
 let currentLang = 'en';
 
@@ -8,16 +6,16 @@ const cvTranslations = {
     navBack: 'Portfolio',
     btnPrint: 'Export PDF',
     roleTag: 'Developer · Project Manager',
-    secSummary: '// Profile',
-    secContact: '// Contact',
+    secSummary: 'Profile',
+    secContact: 'Contact',
     locationVal: 'Ho Chi Minh, VN',
-    secEducation: '// Education & Languages',
+    secEducation: 'Education & Languages',
     eduDegree: 'Bachelor Degree in Software Engineering',
     eduSchool: 'Hoa Sen University',
     langJaLabel: 'Japanese',
     langEnLabel: 'English',
-    secSocial: '// Social',
-    secExp: '// Experiences',
+    secSocial: 'Social',
+    secExp: 'Experiences',
     exp1Role: 'Developer',
     exp1Time: 'Jul 2024 - Present',
     exp1Desc: 'Business Analyst and Developer for migration project',
@@ -36,10 +34,13 @@ const cvTranslations = {
     exp6Role: 'Software Engineer',
     exp6Time: 'Jan 2016 - Dec 2018',
     exp6Desc: 'Working onsite in Toyama, Japan to develop Java web management system for Electricity Company',
-    secSkills: '// Skills',
+    secSkills: 'Skills',
+    lvlExpert: 'Expert',
+    lvlProficient: 'Proficient',
+    lvlIntermediate: 'Intermediate',
     skillEn: 'English',
     skillJa: 'Japanese',
-    secProjects: '// Side Projects',
+    secProjects: 'Side Projects',
     subZenith: 'Zenith Studio · Mobile & Web',
     subTools: 'Open Source Utilities',
     spDeeplott: 'Big Data Analytics',
@@ -64,16 +65,16 @@ const cvTranslations = {
     navBack: 'Trang chủ',
     btnPrint: 'Xuất PDF',
     roleTag: 'Lập trình viên · Quản lý dự án',
-    secSummary: '// Giới thiệu',
-    secContact: '// Liên hệ',
+    secSummary: 'Giới thiệu',
+    secContact: 'Liên hệ',
     locationVal: 'TP. Hồ Chí Minh, VN',
-    secEducation: '// Học vấn & Ngoại ngữ',
+    secEducation: 'Học vấn & Ngoại ngữ',
     eduDegree: 'Cử nhân Kỹ thuật Phần mềm',
     eduSchool: 'Đại học Hoa Sen',
     langJaLabel: 'Tiếng Nhật',
     langEnLabel: 'Tiếng Anh',
-    secSocial: '// Mạng xã hội',
-    secExp: '// Kinh nghiệm làm việc',
+    secSocial: 'Mạng xã hội',
+    secExp: 'Kinh nghiệm làm việc',
     exp1Role: 'Developer',
     exp1Time: '07/2024 - Hiện tại',
     exp1Desc: 'Phân tích nghiệp vụ (BA) và lập trình cho dự án chuyển đổi hệ thống (migration)',
@@ -92,10 +93,13 @@ const cvTranslations = {
     exp6Role: 'Software Engineer',
     exp6Time: '01/2016 - 12/2018',
     exp6Desc: 'Làm việc onsite tại Toyama, Nhật Bản phát triển hệ thống web Java quản lý cho công ty điện lực',
-    secSkills: '// Kỹ năng',
+    secSkills: 'Kỹ năng',
+    lvlExpert: 'Chuyên sâu',
+    lvlProficient: 'Thành thạo',
+    lvlIntermediate: 'Khá',
     skillEn: 'Tiếng Anh',
     skillJa: 'Tiếng Nhật',
-    secProjects: '// Dự án cá nhân',
+    secProjects: 'Dự án cá nhân',
     subZenith: 'Zenith Studio · Mobile & Web',
     subTools: 'Công cụ Mã nguồn mở',
     spDeeplott: 'Phân tích Dữ liệu lớn',
@@ -120,16 +124,16 @@ const cvTranslations = {
     navBack: 'ポートフォリオ',
     btnPrint: 'PDF出力',
     roleTag: '開発者 · プロジェクトマネージャー',
-    secSummary: '// プロフィール',
-    secContact: '// 連絡先',
+    secSummary: 'プロフィール',
+    secContact: '連絡先',
     locationVal: 'ホーチミン市, ベトナム',
-    secEducation: '// 学歴・語学',
+    secEducation: '学歴・語学',
     eduDegree: 'ソフトウェア工学 学士',
     eduSchool: 'ホアセン大学',
     langJaLabel: '日本語',
     langEnLabel: '英語',
-    secSocial: '// SNS・リンク',
-    secExp: '// 職務経歴',
+    secSocial: 'SNS・リンク',
+    secExp: '職務経歴',
     exp1Role: 'Developer',
     exp1Time: '2024年7月 - 現在',
     exp1Desc: 'マイグレーションプロジェクトのBAおよび開発を担当',
@@ -148,10 +152,13 @@ const cvTranslations = {
     exp6Role: 'Software Engineer',
     exp6Time: '2016年1月 - 2018年12月',
     exp6Desc: '富山にてオンサイト勤務。電力会社向けJava Web管理システムを開発',
-    secSkills: '// スキル',
+    secSkills: 'スキル',
+    lvlExpert: '上級',
+    lvlProficient: '実務レベル',
+    lvlIntermediate: '中級',
     skillEn: '英語',
     skillJa: '日本語',
-    secProjects: '// 個人プロジェクト',
+    secProjects: '個人プロジェクト',
     subZenith: 'Zenith Studio · モバイル & Web',
     subTools: 'オープンソースツール',
     spDeeplott: 'ビッグデータ統計分析',
@@ -176,32 +183,24 @@ const cvTranslations = {
 
 function renderIntro(lang) {
   const ul = document.getElementById('introduce');
+  if (!ul) return;
   ul.innerHTML = '';
   cvTranslations[lang].introBullets.forEach(text => {
     const li = document.createElement('li');
-    li.className = 'flex items-start gap-2';
+    li.className = 'flex items-start gap-2.5';
     li.innerHTML = `<span class="text-[#7aa2f7] mt-0.5 print-accent">•</span><span>${text}</span>`;
     ul.appendChild(li);
   });
 }
 
-const langToggle = document.getElementById('langToggle');
-const langDropdown = document.getElementById('langDropdown');
-const currentLangLabel = document.getElementById('currentLangLabel');
-
-langToggle.addEventListener('click', (e) => {
-  e.stopPropagation();
-  langDropdown.classList.toggle('show');
-});
-
-document.addEventListener('click', () => {
-  langDropdown.classList.remove('show');
-});
-
 function changeLang(lang) {
+  if (!cvTranslations[lang]) return;
   currentLang = lang;
   document.documentElement.lang = lang;
-  currentLangLabel.textContent = lang.toUpperCase();
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+  });
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
@@ -213,4 +212,18 @@ function changeLang(lang) {
   renderIntro(lang);
 }
 
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    changeLang(btn.getAttribute('data-lang'));
+  });
+});
+
 renderIntro('en');
+
+try {
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+} catch (err) {
+  // Ignore icon CDN errors so CV content & language switcher always work
+}
