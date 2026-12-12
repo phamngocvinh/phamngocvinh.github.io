@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alchemy Lab & Crafting | Bondforge Wiki</title>
+  <meta name="description" content="Learn how valence port balancing works in Bondforge's Alchemy Lab and view all 14 compound formulas.">
+  <link rel="icon" type="image/png" href="../assets/ui/app_icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/bondforge.css">
+</head>
+<body class="relative">
+  <div class="alchemy-grid-bg"></div>
+
+  <nav class="bf-nav">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../assets/ui/app_icon.png" alt="Bondforge" class="w-9 h-9 rounded-lg border border-amber-400/50">
+        <div>
+          <span class="font-display font-bold text-lg text-amber-200 tracking-wider block leading-none">BONDFORGE</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-sky-400/90 block mt-0.5">Alchemist's Codex</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="../index.html" class="bf-nav-link">Home</a>
+        <a href="./index.html" class="bf-nav-link">How to Play</a>
+        <a href="./cards.html" class="bf-nav-link">Card Codex</a>
+        <a href="./lab.html" class="bf-nav-link active">Alchemy Lab</a>
+        <a href="./keywords.html" class="bf-nav-link">Keywords</a>
+        <a href="./bosses.html" class="bf-nav-link">Campaign & Bosses</a>
+      </div>
+      <button id="bf-mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-amber-400/30 text-amber-200" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="bf-mobile-menu" class="hidden md:hidden border-t border-amber-400/20 bg-slate-950/95 px-5 py-4 space-y-3">
+      <a href="../index.html" class="block bf-nav-link">Home</a>
+      <a href="./index.html" class="block bf-nav-link">How to Play</a>
+      <a href="./cards.html" class="block bf-nav-link">Card Codex</a>
+      <a href="./lab.html" class="block bf-nav-link active">Alchemy Lab</a>
+      <a href="./keywords.html" class="block bf-nav-link">Keywords</a>
+      <a href="./bosses.html" class="block bf-nav-link">Campaign & Bosses</a>
+    </div>
+  </nav>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-5 py-12">
+    <div class="mb-8">
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Transmutation Circle</span>
+      <h1 class="font-display text-3xl md:text-4xl font-bold text-amber-200 mt-1">Alchemy Lab & Formula Grimoire</h1>
+      <p class="text-slate-300 mt-2 max-w-2xl text-sm md:text-base">
+        Combine Element cards from your Collection and spend Coins (e⁻) to synthesize permanent Compound cards for your decks.
+      </p>
+    </div>
+
+    <!-- Valence Rules -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+      <div class="alchemy-panel rounded-2xl p-6">
+        <div class="text-xs font-mono-chem uppercase tracking-wider text-sky-300 mb-2">Rule 1 • Valence Ports</div>
+        <h2 class="font-display text-lg font-bold text-slate-100 mb-2">Balance Every Bond</h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Each atom brings valence ports (e.g., H = 1, O = 2, N = 3, C = 2 or 4). To transmute a compound, all open ports on the Transmutation Circle must balance cleanly.
+        </p>
+      </div>
+      <div class="alchemy-panel rounded-2xl p-6">
+        <div class="text-xs font-mono-chem uppercase tracking-wider text-purple-300 mb-2">Rule 2 • Noble Gases</div>
+        <h2 class="font-display text-lg font-bold text-slate-100 mb-2">Inert Elements (0 Ports)</h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Noble gases such as <strong>Helium (He)</strong> have 0 valence ports and cannot form chemical bonds in the Alchemy Lab.
+        </p>
+      </div>
+      <div class="alchemy-panel rounded-2xl p-6">
+        <div class="text-xs font-mono-chem uppercase tracking-wider text-amber-300 mb-2">Rule 3 • Multi-Valence</div>
+        <h2 class="font-display text-lg font-bold text-slate-100 mb-2">Choose Oxidation State</h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Elements like <strong>Carbon (2, 4)</strong>, <strong>Sulfur (2, 4, 6)</strong>, and <strong>Iron (2, 3)</strong> let you select a valence—crafting <span class="font-mono-chem">CO</span> vs <span class="font-mono-chem">CO₂</span>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Compound Table -->
+    <div class="alchemy-panel rounded-3xl p-6 md:p-8 overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <h2 class="font-display text-2xl font-bold text-amber-200">All 14 Craftable Compounds</h2>
+        <input id="recipe-search" type="text" placeholder="Filter formula or element..."
+          class="px-4 py-2 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-amber-400/30 text-xs uppercase tracking-wider text-amber-200">
+              <th class="py-3 px-3">Formula</th>
+              <th class="py-3 px-3">Compound</th>
+              <th class="py-3 px-3">Valence Recipe</th>
+              <th class="py-3 px-3">Craft Cost</th>
+              <th class="py-3 px-3">Combat Role</th>
+            </tr>
+          </thead>
+          <tbody id="recipe-tbody" class="divide-y divide-slate-800/80 text-slate-300"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-amber-500/20 bg-slate-950/80 py-8 text-center text-xs text-slate-400">
+    <p>© 2026 Zenith Studio Ltd • <a href="../index.html" class="text-amber-200 hover:underline">Bondforge Home</a> • <a href="./index.html" class="text-sky-300 hover:underline">Wiki Home</a></p>
+  </footer>
+
+  <script src="../js/bondforge-data.js"></script>
+  <script src="../js/bondforge-ui.js"></script>
+  <script>
+    lucide.createIcons();
+    const tbody = document.getElementById("recipe-tbody");
+    const search = document.getElementById("recipe-search");
+
+    function renderRecipes() {
+      const q = search.value.trim().toLowerCase();
+      const rows = window.BONDFORGE_DATA.compounds.filter(c => {
+        if (!q) return true;
+        return `${c.formula} ${c.name} ${c.recipe} ${c.role}`.toLowerCase().includes(q);
+      });
+      tbody.innerHTML = rows.map(c => `
+        <tr class="hover:bg-slate-900/60 transition">
+          <td class="py-3.5 px-3 font-mono-chem font-bold text-amber-300">${c.formula}</td>
+          <td class="py-3.5 px-3 font-semibold text-slate-100">${c.name}</td>
+          <td class="py-3.5 px-3 font-mono-chem text-xs text-sky-300">${c.recipe}</td>
+          <td class="py-3.5 px-3 font-mono-chem text-amber-200">${c.cost} Coins</td>
+          <td class="py-3.5 px-3 text-xs text-slate-300">${c.role}</td>
+        </tr>
+      `).join("");
+    }
+
+    search.addEventListener("input", renderRecipes);
+    renderRecipes();
+  </script>
+</body>
+</html>

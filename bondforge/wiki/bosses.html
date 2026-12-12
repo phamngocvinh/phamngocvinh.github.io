@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campaign & Bosses | Bondforge Wiki</title>
+  <meta name="description" content="Explore Bondforge's 5 Campaign Chapters and tactical boss counter guides for Boss H2O and Boss NaCl.">
+  <link rel="icon" type="image/png" href="../assets/ui/app_icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/bondforge.css">
+</head>
+<body class="relative">
+  <div class="alchemy-grid-bg"></div>
+
+  <nav class="bf-nav">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../assets/ui/app_icon.png" alt="Bondforge" class="w-9 h-9 rounded-lg border border-amber-400/50">
+        <div>
+          <span class="font-display font-bold text-lg text-amber-200 tracking-wider block leading-none">BONDFORGE</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-sky-400/90 block mt-0.5">Alchemist's Codex</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="../index.html" class="bf-nav-link">Home</a>
+        <a href="./index.html" class="bf-nav-link">How to Play</a>
+        <a href="./cards.html" class="bf-nav-link">Card Codex</a>
+        <a href="./lab.html" class="bf-nav-link">Alchemy Lab</a>
+        <a href="./keywords.html" class="bf-nav-link">Keywords</a>
+        <a href="./bosses.html" class="bf-nav-link active">Campaign & Bosses</a>
+      </div>
+      <button id="bf-mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-amber-400/30 text-amber-200" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="bf-mobile-menu" class="hidden md:hidden border-t border-amber-400/20 bg-slate-950/95 px-5 py-4 space-y-3">
+      <a href="../index.html" class="block bf-nav-link">Home</a>
+      <a href="./index.html" class="block bf-nav-link">How to Play</a>
+      <a href="./cards.html" class="block bf-nav-link">Card Codex</a>
+      <a href="./lab.html" class="block bf-nav-link">Alchemy Lab</a>
+      <a href="./keywords.html" class="block bf-nav-link">Keywords</a>
+      <a href="./bosses.html" class="block bf-nav-link active">Campaign & Bosses</a>
+    </div>
+  </nav>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-5 py-12">
+    <div class="mb-10">
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Campaign Map</span>
+      <h1 class="font-display text-3xl md:text-4xl font-bold text-amber-200 mt-1">Chapters & Elemental Bosses</h1>
+      <p class="text-slate-300 mt-2 max-w-2xl text-sm md:text-base">
+        Every Campaign Boss bends the rules with a signature chemical mechanic. Bring the right counter-compound to turn their strength into weakness.
+      </p>
+    </div>
+
+    <div id="chapters-list" class="space-y-6"></div>
+  </main>
+
+  <footer class="relative z-10 border-t border-amber-500/20 bg-slate-950/80 py-8 text-center text-xs text-slate-400">
+    <p>© 2026 Zenith Studio Ltd • <a href="../index.html" class="text-amber-200 hover:underline">Bondforge Home</a> • <a href="./index.html" class="text-sky-300 hover:underline">Wiki Home</a></p>
+  </footer>
+
+  <script src="../js/bondforge-data.js"></script>
+  <script src="../js/bondforge-ui.js"></script>
+  <script>
+    lucide.createIcons();
+    const list = document.getElementById("chapters-list");
+    list.innerHTML = window.BONDFORGE_DATA.chapters.map(ch => {
+      const isActive = ch.status === "Active";
+      const badgeClass = isActive
+        ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40"
+        : "bg-slate-800 text-slate-400 border-slate-700";
+
+      return `
+        <article class="alchemy-panel rounded-3xl p-6 md:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider border ${badgeClass}">${ch.status}</span>
+              <span class="text-xs font-mono-chem text-sky-300">Mechanic: ${ch.mechanicName}</span>
+            </div>
+            ${ch.bossHp ? `<span class="font-mono-chem text-xs font-bold text-rose-400">${ch.bossHp} HP • ${ch.weapon}</span>` : ""}
+          </div>
+          <h2 class="font-display text-2xl font-bold text-amber-200">${ch.name}</h2>
+          <p class="text-sm text-slate-300 leading-relaxed mt-2 mb-4">${ch.desc}</p>
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80 text-xs">
+            <div><strong class="text-slate-200">Boss:</strong> <span class="text-rose-300">${ch.boss}</span></div>
+            <div><strong class="text-slate-200">Chapter Elements:</strong> <span class="font-mono-chem text-sky-300">${ch.elements.join(", ")}</span></div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  </script>
+</body>
+</html>

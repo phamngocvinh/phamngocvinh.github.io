@@ -1,0 +1,342 @@
+/* ==========================================================================
+   BONDFORGE — Fantasy Alchemy Game Web Theme
+   Palette derived from 3_sources/scripts/presentation/ui_theme.gd
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --bg-void: #070a12;
+  --bg-deep: #0d121e;
+  --bg-stone: #1e293b;
+  --bg-stone-elevated: #263349;
+  --gold-trim: #d4af37;
+  --gold-bright: #f5d76e;
+  --gold-dark: #8c6d1f;
+  --runic-cyan: #38bdf8;
+  --mana-blue: #3fa9f5;
+  --mystic-purple: #a855f7;
+  --attack-gold: #ffd54a;
+  --health-red: #ff6b6b;
+  --target-green: #4dff88;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+
+  /* Element Group Colors */
+  --grp-nonmetal: #4f8ef7;
+  --grp-noble-gas: #9b59b6;
+  --grp-alkali: #e74c3c;
+  --grp-alkaline-earth: #e67e22;
+  --grp-halogen: #1abc9c;
+  --grp-transition: #95a5a6;
+  --grp-compound: #f1c40f;
+  --grp-spell: #a855f7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.14), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 20%, rgba(168, 85, 247, 0.10), transparent 55%),
+    radial-gradient(ellipse 50% 45% at 15% 75%, rgba(212, 175, 55, 0.08), transparent 55%),
+    var(--bg-void);
+  overflow-x: hidden;
+}
+
+/* Subtle Alchemical Hex/Grid Backdrop */
+.alchemy-grid-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 35%, black 20%, transparent 80%);
+}
+
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+.font-mono-chem {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Ornate Alchemical Stone Panel */
+.alchemy-panel {
+  position: relative;
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.88) 0%, rgba(13, 18, 30, 0.94) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(245, 215, 110, 0.18),
+    inset 0 0 24px rgba(56, 189, 248, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.alchemy-panel-glow:hover {
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(245, 215, 110, 0.28);
+}
+
+/* Gold Divider */
+.alchemy-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55), rgba(56, 189, 248, 0.45), rgba(212, 175, 55, 0.55), transparent);
+}
+
+/* Game Buttons */
+.btn-forge-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: #140f04;
+  background: linear-gradient(180deg, #f5d76e 0%, #d4af37 55%, #b38b22 100%);
+  border: 1px solid #fff3b0;
+  border-radius: 0.65rem;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-forge-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 28px rgba(212, 175, 55, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.btn-forge-cyan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  border-radius: 0.65rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.12);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-forge-cyan:hover {
+  transform: translateY(-2px);
+  border-color: var(--runic-cyan);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.24), inset 0 0 18px rgba(56, 189, 248, 0.2);
+}
+
+/* Navbar */
+.bf-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 10, 18, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.bf-nav-link {
+  position: relative;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+  text-decoration: none;
+}
+
+.bf-nav-link:hover,
+.bf-nav-link.active {
+  color: var(--gold-bright);
+}
+
+.bf-nav-link.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-trim), transparent);
+}
+
+/* Hearthstone-style Card Component */
+.game-card {
+  position: relative;
+  background: linear-gradient(175deg, #1b2436 0%, #0d1320 100%);
+  border: 2px solid var(--card-accent, var(--gold-trim));
+  border-radius: 0.9rem;
+  padding: 0.65rem;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.6),
+    inset 0 0 16px rgba(0, 0, 0, 0.65);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.game-card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow:
+    0 20px 38px rgba(0, 0, 0, 0.75),
+    0 0 22px color-mix(in srgb, var(--card-accent, #d4af37) 35%, transparent);
+}
+
+.card-mana-gem {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #7dd3fc, #0284c7 70%, #0c4a6e 100%);
+  border: 2px solid #e0f2fe;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.5);
+  z-index: 2;
+}
+
+.card-art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.55rem;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: #080c15;
+}
+
+.card-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-symbol-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 7px;
+  border-radius: 0.35rem;
+  background: rgba(7, 10, 18, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.card-stat-atk {
+  width: 32px;
+  height: 32px;
+  border-radius: 0.5rem;
+  background: radial-gradient(circle at 30% 30%, #fde047, #ca8a04);
+  border: 2px solid #fef08a;
+  color: #1c1302;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(255, 213, 74, 0.35);
+}
+
+.card-stat-hp {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, #fb7185, #be123c);
+  border: 2px solid #fecdd3;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(255, 107, 107, 0.35);
+}
+
+.keyword-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #7dd3fc;
+}
+
+/* Transmutation Circle Animation */
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: slow-spin 42s linear infinite;
+}
+
+/* Legal / Codex Prose Styling */
+.codex-prose h2 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-bright);
+  font-size: 1.35rem;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.codex-prose p,
+.codex-prose li {
+  color: #cbd5e1;
+  line-height: 1.75;
+}
+
+.codex-prose strong {
+  color: var(--text-primary);
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keywords & Synergies | Bondforge Wiki</title>
+  <meta name="description" content="Complete guide to Bondforge combat keywords and real-world chemistry synergies.">
+  <link rel="icon" type="image/png" href="../assets/ui/app_icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/bondforge.css">
+</head>
+<body class="relative">
+  <div class="alchemy-grid-bg"></div>
+
+  <nav class="bf-nav">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../assets/ui/app_icon.png" alt="Bondforge" class="w-9 h-9 rounded-lg border border-amber-400/50">
+        <div>
+          <span class="font-display font-bold text-lg text-amber-200 tracking-wider block leading-none">BONDFORGE</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-sky-400/90 block mt-0.5">Alchemist's Codex</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="../index.html" class="bf-nav-link">Home</a>
+        <a href="./index.html" class="bf-nav-link">How to Play</a>
+        <a href="./cards.html" class="bf-nav-link">Card Codex</a>
+        <a href="./lab.html" class="bf-nav-link">Alchemy Lab</a>
+        <a href="./keywords.html" class="bf-nav-link active">Keywords</a>
+        <a href="./bosses.html" class="bf-nav-link">Campaign & Bosses</a>
+      </div>
+      <button id="bf-mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-amber-400/30 text-amber-200" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="bf-mobile-menu" class="hidden md:hidden border-t border-amber-400/20 bg-slate-950/95 px-5 py-4 space-y-3">
+      <a href="../index.html" class="block bf-nav-link">Home</a>
+      <a href="./index.html" class="block bf-nav-link">How to Play</a>
+      <a href="./cards.html" class="block bf-nav-link">Card Codex</a>
+      <a href="./lab.html" class="block bf-nav-link">Alchemy Lab</a>
+      <a href="./keywords.html" class="block bf-nav-link active">Keywords</a>
+      <a href="./bosses.html" class="block bf-nav-link">Campaign & Bosses</a>
+    </div>
+  </nav>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-5 py-12">
+    <div class="mb-10">
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Combat Mechanics</span>
+      <h1 class="font-display text-3xl md:text-4xl font-bold text-amber-200 mt-1">Keywords & Chemical Synergies</h1>
+      <p class="text-slate-300 mt-2 max-w-2xl text-sm md:text-base">
+        Every keyword in Bondforge mirrors real physical and chemical behavior—from inert noble gases to volatile alkali metals.
+      </p>
+    </div>
+
+    <!-- Keywords Grid -->
+    <div id="keywords-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-14"></div>
+
+    <!-- Special Chemical Synergies -->
+    <div class="alchemy-panel rounded-3xl p-7 md:p-10">
+      <h2 class="font-display text-2xl font-bold text-amber-200 mb-6">Signature Reaction Synergies</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm">
+        <div class="rounded-2xl bg-slate-950/75 border border-sky-400/25 p-5">
+          <div class="font-mono-chem text-xs text-sky-300 mb-1">2H₂ + O₂ → 2H₂O (Electric Spark)</div>
+          <h3 class="font-display font-bold text-slate-100 mb-1.5">Spark & Electrolysis Loop</h3>
+          <p class="text-slate-300 text-xs leading-relaxed">
+            Cast <strong>Electric Spark</strong> to combine allied H and O on board into Water (H₂O) while dealing 2 AOE damage—or cast <strong>Electrolysis</strong> on H₂O to draw H and O back out of your deck.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-slate-950/75 border border-amber-400/25 p-5">
+          <div class="font-mono-chem text-xs text-amber-300 mb-1">Fe₂O₃ + CO / Al → Fe (Blast Furnace / Thermite)</div>
+          <h3 class="font-display font-bold text-slate-100 mb-1.5">Ore Reduction</h3>
+          <p class="text-slate-300 text-xs leading-relaxed">
+            Play <strong>Carbon Monoxide (CO)</strong> or cast <strong>Thermite Reaction</strong> on your <strong>Iron(III) Oxide (Fe₂O₃)</strong> to reduce the ore into a massive buffed <strong>Iron (Fe)</strong> frontline tank.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-slate-950/75 border border-emerald-400/25 p-5">
+          <div class="font-mono-chem text-xs text-emerald-300 mb-1">CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑</div>
+          <h3 class="font-display font-bold text-slate-100 mb-1.5">Limestone Effervescence</h3>
+          <p class="text-slate-300 text-xs leading-relaxed">
+            When <strong>Calcium Carbonate (CaCO₃)</strong> clashes with HCl or is struck by Acid Corrosion, it effervesces CO₂ gas, dealing 1 damage to all enemy minions.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-slate-950/75 border border-rose-400/25 p-5">
+          <div class="font-mono-chem text-xs text-rose-300 mb-1">4Fe + 3O₂ + xH₂O → Rust</div>
+          <h3 class="font-display font-bold text-slate-100 mb-1.5">Corrosion & Rust</h3>
+          <p class="text-slate-300 text-xs leading-relaxed">
+            Watch your Iron (Fe) positioning: exposure to Water (H₂O) or Oxygen (O) causes rust, reducing its Attack by 1.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-amber-500/20 bg-slate-950/80 py-8 text-center text-xs text-slate-400">
+    <p>© 2026 Zenith Studio Ltd • <a href="../index.html" class="text-amber-200 hover:underline">Bondforge Home</a> • <a href="./index.html" class="text-sky-300 hover:underline">Wiki Home</a></p>
+  </footer>
+
+  <script src="../js/bondforge-data.js"></script>
+  <script src="../js/bondforge-ui.js"></script>
+  <script>
+    lucide.createIcons();
+    const grid = document.getElementById("keywords-grid");
+    grid.innerHTML = window.BONDFORGE_DATA.keywords.map(k => `
+      <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-5 flex flex-col">
+        <div class="flex items-center justify-between mb-2">
+          <span class="keyword-pill">${k.name}</span>
+          <span class="text-[11px] font-mono-chem text-slate-400">${k.category}</span>
+        </div>
+        <p class="text-sm text-slate-100 font-medium mb-2">${k.desc}</p>
+        <p class="text-xs text-slate-400 mt-auto pt-2 border-t border-slate-800/80">
+          <strong class="text-amber-300/90">Chemistry:</strong> ${k.inspiration}
+        </p>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

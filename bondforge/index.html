@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bondforge | Elemental Alchemy Card Battler — Zenith Studio</title>
+  <meta name="description" content="Bondforge is a tactical Fantasy Alchemy card battler where real chemistry powers every turn. Craft compounds, trigger reactions, and defeat elemental bosses.">
+  <link rel="icon" type="image/png" href="./assets/ui/app_icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="./css/bondforge.css">
+</head>
+<body class="relative">
+  <div class="alchemy-grid-bg"></div>
+
+  <!-- Navigation -->
+  <nav class="bf-nav">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3 text-decoration-none">
+        <img src="./assets/ui/app_icon.png" alt="Bondforge Emblem" class="w-9 h-9 rounded-lg border border-amber-400/50 shadow-md">
+        <div>
+          <span class="font-display font-bold text-lg text-amber-200 tracking-wider block leading-none">BONDFORGE</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-sky-400/90 block mt-0.5">Elemental Quest</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-7">
+        <a href="#features" class="bf-nav-link">Features</a>
+        <a href="#cards" class="bf-nav-link">Cards</a>
+        <a href="#campaign" class="bf-nav-link">Campaign</a>
+        <a href="./wiki/index.html" class="bf-nav-link text-sky-300">Game Wiki</a>
+        <a href="./policy.html" class="bf-nav-link">Privacy</a>
+        <a href="./term.html" class="bf-nav-link">Terms</a>
+        <a href="../index.html" class="text-xs px-3 py-1.5 rounded-md border border-slate-700 text-slate-300 hover:border-amber-400/60 hover:text-amber-200 transition">Portfolio</a>
+      </div>
+
+      <button id="bf-mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-amber-400/30 text-amber-200" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="bf-mobile-menu" class="hidden md:hidden border-t border-amber-400/20 bg-slate-950/95 px-5 py-4 space-y-3">
+      <a href="#features" class="block bf-nav-link">Features</a>
+      <a href="#cards" class="block bf-nav-link">Cards</a>
+      <a href="#campaign" class="block bf-nav-link">Campaign</a>
+      <a href="./wiki/index.html" class="block bf-nav-link text-sky-300">Game Wiki & Codex</a>
+      <a href="./policy.html" class="block bf-nav-link">Privacy Policy</a>
+      <a href="./term.html" class="block bf-nav-link">Terms of Use</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden pt-12 pb-20 md:pt-16 md:pb-28 border-b border-amber-500/20">
+    <!-- Atmospheric Game Splash Backdrop -->
+    <div class="absolute inset-0 z-0 opacity-25">
+      <img src="./assets/ui/boot_splash.png" alt="" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#070a12]/70 via-[#070a12]/80 to-[#070a12]"></div>
+    </div>
+
+    <!-- Spinning SVG Transmutation Circle -->
+    <svg class="spin-slow absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] opacity-10 pointer-events-none z-0" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="94" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="4 3"/>
+      <circle cx="100" cy="100" r="76" stroke="#38bdf8" stroke-width="0.5"/>
+      <polygon points="100,12 176,144 24,144" stroke="#d4af37" stroke-width="0.5"/>
+      <polygon points="100,188 176,56 24,56" stroke="#38bdf8" stroke-width="0.5"/>
+      <circle cx="100" cy="100" r="32" stroke="#d4af37" stroke-width="0.6"/>
+    </svg>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-amber-400/40 text-amber-200 text-xs font-semibold tracking-widest uppercase mb-6">
+        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+        Fantasy Alchemy Card Battler • Built with Godot
+      </div>
+
+      <div class="flex justify-center mb-5">
+        <img src="./assets/ui/menu_title.png" alt="Bondforge Title" class="max-h-32 md:max-h-40 w-auto drop-shadow-[0_12px_32px_rgba(212,175,55,0.3)]">
+      </div>
+
+      <p class="max-w-2xl mx-auto text-base md:text-lg text-slate-300 leading-relaxed mb-8">
+        Summon real elements, balance chemical valences in the <span class="text-amber-300 font-semibold">Alchemy Lab</span> to forge powerful compounds, and outwit elemental bosses in fast-paced tactical card battles.
+      </p>
+
+      <!-- Primary CTAs -->
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
+        <a href="./wiki/index.html" class="btn-forge-gold">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          Open Game Wiki & Codex
+        </a>
+        <a href="./wiki/cards.html" class="btn-forge-cyan">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          Browse Card Grimoire
+        </a>
+      </div>
+
+      <!-- Platform Distribution Badges -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-3 p-3 rounded-xl alchemy-panel">
+        <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
+          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+          <div class="text-left">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Android • Google Play</div>
+            <div class="text-xs font-semibold text-slate-100">Coming Soon</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
+          <i data-lucide="tablet-smartphone" class="w-4 h-4 text-purple-300"></i>
+          <div class="text-left">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">iOS • App Store</div>
+            <div class="text-xs font-semibold text-slate-100">Coming Soon</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
+          <i data-lucide="monitor" class="w-4 h-4 text-sky-400"></i>
+          <div class="text-left">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">PC • Windows / itch.io</div>
+            <div class="text-xs font-semibold text-slate-100">Coming Soon</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
+          <i data-lucide="wifi-off" class="w-4 h-4 text-amber-300"></i>
+          <div class="text-left">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Play Mode</div>
+            <div class="text-xs font-semibold text-slate-100">Offline-First • No Ads</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Core Pillars -->
+    <section id="features" class="max-w-6xl mx-auto px-5 py-20">
+      <div class="text-center mb-12">
+        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Core Mechanics</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold text-amber-200 mt-2">Four Pillars of Bondforge</h2>
+        <div class="alchemy-divider max-w-xs mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-6 flex flex-col">
+          <img src="./assets/ui/icon_campaign.png" alt="Campaign Icon" class="w-14 h-14 object-contain mb-4">
+          <h3 class="font-display text-lg font-bold text-amber-200 mb-2">Tactical Card Combat</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Ramp Mana from 1 to 10, command minions with <span class="text-sky-300">Taunt, Spread, Rush, Charge,</span> and <span class="text-sky-300">Unstable</span>, and strike before Bosses overwhelm your board.
+          </p>
+        </div>
+
+        <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-6 flex flex-col">
+          <img src="./assets/ui/icon_lab.png" alt="Alchemy Lab Icon" class="w-14 h-14 object-contain mb-4">
+          <h3 class="font-display text-lg font-bold text-amber-200 mb-2">Alchemy Lab Crafting</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Place elements on the Transmutation Circle and balance real valence ports to synthesize <span class="font-mono-chem text-amber-300">H₂O, CO₂, NaCl, CH₄, Fe₂O₃</span> and more.
+          </p>
+        </div>
+
+        <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-6 flex flex-col">
+          <img src="./assets/ui/icon_deck.png" alt="Deck Builder Icon" class="w-14 h-14 object-contain mb-4">
+          <h3 class="font-display text-lg font-bold text-amber-200 mb-2">Real Reaction Synergies</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Science is strategy: use <span class="font-mono-chem text-sky-300">CO₂</span> to trigger Acid Rain against Boss H₂O, or dissolve Salt Boss armor with <span class="font-mono-chem text-sky-300">H₂O</span>.
+          </p>
+        </div>
+
+        <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-6 flex flex-col">
+          <img src="./assets/ui/icon_codex.png" alt="Codex Icon" class="w-14 h-14 object-contain mb-4">
+          <h3 class="font-display text-lg font-bold text-amber-200 mb-2">Elemental Codex</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Every element, compound, and reaction spell links back to real-world chemistry—learning through play without textbook tedium.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Cards -->
+    <section id="cards" class="max-w-6xl mx-auto px-5 py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Card Grimoire</span>
+          <h2 class="font-display text-3xl font-bold text-amber-200 mt-1">Featured Elements, Compounds & Spells</h2>
+        </div>
+        <a href="./wiki/cards.html" class="btn-forge-cyan text-sm py-2.5 px-4">
+          View All 34 Cards <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div id="featured-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Campaign & Bosses -->
+    <section id="campaign" class="max-w-6xl mx-auto px-5 py-20">
+      <div class="alchemy-panel rounded-3xl p-8 md:p-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-amber-300">Campaign Chapters</span>
+            <h2 class="font-display text-3xl font-bold text-slate-100 mt-1">Conquer Elemental Bosses</h2>
+          </div>
+          <a href="./wiki/bosses.html" class="btn-forge-gold text-sm py-2.5 px-5">
+            Boss Strategy Guide
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Boss H2O -->
+          <div class="rounded-2xl bg-slate-950/75 border border-sky-400/30 p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">Chapter 1 • Atmosphere</span>
+              <span class="font-mono-chem text-sm font-bold text-rose-400">18 HP • 3 ATK Weapon</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-100 mb-2">Boss H₂O — Water</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Wields <strong>Ice Crystal</strong>, bypassing Taunt to strike your Hero directly. Summon <span class="font-mono-chem text-amber-300">CO₂</span> to trigger <strong>Acid Rain</strong>, melting the Ice Crystal down to 1 Attack and forcing it to target minions.
+            </p>
+            <div class="text-xs text-slate-400">Key Elements: <span class="font-mono-chem text-sky-300">H, He, C, N, O</span></div>
+          </div>
+
+          <!-- Boss NaCl -->
+          <div class="rounded-2xl bg-slate-950/75 border border-amber-400/30 p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">Chapter 2 • Ocean</span>
+              <span class="font-mono-chem text-sm font-bold text-rose-400">8 HP • 2 ATK Weapon</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-slate-100 mb-2">Boss NaCl — Salt</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Commands reactive alkali metals & halogens (<span class="font-mono-chem">Na, Cl, Mg, K, Ca</span>). Strike Boss NaCl directly with <span class="font-mono-chem text-sky-300">H₂O</span> to trigger <strong>Dissolve</strong> (+4 bonus damage), splitting it into <span class="font-mono-chem">Na⁺</span> and <span class="font-mono-chem">Cl⁻</span> ions.
+            </p>
+            <div class="text-xs text-slate-400">Key Elements: <span class="font-mono-chem text-amber-300">Na, Cl, Mg</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-amber-500/20 bg-slate-950/80 py-10">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div class="flex items-center gap-3">
+        <img src="./assets/ui/app_icon.png" alt="Bondforge" class="w-7 h-7 rounded border border-amber-400/40">
+        <span><strong class="text-amber-200 font-display">Bondforge</strong> • Developed by <strong class="text-slate-200">Zenith Studio Ltd</strong></span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="./wiki/index.html" class="hover:text-amber-200 transition">Wiki</a>
+        <a href="./policy.html" class="hover:text-amber-200 transition">Privacy Policy</a>
+        <a href="./term.html" class="hover:text-amber-200 transition">Terms of Use</a>
+        <a href="mailto:zenith.studio.ltd@gmail.com" class="hover:text-sky-300 transition">zenith.studio.ltd@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/bondforge-data.js"></script>
+  <script src="./js/bondforge-ui.js"></script>
+  <script>
+    lucide.createIcons();
+    const featuredIds = ["H2O", "CO2", "Na", "Fe", "Al", "CH4", "spell_spark", "spell_thermite"];
+    const grid = document.getElementById("featured-cards-grid");
+    const cards = featuredIds
+      .map(id => window.BONDFORGE_DATA.cards.find(c => c.id === id))
+      .filter(Boolean);
+    grid.innerHTML = cards.map(c => window.BondforgeUI.renderCard(c, "./assets/cards/")).join("");
+  </script>
+</body>
+</html>

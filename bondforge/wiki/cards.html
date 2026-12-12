@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card Codex | Bondforge Wiki</title>
+  <meta name="description" content="Browse and filter all Elements, Compounds, and Reaction Spells in Bondforge.">
+  <link rel="icon" type="image/png" href="../assets/ui/app_icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/bondforge.css">
+</head>
+<body class="relative">
+  <div class="alchemy-grid-bg"></div>
+
+  <nav class="bf-nav">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../assets/ui/app_icon.png" alt="Bondforge" class="w-9 h-9 rounded-lg border border-amber-400/50">
+        <div>
+          <span class="font-display font-bold text-lg text-amber-200 tracking-wider block leading-none">BONDFORGE</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-sky-400/90 block mt-0.5">Alchemist's Codex</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="../index.html" class="bf-nav-link">Home</a>
+        <a href="./index.html" class="bf-nav-link">How to Play</a>
+        <a href="./cards.html" class="bf-nav-link active">Card Codex</a>
+        <a href="./lab.html" class="bf-nav-link">Alchemy Lab</a>
+        <a href="./keywords.html" class="bf-nav-link">Keywords</a>
+        <a href="./bosses.html" class="bf-nav-link">Campaign & Bosses</a>
+      </div>
+      <button id="bf-mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-amber-400/30 text-amber-200" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="bf-mobile-menu" class="hidden md:hidden border-t border-amber-400/20 bg-slate-950/95 px-5 py-4 space-y-3">
+      <a href="../index.html" class="block bf-nav-link">Home</a>
+      <a href="./index.html" class="block bf-nav-link">How to Play</a>
+      <a href="./cards.html" class="block bf-nav-link active">Card Codex</a>
+      <a href="./lab.html" class="block bf-nav-link">Alchemy Lab</a>
+      <a href="./keywords.html" class="block bf-nav-link">Keywords</a>
+      <a href="./bosses.html" class="block bf-nav-link">Campaign & Bosses</a>
+    </div>
+  </nav>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-5 py-12">
+    <div class="mb-8">
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Card Grimoire</span>
+      <h1 class="font-display text-3xl md:text-4xl font-bold text-amber-200 mt-1">Bondforge Card Codex</h1>
+      <p class="text-slate-300 mt-2 text-sm md:text-base">Search by element name, chemical symbol, or keyword.</p>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="alchemy-panel rounded-2xl p-5 mb-8 space-y-4">
+      <div class="flex flex-col md:flex-row gap-4 justify-between">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="codex-search" type="text" placeholder="Search cards (e.g. H2O, Sodium, Taunt, Battlecry)..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-700 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400">
+        </div>
+        <div class="flex flex-wrap gap-2" id="type-filters">
+          <button data-type="all" class="type-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-400/60">All</button>
+          <button data-type="element_minion" class="type-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400/50">Elements</button>
+          <button data-type="compound" class="type-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400/50">Compounds</button>
+          <button data-type="spell" class="type-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400/50">Spells</button>
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-xs text-slate-400">
+        <span id="codex-count">Showing 0 cards</span>
+        <span>Stats: <span class="text-sky-300">Mana</span> • <span class="text-amber-300">Attack</span> • <span class="text-rose-400">Health</span></span>
+      </div>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="codex-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <footer class="relative z-10 border-t border-amber-500/20 bg-slate-950/80 py-8 text-center text-xs text-slate-400">
+    <p>© 2026 Zenith Studio Ltd • <a href="../index.html" class="text-amber-200 hover:underline">Bondforge Home</a> • <a href="./index.html" class="text-sky-300 hover:underline">Wiki Home</a></p>
+  </footer>
+
+  <script src="../js/bondforge-data.js"></script>
+  <script src="../js/bondforge-ui.js"></script>
+  <script>
+    lucide.createIcons();
+    const grid = document.getElementById("codex-grid");
+    const countEl = document.getElementById("codex-count");
+    const searchInput = document.getElementById("codex-search");
+    const typeBtns = document.querySelectorAll(".type-btn");
+    let activeType = "all";
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = window.BONDFORGE_DATA.cards.filter(c => {
+        if (activeType !== "all" && c.type !== activeType) return false;
+        if (!q) return true;
+        const hay = `${c.name} ${c.symbol} ${c.desc} ${(c.keywords || []).join(" ")} ${c.group}`.toLowerCase();
+        return hay.includes(q);
+      });
+      countEl.textContent = `Showing ${filtered.length} of ${window.BONDFORGE_DATA.cards.length} cards`;
+      grid.innerHTML = filtered.length
+        ? filtered.map(c => window.BondforgeUI.renderCard(c, "../assets/cards/")).join("")
+        : `<div class="col-span-full text-center py-12 text-slate-400">No cards match your search.</div>`;
+    }
+
+    typeBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeType = btn.dataset.type;
+        typeBtns.forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "type-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-amber-400/20 text-amber-200 border border-amber-400/60"
+            : "type-btn px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-slate-900 text-slate-300 border border-slate-700 hover:border-sky-400/50";
+        });
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>

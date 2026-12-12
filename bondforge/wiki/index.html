@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Wiki & Codex | Bondforge</title>
+  <meta name="description" content="Official Bondforge Wiki: learn how to play, turn structure, card codex, Alchemy Lab recipes, keywords, and boss guides.">
+  <link rel="icon" type="image/png" href="../assets/ui/app_icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../css/bondforge.css">
+</head>
+<body class="relative">
+  <div class="alchemy-grid-bg"></div>
+
+  <!-- Top Nav -->
+  <nav class="bf-nav">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="../index.html" class="flex items-center gap-3">
+        <img src="../assets/ui/app_icon.png" alt="Bondforge" class="w-9 h-9 rounded-lg border border-amber-400/50">
+        <div>
+          <span class="font-display font-bold text-lg text-amber-200 tracking-wider block leading-none">BONDFORGE</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-sky-400/90 block mt-0.5">Alchemist's Codex</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="../index.html" class="bf-nav-link">Home</a>
+        <a href="./index.html" class="bf-nav-link active">How to Play</a>
+        <a href="./cards.html" class="bf-nav-link">Card Codex</a>
+        <a href="./lab.html" class="bf-nav-link">Alchemy Lab</a>
+        <a href="./keywords.html" class="bf-nav-link">Keywords</a>
+        <a href="./bosses.html" class="bf-nav-link">Campaign & Bosses</a>
+      </div>
+      <button id="bf-mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-amber-400/30 text-amber-200" aria-label="Toggle Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div id="bf-mobile-menu" class="hidden md:hidden border-t border-amber-400/20 bg-slate-950/95 px-5 py-4 space-y-3">
+      <a href="../index.html" class="block bf-nav-link">Home</a>
+      <a href="./index.html" class="block bf-nav-link active">How to Play</a>
+      <a href="./cards.html" class="block bf-nav-link">Card Codex</a>
+      <a href="./lab.html" class="block bf-nav-link">Alchemy Lab</a>
+      <a href="./keywords.html" class="block bf-nav-link">Keywords</a>
+      <a href="./bosses.html" class="block bf-nav-link">Campaign & Bosses</a>
+    </div>
+  </nav>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-5 py-12">
+    <!-- Header -->
+    <div class="mb-10">
+      <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Bondforge Official Wiki</span>
+      <h1 class="font-display text-3xl md:text-5xl font-bold text-amber-200 mt-2">Alchemist's Codex & How to Play</h1>
+      <p class="text-slate-300 mt-3 max-w-2xl">
+        Everything you need to master Bondforge: turn structure, Mana ramping, valence crafting in the Alchemy Lab, and countering elemental Bosses.
+      </p>
+    </div>
+
+    <!-- Wiki Section Directory -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+      <a href="./cards.html" class="alchemy-panel alchemy-panel-glow rounded-2xl p-5 block">
+        <img src="../assets/ui/icon_codex.png" alt="Cards" class="w-11 h-11 mb-3">
+        <h2 class="font-display text-lg font-bold text-amber-200">Card Codex</h2>
+        <p class="text-xs text-slate-300 mt-1">Search & filter all 34 Elements, Compounds, and Reaction Spells.</p>
+      </a>
+      <a href="./lab.html" class="alchemy-panel alchemy-panel-glow rounded-2xl p-5 block">
+        <img src="../assets/ui/icon_lab.png" alt="Alchemy Lab" class="w-11 h-11 mb-3">
+        <h2 class="font-display text-lg font-bold text-amber-200">Alchemy Lab</h2>
+        <p class="text-xs text-slate-300 mt-1">Learn valence port balancing and all 14 compound formulas.</p>
+      </a>
+      <a href="./keywords.html" class="alchemy-panel alchemy-panel-glow rounded-2xl p-5 block">
+        <img src="../assets/ui/icon_deck.png" alt="Keywords" class="w-11 h-11 mb-3">
+        <h2 class="font-display text-lg font-bold text-amber-200">Keywords & Synergies</h2>
+        <p class="text-xs text-slate-300 mt-1">Master Taunt, Spread, Unstable, Inert, and chemical reactions.</p>
+      </a>
+      <a href="./bosses.html" class="alchemy-panel alchemy-panel-glow rounded-2xl p-5 block">
+        <img src="../assets/ui/icon_campaign.png" alt="Bosses" class="w-11 h-11 mb-3">
+        <h2 class="font-display text-lg font-bold text-amber-200">Campaign & Bosses</h2>
+        <p class="text-xs text-slate-300 mt-1">Chapter roadmap and tactical counters for Boss H₂O & Boss NaCl.</p>
+      </a>
+    </div>
+
+    <!-- Turn Structure & Rules -->
+    <div class="alchemy-panel rounded-3xl p-7 md:p-10 codex-prose">
+      <h2 class="!mt-0">Battlefield & Turn Structure</h2>
+      <p>
+        Bondforge is a turn-based tactical card game inspired by Hearthstone's crisp pacing and infused with real chemistry. Each match pits your Hero and custom Deck against an Elemental Encounter or Boss.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-6">
+        <div class="rounded-2xl bg-slate-950/80 border border-sky-400/30 p-5">
+          <div class="font-mono-chem text-xs text-sky-400 uppercase tracking-widest mb-1">Phase 1</div>
+          <h3 class="font-display text-base font-bold text-slate-100 mb-2">Start of Turn</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Your maximum Mana crystal increases by +1 (up to 10), all spent Mana refills, you draw 1 card from your Deck, and minions summoned on previous turns become ready to attack.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-slate-950/80 border border-amber-400/30 p-5">
+          <div class="font-mono-chem text-xs text-amber-300 uppercase tracking-widest mb-1">Phase 2</div>
+          <h3 class="font-display text-base font-bold text-slate-100 mb-2">Main Action Phase</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Play Element minions, Compound minions, or Reaction Spells using Mana. Attack enemy minions or the Boss Hero with ready minions (respecting <strong>Taunt</strong> and <strong>Stealth</strong>).
+          </p>
+        </div>
+        <div class="rounded-2xl bg-slate-950/80 border border-rose-400/30 p-5">
+          <div class="font-mono-chem text-xs text-rose-400 uppercase tracking-widest mb-1">Phase 3</div>
+          <h3 class="font-display text-base font-bold text-slate-100 mb-2">End of Turn</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Press <strong>End Turn</strong> to resolve end-of-turn triggers—such as <strong>Unstable</strong> minions losing 1 Health—before the AI Boss takes its turn.
+          </p>
+        </div>
+      </div>
+
+      <h2>Core Combat Rules</h2>
+      <ul class="list-disc pl-6 space-y-2 text-sm md:text-base">
+        <li><strong>Summoning Sickness:</strong> Newly played minions cannot attack on the same turn unless they have <strong>Charge</strong> (can attack anything immediately) or <strong>Rush</strong> (can attack enemy minions immediately).</li>
+        <li><strong>Mana vs. Coins:</strong> <strong>Mana</strong> (blue crystals) is used strictly inside battle each turn. <strong>Coins (e⁻)</strong> are earned from Campaign clears and spent in the <strong>Alchemy Lab</strong> to transmute new Compounds.</li>
+        <li><strong>Taunt Priority:</strong> If an opponent has a minion with <strong>Taunt</strong> on the board, your attacks must target Taunt minions first (unless a special Boss weapon like Boss H₂O's Solid Ice states otherwise).</li>
+        <li><strong>Hero Health:</strong> Reduce the enemy Boss Hero's HP to 0 to claim victory and earn Coins + card unlocks.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-amber-500/20 bg-slate-950/80 py-8 text-center text-xs text-slate-400">
+    <p>© 2026 Zenith Studio Ltd • <a href="../index.html" class="text-amber-200 hover:underline">Bondforge Home</a> • <a href="../policy.html" class="hover:text-sky-300">Privacy Policy</a> • <a href="../term.html" class="hover:text-sky-300">Terms of Use</a></p>
+  </footer>
+
+  <script src="../js/bondforge-ui.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
