@@ -93,6 +93,7 @@ dialog img{max-width:96vw;max-height:86vh;display:block}
 #formula{font:26px Georgia;color:var(--gold)}
 #download{background:radial-gradient(ellipse at bottom,#32231b,transparent 72%)}
 #download>img{width:86px;border-radius:20px;margin-bottom:12px}
+.foot{flex-wrap:wrap;justify-content:center;column-gap:clamp(20px,4vw,70px);padding-block:20px}
 footer{border-top:1px solid var(--line);color:var(--dim)}
 @media(max-width:950px){
 nav{display:none}.intro{min-height:570px}.badge{min-width:150px;font-size:17px;padding:10px;gap:7px}.badge svg{width:24px}.badge small{font-size:10px}
@@ -124,9 +125,9 @@ section{padding:58px 0}.tabs{gap:16px;font-size:14px;flex-wrap:wrap;margin:18px 
 <main>
 <div class="hero">
 <div class="mural" aria-hidden="true">
-<img class="active" fetchpriority="high" src="avatar_pyro_catalyst_phoenix_herald.png" alt="">
-<img src="avatar_chemist_fulgur_drake.png" alt="">
-<img src="avatar_metallurgist_glacier_valkyrie.png" alt="">
+<img class="active" fetchpriority="high" src="avatar_pyro_catalyst_phoenix_herald.webp" alt="">
+<img fetchpriority="low" src="avatar_chemist_fulgur_drake.webp" alt="">
+<img fetchpriority="low" src="avatar_metallurgist_glacier_valkyrie.webp" alt="">
 </div>
 <div class="wrap intro">
 <div class="copy">
@@ -178,7 +179,7 @@ section{padding:58px 0}.tabs{gap:16px;font-size:14px;flex-wrap:wrap;margin:18px 
 <div id="links"></div>
 </div></section>
 </main>
-<footer><div class="wrap foot"><a href="../zenith/index.html">© Zenith Studio</a><a href="mailto:zenith.studio.ltd@gmail.com">zenith.studio.ltd@gmail.com</a><a href="#top" data-en="Back to top ↑">Về đầu trang ↑</a></div></footer>
+<footer><div class="wrap foot"><a href="../zenith/index.html">© Zenith Studio</a><a href="mailto:zenith.studio.ltd@gmail.com">zenith.studio.ltd@gmail.com</a><a href="term.html" data-en="Terms of Use">Điều khoản sử dụng</a><a href="policy.html" data-en="Privacy Policy">Chính sách bảo mật</a><a href="#top" data-en="Back to top ↑">Về đầu trang ↑</a></div></footer>
 <script>
 const one = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
