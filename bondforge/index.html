@@ -1,260 +1,221 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bondforge | Elemental Alchemy Card Battler — Zenith Studio</title>
-  <meta name="description" content="Bondforge is a tactical Fantasy Alchemy card battler where real chemistry powers every turn. Craft compounds, trigger reactions, and defeat elemental bosses.">
-  <link rel="icon" type="image/png" href="./assets/ui/app_icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="./css/bondforge.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bondforge — Game thẻ bài chiến thuật hóa học | Zenith Studio</title>
+<meta name="description" content="Chọn một trong sáu lớp nhân vật, xây bộ bài 30 lá và biến các nguyên tố thành đồng minh trong Bondforge. Thử ghép bài ngay trên trang.">
+<meta property="og:title" content="Bondforge · Zenith Studio">
+<meta property="og:description" content="Build a 30-card deck, forge compounds and challenge the bosses of the periodic table.">
+<meta property="og:image" content="https://phamngocvinh.github.io/bondforge/screenshot_2_battle.png">
+<link rel="icon" href="app_icon_main_192.png">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#88f5db;--gold:#f0cb86;--line:#afdbec30;--ink:#090f1b}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--ink);color:#faf7ef;font:17px/1.65 system-ui,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit;background:none;border:none;padding:0}
+a:hover,button:hover,summary:hover{color:var(--mint)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#090f1bf5;border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.actions,footer .wrap,.options{display:flex;align-items:center;gap:24px}
+header .wrap,footer .wrap{justify-content:space-between;min-height:76px;font-size:14px}
+.brand{gap:12px;font:bold 19px Georgia,serif;letter-spacing:2px}
+.brand img{width:39px;border-radius:10px}
+nav{gap:36px;color:#ced8e6;font-weight:500}
+#lang,.options button,.secondary{border:1px solid #bbd8ec55;border-radius:9px;padding:9px 17px;font-weight:650}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#060d1afc 3%,#091224de 36%,#08132155 80%),linear-gradient(transparent 58%,var(--ink)),url(bg_menu.png) center/cover}
+.intro,.split{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:5%}
+.intro{min-height:clamp(565px,72vh,770px);padding:80px 0}
+small{display:flex;align-items:center;gap:14px;color:var(--gold);font:bold 12px/1.5 system-ui;letter-spacing:2.4px;text-transform:uppercase}
+small:before{content:"";width:34px;height:1px;background:currentColor}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.12;margin:18px 0;text-wrap:balance}
+h1{font-size:clamp(72px,8.2vw,119px);letter-spacing:-.055em;margin:16px 0 10px;background:linear-gradient(#fffef6 26%,#f5d197 85%);color:transparent;background-clip:text}
+h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.035em}
+h3{font-size:32px}
+.tag{font:italic clamp(24px,2.25vw,34px)/1.35 Georgia,serif;color:var(--mint)}
+p{color:#c1cddd;margin:20px 0 30px;max-width:55ch}
+.actions,.options{gap:12px;flex-wrap:wrap;font-size:15px}
+.primary,.secondary{padding:14px 22px;border-radius:9px;display:inline-flex;align-items:center;gap:16px;font-weight:700}
+.primary,.options [aria-pressed=true],.primary:hover{background:var(--mint);color:#081621;border-color:transparent}
+.primary:hover{background:#c3fff1}
+.secondary{background:#0a1523ac}
+.fan{position:relative;aspect-ratio:1.28;container-type:inline-size;background:radial-gradient(closest-side,#40eed475,transparent)}
+.fan svg{position:absolute;width:100%;inset:0;opacity:.67;overflow:visible}
+.card{position:absolute;top:14%;left:31%;width:38%;aspect-ratio:.69;padding:1.2%;background:linear-gradient(125deg,#825526,#ffe6a6 25%,#8b602a 55%,#ffe49f 88%,#805026);box-shadow:0 3cqw 5cqw #000b,0 0 0 .5cqw #161a25;border-radius:7%;transition:translate .25s;transform:translateY(-9%)}
+.card:first-of-type{left:5%;transform:translateY(7%) rotate(-16deg)}
+.card:nth-of-type(2){left:57%;transform:translateY(7%) rotate(16deg)}
+.card:hover,.card:focus-visible{translate:0 -5%;z-index:2}
+.face{height:100%;border-radius:6%;background:#10192b;display:flex;flex-direction:column;align-items:center;overflow:hidden;border:.45cqw solid #30210e}
+.face img{width:100%;height:73%;object-fit:cover;border-bottom:.45cqw solid var(--gold)}
+.face strong{font:bold 5.7cqw/1.35 Georgia;color:#ffdf9f}
+.face em{font:600 1.8cqw system-ui;letter-spacing:.45cqw;text-transform:uppercase;color:#c8ecec}
+.card b{position:absolute;left:-6%;top:-5%;background:radial-gradient(at 40% 18%,#56dcff,#153899 68%);border:.56cqw solid #ffda8c;box-shadow:0 .6cqw 1cqw #0009;width:24%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:bold 5cqw Georgia;color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:28px 0;border-block:1px solid var(--line);font-size:14px;color:#cad7e8}
+.stats div+div{border-left:1px solid var(--line)}
+.stats strong{display:block;font:36px Georgia;color:var(--gold)}
+section{padding:96px 0}
+#game{grid-template-columns: .78fr 1.22fr}
+.preview{display:block;width:100%;border-radius:16px;box-shadow:0 18px 55px #0007;outline:1px solid #eed6a550}
+.preview img{display:block;width:100%;border-radius:inherit}
+.options{margin-top:26px}
+#game p{min-height:6.6em}
+#lab{background:radial-gradient(ellipse at 26% 60%,#124046,transparent 55%),#0e1928;border-block:1px solid var(--line)}
+#lab .wrap{grid-template-columns:.85fr 1.15fr}
+#product{width:84%;margin:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;outline:1px solid var(--gold);outline-offset:10px;box-shadow:0 0 60px #46ffe441}
+#recipe{color:var(--mint);font:26px Georgia;margin-top:28px}
+#effect{min-height:3.3em;margin-bottom:0}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-bottom:0;max-width:76ch}
+#faq{max-width:860px}
+#contact{text-align:center;background:linear-gradient(#081729de,#090f1bf5),url(bg_menu.png) center/cover}
+#contact p{margin:20px auto 32px}
+footer{border-top:1px solid var(--line);color:#afbccc}
+@media(max-width:900px){
+nav{gap:16px}.intro,.split,#game,#lab .wrap{grid-template-columns:1fr;gap:36px}
+.intro{text-align:center;padding:52px 0 28px}.intro small,.actions{justify-content:center}
+.intro p{margin-inline:auto}.fan{width:min(95%,500px);margin:auto}
+h1{font-size:min(17vw,108px)}section{padding:64px 0}
+#product{width:min(72%,320px);grid-row:2}#game p{min-height:auto}
+}
+@media(max-width:700px){
+nav{display:none}header .wrap{min-height:64px}.brand{font-size:16px}
+body{font-size:16px}small{font-size:10px;letter-spacing:1.6px}
+.actions,.options{gap:8px;font-size:14px}.primary,.secondary,.options button{padding:12px}
+.stats{grid-template-columns:1fr 1fr;row-gap:24px}.stats div:nth-child(3){border:none}
+footer .wrap{flex-wrap:wrap;padding:22px 0;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
 </head>
-<body class="relative">
-  <div class="alchemy-grid-bg"></div>
-
-  <!-- Navigation -->
-  <nav class="bf-nav">
-    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="./index.html" class="flex items-center gap-3 text-decoration-none">
-        <img src="./assets/ui/app_icon.png" alt="Bondforge Emblem" class="w-9 h-9 rounded-lg border border-amber-400/50 shadow-md">
-        <div>
-          <span class="font-display font-bold text-lg text-amber-200 tracking-wider block leading-none">BONDFORGE</span>
-          <span class="text-[10px] uppercase tracking-[0.22em] text-sky-400/90 block mt-0.5">Elemental Quest</span>
-        </div>
-      </a>
-
-      <div class="hidden md:flex items-center gap-7">
-        <a href="#features" class="bf-nav-link">Features</a>
-        <a href="#cards" class="bf-nav-link">Cards</a>
-        <a href="#campaign" class="bf-nav-link">Campaign</a>
-        <a href="./wiki/index.html" class="bf-nav-link text-sky-300">Game Wiki</a>
-        <a href="./policy.html" class="bf-nav-link">Privacy</a>
-        <a href="./term.html" class="bf-nav-link">Terms</a>
-        <a href="../index.html" class="text-xs px-3 py-1.5 rounded-md border border-slate-700 text-slate-300 hover:border-amber-400/60 hover:text-amber-200 transition">Portfolio</a>
-      </div>
-
-      <button id="bf-mobile-menu-btn" class="md:hidden p-2 rounded-lg border border-amber-400/30 text-amber-200" aria-label="Toggle Menu">
-        <i data-lucide="menu" class="w-5 h-5"></i>
-      </button>
-    </div>
-
-    <div id="bf-mobile-menu" class="hidden md:hidden border-t border-amber-400/20 bg-slate-950/95 px-5 py-4 space-y-3">
-      <a href="#features" class="block bf-nav-link">Features</a>
-      <a href="#cards" class="block bf-nav-link">Cards</a>
-      <a href="#campaign" class="block bf-nav-link">Campaign</a>
-      <a href="./wiki/index.html" class="block bf-nav-link text-sky-300">Game Wiki & Codex</a>
-      <a href="./policy.html" class="block bf-nav-link">Privacy Policy</a>
-      <a href="./term.html" class="block bf-nav-link">Terms of Use</a>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <header class="relative overflow-hidden pt-12 pb-20 md:pt-16 md:pb-28 border-b border-amber-500/20">
-    <!-- Atmospheric Game Splash Backdrop -->
-    <div class="absolute inset-0 z-0 opacity-25">
-      <img src="./assets/ui/boot_splash.png" alt="" class="w-full h-full object-cover object-center">
-      <div class="absolute inset-0 bg-gradient-to-b from-[#070a12]/70 via-[#070a12]/80 to-[#070a12]"></div>
-    </div>
-
-    <!-- Spinning SVG Transmutation Circle -->
-    <svg class="spin-slow absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] opacity-10 pointer-events-none z-0" viewBox="0 0 200 200" fill="none">
-      <circle cx="100" cy="100" r="94" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="4 3"/>
-      <circle cx="100" cy="100" r="76" stroke="#38bdf8" stroke-width="0.5"/>
-      <polygon points="100,12 176,144 24,144" stroke="#d4af37" stroke-width="0.5"/>
-      <polygon points="100,188 176,56 24,56" stroke="#38bdf8" stroke-width="0.5"/>
-      <circle cx="100" cy="100" r="32" stroke="#d4af37" stroke-width="0.6"/>
-    </svg>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-5 text-center">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-amber-400/40 text-amber-200 text-xs font-semibold tracking-widest uppercase mb-6">
-        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-        Fantasy Alchemy Card Battler
-      </div>
-
-      <div class="flex justify-center mb-5">
-        <img src="./assets/ui/menu_title.png" alt="Bondforge Title" class="max-h-32 md:max-h-40 w-auto drop-shadow-[0_12px_32px_rgba(212,175,55,0.3)]">
-      </div>
-
-      <p class="max-w-2xl mx-auto text-base md:text-lg text-slate-300 leading-relaxed mb-8">
-        Summon real elements, balance chemical valences in the <span class="text-amber-300 font-semibold">Alchemy Lab</span> to forge powerful compounds, and outwit elemental bosses in fast-paced tactical card battles.
-      </p>
-
-      <!-- Primary CTAs -->
-      <div class="flex flex-wrap items-center justify-center gap-4 mb-10">
-        <a href="./wiki/index.html" class="btn-forge-gold">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-          Open Game Wiki & Codex
-        </a>
-        <a href="./wiki/cards.html" class="btn-forge-cyan">
-          <i data-lucide="layers" class="w-4 h-4"></i>
-          Browse Card Grimoire
-        </a>
-      </div>
-
-      <!-- Platform Distribution Badges -->
-      <div class="inline-flex flex-wrap items-center justify-center gap-3 p-3 rounded-xl alchemy-panel">
-        <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
-          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
-          <div class="text-left">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Android • Google Play</div>
-            <div class="text-xs font-semibold text-slate-100">Coming Soon</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
-          <i data-lucide="tablet-smartphone" class="w-4 h-4 text-purple-300"></i>
-          <div class="text-left">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">iOS • App Store</div>
-            <div class="text-xs font-semibold text-slate-100">Coming Soon</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
-          <i data-lucide="monitor" class="w-4 h-4 text-sky-400"></i>
-          <div class="text-left">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">PC • Windows / itch.io</div>
-            <div class="text-xs font-semibold text-slate-100">Coming Soon</div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 px-4 py-2 rounded-lg bg-slate-900/90 border border-slate-700/80">
-          <i data-lucide="wifi-off" class="w-4 h-4 text-amber-300"></i>
-          <div class="text-left">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Play Mode</div>
-            <div class="text-xs font-semibold text-slate-100">Offline-First • No Ads</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="relative z-10">
-    <!-- Core Pillars -->
-    <section id="features" class="max-w-6xl mx-auto px-5 py-20">
-      <div class="text-center mb-12">
-        <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Core Mechanics</span>
-        <h2 class="font-display text-3xl md:text-4xl font-bold text-amber-200 mt-2">Four Pillars of Bondforge</h2>
-        <div class="alchemy-divider max-w-xs mx-auto mt-4"></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-6 flex flex-col">
-          <img src="./assets/ui/icon_campaign.png" alt="Campaign Icon" class="w-14 h-14 object-contain mb-4">
-          <h3 class="font-display text-lg font-bold text-amber-200 mb-2">Tactical Card Combat</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Ramp Mana from 1 to 10, command minions with <span class="text-sky-300">Taunt, Spread, Rush, Charge,</span> and <span class="text-sky-300">Unstable</span>, and strike before Bosses overwhelm your board.
-          </p>
-        </div>
-
-        <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-6 flex flex-col">
-          <img src="./assets/ui/icon_lab.png" alt="Alchemy Lab Icon" class="w-14 h-14 object-contain mb-4">
-          <h3 class="font-display text-lg font-bold text-amber-200 mb-2">Alchemy Lab Crafting</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Place elements on the Transmutation Circle and balance real valence ports to synthesize <span class="font-mono-chem text-amber-300">H₂O, CO₂, NaCl, CH₄, Fe₂O₃</span> and more.
-          </p>
-        </div>
-
-        <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-6 flex flex-col">
-          <img src="./assets/ui/icon_deck.png" alt="Deck Builder Icon" class="w-14 h-14 object-contain mb-4">
-          <h3 class="font-display text-lg font-bold text-amber-200 mb-2">Real Reaction Synergies</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Science is strategy: use <span class="font-mono-chem text-sky-300">CO₂</span> to trigger Acid Rain against Boss H₂O, or dissolve Salt Boss armor with <span class="font-mono-chem text-sky-300">H₂O</span>.
-          </p>
-        </div>
-
-        <div class="alchemy-panel alchemy-panel-glow rounded-2xl p-6 flex flex-col">
-          <img src="./assets/ui/icon_codex.png" alt="Codex Icon" class="w-14 h-14 object-contain mb-4">
-          <h3 class="font-display text-lg font-bold text-amber-200 mb-2">Elemental Codex</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Every element, compound, and reaction spell links back to real-world chemistry—learning through play without textbook tedium.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Cards -->
-    <section id="cards" class="max-w-6xl mx-auto px-5 py-16">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-        <div>
-          <span class="text-xs font-semibold uppercase tracking-[0.25em] text-sky-400">Card Grimoire</span>
-          <h2 class="font-display text-3xl font-bold text-amber-200 mt-1">Featured Elements, Compounds & Spells</h2>
-        </div>
-        <a href="./wiki/cards.html" class="btn-forge-cyan text-sm py-2.5 px-4">
-          View All 34 Cards <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-
-      <div id="featured-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-    </section>
-
-    <!-- Campaign & Bosses -->
-    <section id="campaign" class="max-w-6xl mx-auto px-5 py-20">
-      <div class="alchemy-panel rounded-3xl p-8 md:p-10">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-[0.25em] text-amber-300">Campaign Chapters</span>
-            <h2 class="font-display text-3xl font-bold text-slate-100 mt-1">Conquer Elemental Bosses</h2>
-          </div>
-          <a href="./wiki/bosses.html" class="btn-forge-gold text-sm py-2.5 px-5">
-            Boss Strategy Guide
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Boss H2O -->
-          <div class="rounded-2xl bg-slate-950/75 border border-sky-400/30 p-6">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-sky-500/20 text-sky-300 border border-sky-400/30">Chapter 1 • Atmosphere</span>
-              <span class="font-mono-chem text-sm font-bold text-rose-400">18 HP • 3 ATK Weapon</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-slate-100 mb-2">Boss H₂O — Water</h3>
-            <p class="text-sm text-slate-300 leading-relaxed mb-4">
-              Wields <strong>Ice Crystal</strong>, bypassing Taunt to strike your Hero directly. Summon <span class="font-mono-chem text-amber-300">CO₂</span> to trigger <strong>Acid Rain</strong>, melting the Ice Crystal down to 1 Attack and forcing it to target minions.
-            </p>
-            <div class="text-xs text-slate-400">Key Elements: <span class="font-mono-chem text-sky-300">H, He, C, N, O</span></div>
-          </div>
-
-          <!-- Boss NaCl -->
-          <div class="rounded-2xl bg-slate-950/75 border border-amber-400/30 p-6">
-            <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">Chapter 2 • Ocean</span>
-              <span class="font-mono-chem text-sm font-bold text-rose-400">8 HP • 2 ATK Weapon</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-slate-100 mb-2">Boss NaCl — Salt</h3>
-            <p class="text-sm text-slate-300 leading-relaxed mb-4">
-              Commands reactive alkali metals & halogens (<span class="font-mono-chem">Na, Cl, Mg, K, Ca</span>). Strike Boss NaCl directly with <span class="font-mono-chem text-sky-300">H₂O</span> to trigger <strong>Dissolve</strong> (+4 bonus damage), splitting it into <span class="font-mono-chem">Na⁺</span> and <span class="font-mono-chem">Cl⁻</span> ions.
-            </p>
-            <div class="text-xs text-slate-400">Key Elements: <span class="font-mono-chem text-amber-300">Na, Cl, Mg</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="relative z-10 border-t border-amber-500/20 bg-slate-950/80 py-10">
-    <div class="max-w-6xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-400">
-      <div class="flex items-center gap-3">
-        <img src="./assets/ui/app_icon.png" alt="Bondforge" class="w-7 h-7 rounded border border-amber-400/40">
-        <span><strong class="text-amber-200 font-display">Bondforge</strong> • Developed by <strong class="text-slate-200">Zenith Studio Ltd</strong></span>
-      </div>
-      <div class="flex flex-wrap items-center gap-6">
-        <a href="./wiki/index.html" class="hover:text-amber-200 transition">Wiki</a>
-        <a href="./policy.html" class="hover:text-amber-200 transition">Privacy Policy</a>
-        <a href="./term.html" class="hover:text-amber-200 transition">Terms of Use</a>
-        <a href="mailto:zenith.studio.ltd@gmail.com" class="hover:text-sky-300 transition">zenith.studio.ltd@gmail.com</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="./js/bondforge-data.js"></script>
-  <script src="./js/bondforge-ui.js"></script>
-  <script>
-    lucide.createIcons();
-    const featuredIds = ["H2O", "CO2", "Na", "Fe", "Al", "CH4", "spell_spark", "spell_thermite"];
-    const grid = document.getElementById("featured-cards-grid");
-    const cards = featuredIds
-      .map(id => window.BONDFORGE_DATA.cards.find(c => c.id === id))
-      .filter(Boolean);
-    grid.innerHTML = cards.map(c => window.BondforgeUI.renderCard(c, "./assets/cards/")).join("");
-  </script>
-</body>
-</html>
+<body id="top">
+<header><div class="wrap">
+<a class="brand" href="#top"><img src="app_icon_main_192.png" alt="">BONDFORGE</a>
+<nav><a href="#game" data-en="Gameplay">Cách chơi</a><a href="#lab">Alchemy Lab</a><a href="#faq" data-en="FAQ">Hỏi đáp</a><a href="#contact" data-en="Contact">Liên hệ</a></nav>
+<button id="lang" type="button" lang="en">EN</button>
+</div></header>
+<main>
+<div class="hero">
+<div class="intro wrap">
+<div>
+<small data-en="Tactical card game · Mobile">Thẻ bài chiến thuật · Mobile</small>
+<h1>Bondforge</h1>
+<div class="tag" data-en="Turn the periodic table into your deck.">Biến bảng tuần hoàn thành bộ bài.</div>
+<p data-en="Two Hydrogen cards and one Oxygen make a Water ally that hits two enemies at once. What will you forge with your next draw?">Hai lá Hydro và một lá Oxy tạo nên chiến binh Nước có thể đánh trúng hai kẻ địch cùng lúc. Bạn sẽ ghép gì với lá bài tiếp theo?</p>
+<div class="actions"><a class="primary" href="#lab"><span data-en="Try the Lab">Thử ghép bài</span> ↓</a><a class="secondary" href="#game" data-en="See gameplay">Xem cách chơi</a></div>
+</div>
+<div class="fan">
+<svg viewBox="0 0 500 390" fill="none" stroke="#f6d58c" aria-hidden="true">
+<circle cx="250" cy="195" r="191" stroke-width=".7"/><circle cx="250" cy="195" r="179" stroke-dasharray="1 7" stroke-width="4"/>
+<ellipse cx="250" cy="195" rx="295" ry="114" transform="rotate(-23 250 195)" stroke-width=".8"/>
+<g fill="#ffdf91"><path d="M250 -12 254 0 266 4 254 8 250 20 246 8 234 4 246 0Z"/><circle cx="59" cy="195" r="5"/><circle cx="441" cy="195" r="5"/></g>
+</svg>
+<a class="card" href="#lab" data-id="1"><span class="face"><img src="card_CO2.png" alt=""><strong>CO₂</strong><em>Inert</em></span><b>3</b></a>
+<a class="card" href="#lab" data-id="2"><span class="face"><img src="card_NaCl.png" alt=""><strong>NaCl</strong><em>Taunt</em></span><b>2</b></a>
+<a class="card" href="#lab" data-id="0"><span class="face"><img src="card_H2O.png" alt=""><strong>H₂O</strong><em>Spread</em></span><b>3</b></a>
+</div></div></div>
+<div class="stats wrap">
+<div><strong>6</strong><span data-en="Hero classes">Lớp nhân vật</span></div>
+<div><strong>30</strong><span data-en="Cards per deck">Lá mỗi bộ</span></div>
+<div><strong>19</strong><span data-en="Lab recipes">Công thức ghép</span></div>
+<div><strong>8</strong><span data-en="Campaign chapters">Chương chiến dịch</span></div>
+</div>
+<section class="wrap split" id="game">
+<div><small data-en="Inside Bondforge">Khám phá Bondforge</small>
+<h2 data-en="Your opening move">Nước đi đầu tiên</h2>
+<div class="options" id="modes">
+<button data-en="Battle" aria-pressed="true">Đấu bài</button><button>Lab</button><button data-en="Campaign">Chiến dịch</button><button>Ranked</button>
+</div>
+<p id="story" aria-live="polite">Chọn Hero, xây bộ bài 30 lá rồi đổi những lá chưa cần trước lượt đầu. Dùng Catalytic Spark của Chemist để hạ một mục tiêu còn 1 máu và dành đòn tấn công cho Hero địch.</p>
+</div>
+<a class="preview" href="screenshot_2_battle.png"><img id="shot" src="screenshot_2_battle.png" loading="lazy" alt="Bondforge · Battle"></a>
+</section>
+<section id="lab"><div class="wrap split">
+<img id="product" src="card_H2O.png" alt="H₂O">
+<div><small>Alchemy Lab</small>
+<h2 data-en="What does your deck need?">Bộ bài của bạn còn thiếu gì?</h2>
+<p data-en="Choose a compound to see which cards to combine in the Lab and how the result plays on the board.">Chọn một hợp chất để xem cần ghép những lá nào trong Lab và lá mới sẽ giúp bạn ra sao trên bàn đấu.</p>
+<div class="options" id="recipes"><button aria-pressed="true">H₂O</button><button>CO₂</button><button>NaCl</button></div>
+<div aria-live="polite">
+<div id="recipe">2 × H + O → H₂O</div>
+<h3 id="name">Nước · Spread</h3>
+<strong id="stats">10 xu · 3 mana · 2 ATK / 5 HP</strong>
+<p id="effect">Khi tấn công, Nước gây thêm 1 sát thương cho một lính đứng cạnh mục tiêu. Hãy nhắm vào lá bên cạnh lính còn 1 máu.</p>
+</div>
+</div></div></section>
+<section id="faq" class="wrap">
+<small data-en="Player guide">Cẩm nang người chơi</small>
+<h2 data-en="Before your first match">Trước trận đầu tiên</h2>
+<details open><summary data-en="Do I need to know chemistry?">Có cần giỏi hóa học để chơi?</summary>
+<p data-en="Start with the tutorial and look up elements in the Codex as you go. The Lab previews your recipe before you spend any cards.">Bạn có thể bắt đầu từ trận hướng dẫn rồi tra cứu nguyên tố trong Codex khi cần. Lab cho xem trước kết quả trước khi bạn dùng thẻ để chế tạo.</p></details>
+<details><summary data-en="Which hero should I pick?">Nên chọn Hero nào?</summary>
+<p data-en="Start with Chemist for precise damage. Unlock Metallurgist for armor, Apothecary for healing or Reagent Blade for a dagger. Pyro-Catalyst hits the rival hero directly, while Synthesizer summons a 1/1 Charged Ion.">Chemist khởi đầu với kỹ năng gây sát thương chính xác. Bạn có thể mở Metallurgist để tạo giáp, Apothecary để hồi máu hoặc Reagent Blade để trang bị dao. Pyro-Catalyst đánh thẳng vào Hero địch, còn Synthesizer triệu hồi Charged Ion 1/1.</p></details>
+<details><summary data-en="How much of the campaign is free?">Có thể chơi miễn phí bao nhiêu chương?</summary>
+<p data-en="The first chapter, Atmosphere, includes five encounters ending with CO₂. The full version unlocks access to the remaining seven chapters as you progress.">Chương đầu Atmosphere có 5 trận, kết thúc bằng cuộc đối đầu với CO₂. Với bản đầy đủ, bạn có thể lần lượt chinh phục 7 chương tiếp theo.</p></details>
+<details><summary data-en="Can I customize my cards?">Có thể đổi diện mạo bộ bài không?</summary>
+<p data-en="Visit the Wardrobe to change your hero skin, card frames, card backs and boards. You can pick different boards for Campaign and Ranked.">Vào Wardrobe để đổi trang phục Hero, khung bài, mặt lưng và bàn đấu. Bạn có thể chọn bàn đấu riêng cho Chiến dịch và Ranked.</p></details>
+</section>
+<section id="contact"><div class="wrap">
+<small style="justify-content:center">Zenith Studio</small>
+<h2 data-en="Want to play Bondforge?">Bạn muốn chơi Bondforge?</h2>
+<p data-en="Email Zenith Studio to ask about mobile availability or share your ideas for the game.">Gửi email cho Zenith Studio để hỏi về bản phát hành trên điện thoại hoặc góp ý cho trò chơi.</p>
+<a class="primary" href="mailto:zenith.studio.ltd@gmail.com?subject=Bondforge"><span data-en="Contact the studio">Liên hệ studio</span> ↗</a>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="../zenith/index.html">© Zenith Studio</a><a href="mailto:zenith.studio.ltd@gmail.com">zenith.studio.ltd@gmail.com</a><a href="#top" data-en="Back to top ↑">Về đầu trang ↑</a></div></footer>
+<script>
+const get = id => document.getElementById(id);
+const translations = document.querySelectorAll('[data-en]');
+translations.forEach(el => el.dataset.vi = el.textContent);
+const stories = [
+  ['2_battle',get('story').textContent,'Choose your hero, build a 30-card deck and swap out cards before turn one. Use the Chemist’s Catalytic Spark to finish a minion on 1 HP and save your attack for the enemy hero.'],
+  ['4_alchemy','Bạn cần che chắn cho Hero? Ghép một lá Natri và một lá Clo thành NaCl. Với Taunt, lá mới buộc đối thủ phải xử lý nó trước khi đánh vào Hero.','Need cover for your hero? Combine a Sodium card with a Chlorine card to make NaCl. Its Taunt forces attackers to deal with it before reaching your hero.'],
+  ['5_campaign','Bắt đầu trên tầng mây với CO₂, lặn xuống đại dương đối đầu H₂O rồi tiến tới lõi lò phản ứng. Sáu nhà vô địch đang chờ bạn ở Grand Arena.','Face CO₂ above the clouds, dive into the ocean to fight H₂O and push on to the Reactor Core. Six champions await in the Grand Arena.'],
+  ['6_ranked','Mang bộ bài vừa tinh chỉnh vào Ranked Arena. Tìm đối thủ trực tuyến, theo dõi điểm Elo sau mỗi trận và thử sức với cuộc đua Top 50.','Take your latest deck into the Ranked Arena. Find an online opponent, track your Elo after each match and aim for the Top 50.']
+];
+const compounds = [
+  ['H2O','2 × H + O → H₂O',10,'3 mana · 2 ATK / 5 HP',['Nước · Spread',get('effect').textContent],['Water · Spread','When Water attacks, it deals 1 extra damage to a minion next to its target. Aim beside a minion on its last hit point.']],
+  ['CO2','C + 2 × O → CO₂',22,'3 mana · 3 ATK / 4 HP',['Cacbon đioxit · Inert','CO₂ không nhận hiệu ứng tăng hay giảm chỉ số. Hãy dành phép tăng sức mạnh cho đồng minh khác.'],['Carbon dioxide · Inert','CO₂ cannot receive buffs or debuffs. Save your enhancement spells for another ally.']],
+  ['NaCl','Na + Cl → NaCl',28,'2 mana · 2 ATK / 3 HP',['Natri clorua · Taunt','Kẻ địch phải tấn công lính có Taunt trước. Đưa NaCl ra để bảo vệ đồng minh đang yếu máu.'],['Sodium chloride · Taunt','Enemies must attack a Taunt minion first. Play NaCl to protect a wounded ally.']]
+];
+let en = navigator.language.startsWith('en'), mode = 0, compound = 0;
+const title = document.title;
+function select(group, index) {
+  [...get(group).children].forEach((button,i) => button.setAttribute('aria-pressed',String(i===index)));
+}
+function showMode(i) {
+  mode = i;
+  select('modes',i);
+  get('story').textContent = stories[i][en ? 2 : 1];
+  get('shot').alt = 'Bondforge · ' + get('modes').children[i].textContent;
+  get('shot').parentElement.href = get('shot').src = 'screenshot_' + stories[i][0] + '.png';
+}
+function showCompound(i) {
+  compound = i;
+  select('recipes',i);
+  const [id,recipe,cost,stats,viInfo,enInfo] = compounds[i];
+  get('product').src = 'card_' + id + '.png';
+  get('product').alt = get('recipes').children[i].textContent;
+  get('recipe').textContent = recipe;
+  get('stats').textContent = cost + (en ? ' coins · ' : ' xu · ') + stats;
+  [get('name').textContent,get('effect').textContent] = en ? enInfo : viInfo;
+}
+function translate() {
+  document.documentElement.lang = en ? 'en' : 'vi';
+  document.title = en ? 'Bondforge — Tactical Chemistry Card Game | Zenith Studio' : title;
+  get('lang').lang = en ? 'vi' : 'en';
+  get('lang').textContent = en ? 'VI' : 'EN';
+  translations.forEach(el => el.textContent = el.dataset[document.documentElement.lang]);
+  showMode(mode);
+  showCompound(compound);
+}
+get('lang').onclick = () => {en = !en; translate()};
+document.querySelectorAll('#modes button').forEach((b,i) => b.onclick = () => showMode(i));
+document.querySelectorAll('#recipes button').forEach((b,i) => b.onclick = () => showCompound(i));
+document.querySelectorAll('.card').forEach(a => a.onclick = () => showCompound(Number(a.dataset.id)));
+translate();
+</script>
+</body></html>
