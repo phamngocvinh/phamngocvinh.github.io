@@ -2,220 +2,243 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bondforge — Game thẻ bài chiến thuật hóa học | Zenith Studio</title>
-<meta name="description" content="Chọn một trong sáu lớp nhân vật, xây bộ bài 30 lá và biến các nguyên tố thành đồng minh trong Bondforge. Thử ghép bài ngay trên trang.">
-<meta property="og:title" content="Bondforge · Zenith Studio">
-<meta property="og:description" content="Build a 30-card deck, forge compounds and challenge the bosses of the periodic table.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Paste the public store links here. Leave blank until release.
+const ANDROID_URL = "";
+const IOS_URL = "";
+</script>
+<title>Bondforge · Elemental Quest — Zenith Studio</title>
+<meta name="description" content="Khám phá Bondforge, game thẻ bài chiến thuật giả tưởng trên di động. Triệu hồi nguyên tố, tạo hợp chất và thách đấu những nhà giả kim khác.">
+<meta property="og:title" content="Bondforge · Elemental Quest">
+<meta property="og:description" content="Summon the elements. Forge your deck. Challenge rival alchemists in a fantasy card battler for mobile.">
 <meta property="og:image" content="https://phamngocvinh.github.io/bondforge/screenshot_2_battle.png">
 <link rel="icon" href="app_icon_main_192.png">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--mint:#88f5db;--gold:#f0cb86;--line:#afdbec30;--ink:#090f1b}
-html{scroll-behavior:smooth;scroll-padding-top:78px}
-body{margin:0;background:var(--ink);color:#faf7ef;font:17px/1.65 system-ui,sans-serif}
-a,button{color:inherit;text-decoration:none;cursor:pointer}
-button{font:inherit;background:none;border:none;padding:0}
-a:hover,button:hover,summary:hover{color:var(--mint)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
-.wrap{width:min(1180px,90%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#090f1bf5;border-bottom:1px solid var(--line)}
-header .wrap,nav,.brand,.actions,footer .wrap,.options{display:flex;align-items:center;gap:24px}
-header .wrap,footer .wrap{justify-content:space-between;min-height:76px;font-size:14px}
-.brand{gap:12px;font:bold 19px Georgia,serif;letter-spacing:2px}
-.brand img{width:39px;border-radius:10px}
-nav{gap:36px;color:#ced8e6;font-weight:500}
-#lang,.options button,.secondary{border:1px solid #bbd8ec55;border-radius:9px;padding:9px 17px;font-weight:650}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,#060d1afc 3%,#091224de 36%,#08132155 80%),linear-gradient(transparent 58%,var(--ink)),url(bg_menu.png) center/cover}
-.intro,.split{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:5%}
-.intro{min-height:clamp(565px,72vh,770px);padding:80px 0}
-small{display:flex;align-items:center;gap:14px;color:var(--gold);font:bold 12px/1.5 system-ui;letter-spacing:2.4px;text-transform:uppercase}
-small:before{content:"";width:34px;height:1px;background:currentColor}
-h1,h2,h3{font-family:Georgia,serif;line-height:1.12;margin:18px 0;text-wrap:balance}
-h1{font-size:clamp(72px,8.2vw,119px);letter-spacing:-.055em;margin:16px 0 10px;background:linear-gradient(#fffef6 26%,#f5d197 85%);color:transparent;background-clip:text}
-h2{font-size:clamp(34px,4vw,56px);letter-spacing:-.035em}
-h3{font-size:32px}
-.tag{font:italic clamp(24px,2.25vw,34px)/1.35 Georgia,serif;color:var(--mint)}
-p{color:#c1cddd;margin:20px 0 30px;max-width:55ch}
-.actions,.options{gap:12px;flex-wrap:wrap;font-size:15px}
-.primary,.secondary{padding:14px 22px;border-radius:9px;display:inline-flex;align-items:center;gap:16px;font-weight:700}
-.primary,.options [aria-pressed=true],.primary:hover{background:var(--mint);color:#081621;border-color:transparent}
-.primary:hover{background:#c3fff1}
-.secondary{background:#0a1523ac}
-.fan{position:relative;aspect-ratio:1.28;container-type:inline-size;background:radial-gradient(closest-side,#40eed475,transparent)}
-.fan svg{position:absolute;width:100%;inset:0;opacity:.67;overflow:visible}
-.card{position:absolute;top:14%;left:31%;width:38%;aspect-ratio:.69;padding:1.2%;background:linear-gradient(125deg,#825526,#ffe6a6 25%,#8b602a 55%,#ffe49f 88%,#805026);box-shadow:0 3cqw 5cqw #000b,0 0 0 .5cqw #161a25;border-radius:7%;transition:translate .25s;transform:translateY(-9%)}
-.card:first-of-type{left:5%;transform:translateY(7%) rotate(-16deg)}
-.card:nth-of-type(2){left:57%;transform:translateY(7%) rotate(16deg)}
-.card:hover,.card:focus-visible{translate:0 -5%;z-index:2}
-.face{height:100%;border-radius:6%;background:#10192b;display:flex;flex-direction:column;align-items:center;overflow:hidden;border:.45cqw solid #30210e}
-.face img{width:100%;height:73%;object-fit:cover;border-bottom:.45cqw solid var(--gold)}
-.face strong{font:bold 5.7cqw/1.35 Georgia;color:#ffdf9f}
-.face em{font:600 1.8cqw system-ui;letter-spacing:.45cqw;text-transform:uppercase;color:#c8ecec}
-.card b{position:absolute;left:-6%;top:-5%;background:radial-gradient(at 40% 18%,#56dcff,#153899 68%);border:.56cqw solid #ffda8c;box-shadow:0 .6cqw 1cqw #0009;width:24%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:bold 5cqw Georgia;color:white}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:28px 0;border-block:1px solid var(--line);font-size:14px;color:#cad7e8}
-.stats div+div{border-left:1px solid var(--line)}
-.stats strong{display:block;font:36px Georgia;color:var(--gold)}
-section{padding:96px 0}
-#game{grid-template-columns: .78fr 1.22fr}
-.preview{display:block;width:100%;border-radius:16px;box-shadow:0 18px 55px #0007;outline:1px solid #eed6a550}
-.preview img{display:block;width:100%;border-radius:inherit}
-.options{margin-top:26px}
-#game p{min-height:6.6em}
-#lab{background:radial-gradient(ellipse at 26% 60%,#124046,transparent 55%),#0e1928;border-block:1px solid var(--line)}
-#lab .wrap{grid-template-columns:.85fr 1.15fr}
-#product{width:84%;margin:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;outline:1px solid var(--gold);outline-offset:10px;box-shadow:0 0 60px #46ffe441}
-#recipe{color:var(--mint);font:26px Georgia;margin-top:28px}
-#effect{min-height:3.3em;margin-bottom:0}
-details{border-bottom:1px solid var(--line);padding:20px 0}
-summary{cursor:pointer;font-weight:600}
-details p{margin-bottom:0;max-width:76ch}
-#faq{max-width:860px}
-#contact{text-align:center;background:linear-gradient(#081729de,#090f1bf5),url(bg_menu.png) center/cover}
-#contact p{margin:20px auto 32px}
-footer{border-top:1px solid var(--line);color:#afbccc}
-@media(max-width:900px){
-nav{gap:16px}.intro,.split,#game,#lab .wrap{grid-template-columns:1fr;gap:36px}
-.intro{text-align:center;padding:52px 0 28px}.intro small,.actions{justify-content:center}
-.intro p{margin-inline:auto}.fan{width:min(95%,500px);margin:auto}
-h1{font-size:min(17vw,108px)}section{padding:64px 0}
-#product{width:min(72%,320px);grid-row:2}#game p{min-height:auto}
+:root{color-scheme:dark;--gold:#f2cc87;--dim:#c7c1bb;--line:#eabe733b;--dark:#090b10}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--dark);color:#fff5e2;font:17px/1.6 system-ui,sans-serif}
+button,a{font:inherit;color:inherit;background:none;border:0;text-decoration:none;cursor:pointer;padding:0}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:3px solid #8be5ff;outline-offset:5px}
+.wrap{width:min(90%,1260px);margin:auto}
+header{position:sticky;top:0;z-index:8;background:#090b10f7;border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.tools,.stores,.badge,.picks,.tabs,.foot{display:flex;align-items:center;gap:20px}
+.bar,.foot{justify-content:space-between;min-height:74px;font-size:14px}
+.brand{font:bold 20px Georgia;letter-spacing:2px;gap:11px;color:var(--gold)}
+.brand img{width:42px;border-radius:9px}
+nav{gap:40px}
+.tools,nav{font-weight:600}
+#lang{padding:10px 4px}
+.cta{padding:9px 24px;color:#241403;background:linear-gradient(#ffe6ad,#dca052);border:1px solid #fff0bd;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.cta:hover{filter:brightness(1.12);color:#211304}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(90deg,#08090ded,#100e1380 65%,#160e0c80),url(bg_menu.png) center/cover;border-bottom:1px solid var(--line)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 62%,#090b10 100%)}
+.mural{position:absolute;inset:0 0 0 auto;width:61%;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+.mural img{width:100%;height:100%;object-fit:cover;object-position:50% 41%;position:absolute;opacity:0;transition:opacity .55s}
+.mural .active{opacity:1}
+.intro{min-height:clamp(600px,78svh,870px);display:grid;grid-template-columns:50% 50%;align-items:center;padding-block:66px}
+.copy{text-align:center;max-width:590px}
+.kicker,.down,.caption{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--gold)}
+.kicker{display:flex;align-items:center;justify-content:center;gap:16px}
+.kicker:before,.kicker:after{content:"";height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold))}
+.kicker:after{transform:rotate(180deg)}
+h1{margin:20px 0 0}
+h1 img{width:100%;display:block;filter:drop-shadow(0 8px 15px #0009)}
+h2,h3,.tag{font:clamp(36px,4vw,60px)/1.14 Georgia,serif;letter-spacing:-.03em;text-wrap:balance;margin:14px 0 24px}
+.tag{font-size:clamp(26px,2.5vw,38px);margin:24px 0 12px}
+p{color:var(--dim);max-width:50ch;margin:0 auto 32px;text-wrap:pretty}
+.copy p{color:#e5deda;font-size:16px;max-width:46ch;text-shadow:0 2px 6px black}
+.stores{justify-content:center;gap:14px}
+.badge{background:#030405f2;border:1px solid #dfc592ae;border-radius:11px;text-align:left;padding:11px 18px;gap:12px;font-size:21px;line-height:1.22;font-weight:600;letter-spacing:-.6px;min-width:184px;color:white}
+.badge svg{width:30px;height:35px}
+.badge small{display:block;font:600 11px/1.5 system-ui;letter-spacing:.6px;color:var(--gold);text-transform:uppercase}
+.badge[aria-disabled]{cursor:default;color:white}
+.badge[href]:hover{border-color:var(--gold);box-shadow:0 0 25px #ffd08c33}
+.characters{align-self:end;text-align:center;justify-self:center}
+.caption{color:#ffe6b3;text-shadow:0 1px 6px black}
+.picks{justify-content:center;margin-top:19px;gap:26px}
+.picks button{width:50px;height:50px;transform:rotate(45deg);border:2px solid #967e5c;overflow:hidden;transition:.25s;background:black}
+.picks img{width:146%;margin:-23%;transform:rotate(-45deg);opacity:.74}
+.picks button:is(:hover,[aria-pressed=true]){border-color:#ffe3a7;box-shadow:0 0 19px #ffae5377;scale:1.12}
+.picks button[aria-pressed=true] img{opacity:1}
+.down{display:block;position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:24px}
+section{text-align:center;padding:88px 0}
+#world{background:radial-gradient(ellipse at center,#212435,transparent 70%)}
+.tabs{justify-content:center;gap:32px;margin:32px 0}
+.tabs button{padding:9px 0;border-bottom:2px solid transparent;color:var(--dim);font-weight:600}
+.tabs button:is(:hover,[aria-pressed=true]){color:var(--gold);border-color:var(--gold)}
+.frame{position:relative;width:min(100%,960px);margin:auto}
+#zoom{display:block;width:100%;border:1px solid #cfa566;outline:1px solid var(--line);outline-offset:6px;box-shadow:0 24px 64px #0009;cursor:zoom-in}
+#zoom img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:black}
+.arrow,.close{position:absolute;background:#0b0e15ee;border:1px solid #dfc082;border-radius:50%;width:48px;height:48px;font:32px Georgia;color:var(--gold)}
+.arrow{top:50%;transform:translateY(-50%)}
+.arrow:hover,.close:hover{background:#492f19}
+#prev{left:-3%}#next{right:-3%}
+#story{max-width:66ch;margin:36px auto 0;min-height:3.2em}
+dialog{padding:0;border:0;background:none;max-width:96vw;overflow:visible}
+dialog::backdrop{background:#030408ee}
+dialog img{max-width:96vw;max-height:86vh;display:block}
+.close{right:8px;top:8px}
+#lab{background:linear-gradient(90deg,#080b11ad,#080b11f7 80%),url(bg_menu.png) center/cover;border-block:1px solid var(--line)}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;text-align:left}
+.split .kicker{justify-content:start}
+.split .kicker:after{display:none}
+.split p{margin:0 0 25px}
+.art{position:relative;aspect-ratio:1.5;background:radial-gradient(closest-side,#359fa981,transparent)}
+.art img{position:absolute;width:44%;height:86%;left:28%;top:4%;object-fit:cover;outline:1px solid #ffd791;outline-offset:-7px;border:3px solid #af864d;border-radius:48% 48% 12px 12px;box-shadow:0 18px 35px #000b}
+.art img:first-child{left:4%;transform:translateY(10%) rotate(-15deg)}
+.art img:nth-child(2){left:52%;transform:translateY(10%) rotate(15deg)}
+#formula{font:26px Georgia;color:var(--gold)}
+#download{background:radial-gradient(ellipse at bottom,#32231b,transparent 72%)}
+#download>img{width:86px;border-radius:20px;margin-bottom:12px}
+footer{border-top:1px solid var(--line);color:var(--dim)}
+@media(max-width:950px){
+nav{display:none}.intro{min-height:570px}.badge{min-width:150px;font-size:17px;padding:10px;gap:7px}.badge svg{width:24px}.badge small{font-size:10px}
 }
-@media(max-width:700px){
-nav{display:none}header .wrap{min-height:64px}.brand{font-size:16px}
-body{font-size:16px}small{font-size:10px;letter-spacing:1.6px}
-.actions,.options{gap:8px;font-size:14px}.primary,.secondary,.options button{padding:12px}
-.stats{grid-template-columns:1fr 1fr;row-gap:24px}.stats div:nth-child(3){border:none}
-footer .wrap{flex-wrap:wrap;padding:22px 0;gap:12px}
+@media(max-width:760px){
+.bar{min-height:62px}.brand{font-size:15px;gap:7px}.brand img{width:32px}.tools{gap:10px;font-size:13px}.cta{padding:7px 13px}
+.intro{display:flex;flex-direction:column-reverse;justify-content:end;padding:0 0 46px;gap:34px}
+.mural{width:100%;height:min(105vw,550px);mask-image:linear-gradient(#000 58%,transparent)}
+.mural img{object-position:50% 36%}
+.characters{align-self:center;margin-top:min(62vw,350px);display:flex;flex-direction:column-reverse;gap:16px}
+.picks{margin:0}.picks button{width:38px;height:38px}.caption{font-size:10px}
+.copy{max-width:450px}.copy .kicker,.down{display:none}h1{margin:0}.tag{margin-top:14px}.copy p{font-size:15px;margin-bottom:21px}
+section{padding:58px 0}.tabs{gap:16px;font-size:14px;flex-wrap:wrap;margin:18px 0 26px}.arrow{width:36px;height:36px;font-size:24px}
+.split{display:flex;flex-direction:column-reverse;text-align:center;gap:35px}.art{width:90%;max-width:400px}.split .kicker{justify-content:center}.split .kicker:after{display:block}
+.foot{justify-content:center;flex-wrap:wrap;gap:12px;padding:24px 0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+@media(max-width:390px){
+.badge{min-width:0;flex:1;font-size:15px;padding:8px 5px;justify-content:center}.stores{gap:7px}.badge svg{width:20px}.badge small{font-size:9px}.tabs{gap:11px;font-size:13px}.brand{letter-spacing:1px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body id="top">
-<header><div class="wrap">
+<header><div class="wrap bar">
 <a class="brand" href="#top"><img src="app_icon_main_192.png" alt="">BONDFORGE</a>
-<nav><a href="#game" data-en="Gameplay">Cách chơi</a><a href="#lab">Alchemy Lab</a><a href="#faq" data-en="FAQ">Hỏi đáp</a><a href="#contact" data-en="Contact">Liên hệ</a></nav>
-<button id="lang" type="button" lang="en">EN</button>
+<nav><a href="#world" data-en="Gameplay">Cách chơi</a><a href="#lab">Alchemy Lab</a><a href="../zenith/index.html">Zenith Studio ↗</a></nav>
+<div class="tools"><button id="lang" lang="en">EN</button><a class="cta" href="#download" data-en="Get the game">Tải game</a></div>
 </div></header>
 <main>
 <div class="hero">
-<div class="intro wrap">
-<div>
-<small data-en="Tactical card game · Mobile">Thẻ bài chiến thuật · Mobile</small>
-<h1>Bondforge</h1>
-<div class="tag" data-en="Turn the periodic table into your deck.">Biến bảng tuần hoàn thành bộ bài.</div>
-<p data-en="Two Hydrogen cards and one Oxygen make a Water ally that hits two enemies at once. What will you forge with your next draw?">Hai lá Hydro và một lá Oxy tạo nên chiến binh Nước có thể đánh trúng hai kẻ địch cùng lúc. Bạn sẽ ghép gì với lá bài tiếp theo?</p>
-<div class="actions"><a class="primary" href="#lab"><span data-en="Try the Lab">Thử ghép bài</span> ↓</a><a class="secondary" href="#game" data-en="See gameplay">Xem cách chơi</a></div>
+<div class="mural" aria-hidden="true">
+<img class="active" fetchpriority="high" src="avatar_pyro_catalyst_phoenix_herald.png" alt="">
+<img src="avatar_chemist_fulgur_drake.png" alt="">
+<img src="avatar_metallurgist_glacier_valkyrie.png" alt="">
 </div>
-<div class="fan">
-<svg viewBox="0 0 500 390" fill="none" stroke="#f6d58c" aria-hidden="true">
-<circle cx="250" cy="195" r="191" stroke-width=".7"/><circle cx="250" cy="195" r="179" stroke-dasharray="1 7" stroke-width="4"/>
-<ellipse cx="250" cy="195" rx="295" ry="114" transform="rotate(-23 250 195)" stroke-width=".8"/>
-<g fill="#ffdf91"><path d="M250 -12 254 0 266 4 254 8 250 20 246 8 234 4 246 0Z"/><circle cx="59" cy="195" r="5"/><circle cx="441" cy="195" r="5"/></g>
-</svg>
-<a class="card" href="#lab" data-id="1"><span class="face"><img src="card_CO2.png" alt=""><strong>CO₂</strong><em>Inert</em></span><b>3</b></a>
-<a class="card" href="#lab" data-id="2"><span class="face"><img src="card_NaCl.png" alt=""><strong>NaCl</strong><em>Taunt</em></span><b>2</b></a>
-<a class="card" href="#lab" data-id="0"><span class="face"><img src="card_H2O.png" alt=""><strong>H₂O</strong><em>Spread</em></span><b>3</b></a>
-</div></div></div>
-<div class="stats wrap">
-<div><strong>6</strong><span data-en="Hero classes">Lớp nhân vật</span></div>
-<div><strong>30</strong><span data-en="Cards per deck">Lá mỗi bộ</span></div>
-<div><strong>19</strong><span data-en="Lab recipes">Công thức ghép</span></div>
-<div><strong>8</strong><span data-en="Campaign chapters">Chương chiến dịch</span></div>
+<div class="wrap intro">
+<div class="copy">
+<div class="kicker" data-en="Mobile strategy card game">Thẻ bài chiến thuật trên di động</div>
+<h1><img src="menu_title.png" alt="Bondforge · Elemental Quest"></h1>
+<div class="tag" data-en="The elements answer to you.">Đánh thức sức mạnh nguyên tố.</div>
+<p data-en="Step into the shoes of an alchemist. Summon creatures from the periodic table and turn a single reaction into a comeback.">Hóa thân thành nhà giả kim, triệu hồi những sinh vật từ bảng tuần hoàn và lật ngược thế trận bằng một phản ứng bất ngờ.</p>
+<div class="stores">
+<a class="badge android" aria-disabled="true">
+<svg viewBox="0 0 32 36" aria-hidden="true"><path fill="#58bbf8" d="M2 2 18 18 2 34Z"/><path fill="#59cf88" d="M3 1 23 12 18 17Z"/><path fill="#ffbf40" d="m24 13 7 4q1 1 0 2l-7 4-5-5Z"/><path fill="#ff5258" d="m3 35 15-16 5 5Z"/></svg>
+<span><small>Sắp ra mắt</small>Google Play</span></a>
+<a class="badge ios" aria-disabled="true">
+<svg viewBox="0 0 32 36" aria-hidden="true" fill="white"><path d="M21.8 0c.4 4.5-3 8.2-7.1 8.2C14.6 4.2 17.8.7 21.8 0ZM28 12c-6.1 3.6-4.5 12.1 1.4 14.3-1.4 3.7-4.7 9.4-8 9.4-2.2 0-3.7-1.5-6.1-1.5s-4.1 1.5-6.2 1.5C5.4 35.7.7 26.8.7 19.4.7 12.9 5 8.8 10 8.8c2.1 0 4.3 1.6 5.7 1.6 1.6 0 4-1.8 6.6-1.8 2.5 0 4.5 1.1 5.7 3.4Z"/></svg>
+<span><small>Sắp ra mắt</small>App Store</span></a>
+</div></div>
+<div class="characters">
+<div class="caption" aria-live="polite">Phoenix Herald</div>
+<div class="picks">
+<button aria-pressed="true"><img src="avatar_pyro_catalyst_phoenix_herald.png" alt="Phoenix Herald"></button>
+<button aria-pressed="false"><img src="avatar_chemist_fulgur_drake.png" alt="Fulgur Drake"></button>
+<button aria-pressed="false"><img src="avatar_metallurgist_glacier_valkyrie.png" alt="Glacier Valkyrie"></button>
+</div></div>
+</div><a class="down" href="#world" aria-label="Gameplay">⌄</a>
 </div>
-<section class="wrap split" id="game">
-<div><small data-en="Inside Bondforge">Khám phá Bondforge</small>
-<h2 data-en="Your opening move">Nước đi đầu tiên</h2>
-<div class="options" id="modes">
-<button data-en="Battle" aria-pressed="true">Đấu bài</button><button>Lab</button><button data-en="Campaign">Chiến dịch</button><button>Ranked</button>
+<section id="world"><div class="wrap">
+<div class="kicker" data-en="Inside Bondforge">Khám phá Bondforge</div>
+<h2 data-en="From the lab to the arena">Từ phòng thí nghiệm đến đấu trường</h2>
+<div class="tabs"><button aria-pressed="true" data-en="Battle">Đấu bài</button><button data-en="Alchemy">Giả kim</button><button data-en="Campaign">Chiến dịch</button><button>Ranked</button></div>
+<div class="frame">
+<button id="zoom" aria-label="Phóng to"><img src="screenshot_2_battle.png" loading="lazy" alt="Bondforge · Battle"></button>
+<button id="prev" class="arrow" aria-label="Ảnh trước">‹</button>
+<button id="next" class="arrow" aria-label="Ảnh sau">›</button>
 </div>
-<p id="story" aria-live="polite">Chọn Hero, xây bộ bài 30 lá rồi đổi những lá chưa cần trước lượt đầu. Dùng Catalytic Spark của Chemist để hạ một mục tiêu còn 1 máu và dành đòn tấn công cho Hero địch.</p>
-</div>
-<a class="preview" href="screenshot_2_battle.png"><img id="shot" src="screenshot_2_battle.png" loading="lazy" alt="Bondforge · Battle"></a>
-</section>
+<p id="story" aria-live="polite">Chọn một trong sáu lớp nhân vật và xây bộ bài của riêng bạn. Tung phép ngay để giành thế chủ động hay giữ lại để kích hoạt một chuỗi phản ứng?</p>
+</div></section>
+<dialog><img alt=""><button class="close" aria-label="Đóng">×</button></dialog>
 <section id="lab"><div class="wrap split">
-<img id="product" src="card_H2O.png" alt="H₂O">
-<div><small>Alchemy Lab</small>
-<h2 data-en="What does your deck need?">Bộ bài của bạn còn thiếu gì?</h2>
-<p data-en="Choose a compound to see which cards to combine in the Lab and how the result plays on the board.">Chọn một hợp chất để xem cần ghép những lá nào trong Lab và lá mới sẽ giúp bạn ra sao trên bàn đấu.</p>
-<div class="options" id="recipes"><button aria-pressed="true">H₂O</button><button>CO₂</button><button>NaCl</button></div>
-<div aria-live="polite">
-<div id="recipe">2 × H + O → H₂O</div>
-<h3 id="name">Nước · Spread</h3>
-<strong id="stats">10 xu · 3 mana · 2 ATK / 5 HP</strong>
-<p id="effect">Khi tấn công, Nước gây thêm 1 sát thương cho một lính đứng cạnh mục tiêu. Hãy nhắm vào lá bên cạnh lính còn 1 máu.</p>
-</div>
+<div class="art"><img loading="lazy" src="card_CO2.png" alt="CO₂"><img loading="lazy" src="card_NaCl.png" alt="NaCl"><img loading="lazy" src="card_H2O.png" alt="H₂O"></div>
+<div><div class="kicker">Alchemy Lab</div>
+<h2 data-en="A familiar formula. An unexpected ally.">Công thức quen thuộc. Đồng minh bất ngờ.</h2>
+<p data-en="Combine two Hydrogen cards and one Oxygen card. The Water creature you forge can strike two foes at once. What else is hiding in your collection?">Ghép hai lá Hydro với một lá Oxy. Từ công thức nước quen thuộc, một chiến binh có thể đánh trúng hai kẻ địch cùng lúc xuất hiện. Bộ sưu tập của bạn còn ẩn giấu những ai?</p>
+<div id="formula">H &nbsp;+&nbsp; H &nbsp;+&nbsp; O &nbsp; → &nbsp; H₂O</div>
 </div></div></section>
-<section id="faq" class="wrap">
-<small data-en="Player guide">Cẩm nang người chơi</small>
-<h2 data-en="Before your first match">Trước trận đầu tiên</h2>
-<details open><summary data-en="Do I need to know chemistry?">Có cần giỏi hóa học để chơi?</summary>
-<p data-en="Start with the tutorial and look up elements in the Codex as you go. The Lab previews your recipe before you spend any cards.">Bạn có thể bắt đầu từ trận hướng dẫn rồi tra cứu nguyên tố trong Codex khi cần. Lab cho xem trước kết quả trước khi bạn dùng thẻ để chế tạo.</p></details>
-<details><summary data-en="Which hero should I pick?">Nên chọn Hero nào?</summary>
-<p data-en="Start with Chemist for precise damage. Unlock Metallurgist for armor, Apothecary for healing or Reagent Blade for a dagger. Pyro-Catalyst hits the rival hero directly, while Synthesizer summons a 1/1 Charged Ion.">Chemist khởi đầu với kỹ năng gây sát thương chính xác. Bạn có thể mở Metallurgist để tạo giáp, Apothecary để hồi máu hoặc Reagent Blade để trang bị dao. Pyro-Catalyst đánh thẳng vào Hero địch, còn Synthesizer triệu hồi Charged Ion 1/1.</p></details>
-<details><summary data-en="How much of the campaign is free?">Có thể chơi miễn phí bao nhiêu chương?</summary>
-<p data-en="The first chapter, Atmosphere, includes five encounters ending with CO₂. The full version unlocks access to the remaining seven chapters as you progress.">Chương đầu Atmosphere có 5 trận, kết thúc bằng cuộc đối đầu với CO₂. Với bản đầy đủ, bạn có thể lần lượt chinh phục 7 chương tiếp theo.</p></details>
-<details><summary data-en="Can I customize my cards?">Có thể đổi diện mạo bộ bài không?</summary>
-<p data-en="Visit the Wardrobe to change your hero skin, card frames, card backs and boards. You can pick different boards for Campaign and Ranked.">Vào Wardrobe để đổi trang phục Hero, khung bài, mặt lưng và bàn đấu. Bạn có thể chọn bàn đấu riêng cho Chiến dịch và Ranked.</p></details>
-</section>
-<section id="contact"><div class="wrap">
-<small style="justify-content:center">Zenith Studio</small>
-<h2 data-en="Want to play Bondforge?">Bạn muốn chơi Bondforge?</h2>
-<p data-en="Email Zenith Studio to ask about mobile availability or share your ideas for the game.">Gửi email cho Zenith Studio để hỏi về bản phát hành trên điện thoại hoặc góp ý cho trò chơi.</p>
-<a class="primary" href="mailto:zenith.studio.ltd@gmail.com?subject=Bondforge"><span data-en="Contact the studio">Liên hệ studio</span> ↗</a>
+<section id="download">
+<img src="app_icon_main_192.png" alt="">
+<div class="wrap">
+<h2 data-en="Your first duel awaits.">Trận đấu đầu tiên đang chờ bạn.</h2>
+<p data-en="Bondforge · Elemental Quest for Android and iOS">Bondforge · Elemental Quest trên Android và iOS</p>
+<div id="links"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="../zenith/index.html">© Zenith Studio</a><a href="mailto:zenith.studio.ltd@gmail.com">zenith.studio.ltd@gmail.com</a><a href="#top" data-en="Back to top ↑">Về đầu trang ↑</a></div></footer>
+<footer><div class="wrap foot"><a href="../zenith/index.html">© Zenith Studio</a><a href="mailto:zenith.studio.ltd@gmail.com">zenith.studio.ltd@gmail.com</a><a href="#top" data-en="Back to top ↑">Về đầu trang ↑</a></div></footer>
 <script>
-const get = id => document.getElementById(id);
-const translations = document.querySelectorAll('[data-en]');
-translations.forEach(el => el.dataset.vi = el.textContent);
-const stories = [
-  ['2_battle',get('story').textContent,'Choose your hero, build a 30-card deck and swap out cards before turn one. Use the Chemist’s Catalytic Spark to finish a minion on 1 HP and save your attack for the enemy hero.'],
-  ['4_alchemy','Bạn cần che chắn cho Hero? Ghép một lá Natri và một lá Clo thành NaCl. Với Taunt, lá mới buộc đối thủ phải xử lý nó trước khi đánh vào Hero.','Need cover for your hero? Combine a Sodium card with a Chlorine card to make NaCl. Its Taunt forces attackers to deal with it before reaching your hero.'],
-  ['5_campaign','Bắt đầu trên tầng mây với CO₂, lặn xuống đại dương đối đầu H₂O rồi tiến tới lõi lò phản ứng. Sáu nhà vô địch đang chờ bạn ở Grand Arena.','Face CO₂ above the clouds, dive into the ocean to fight H₂O and push on to the Reactor Core. Six champions await in the Grand Arena.'],
-  ['6_ranked','Mang bộ bài vừa tinh chỉnh vào Ranked Arena. Tìm đối thủ trực tuyến, theo dõi điểm Elo sau mỗi trận và thử sức với cuộc đua Top 50.','Take your latest deck into the Ranked Arena. Find an online opponent, track your Elo after each match and aim for the Top 50.']
+const one = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+one('#links').append(one('.stores').cloneNode(true));
+const slides = [
+  ['2_battle',one('#story').textContent,'Pick one of six hero classes and build your own deck. Cast now to take control, or save that spell to start a chain reaction?'],
+  ['4_alchemy','Mang các nguyên tố thu thập được về Lab. Thử các liên kết, khám phá công thức và tạo nên những lá hợp chất cho trận tiếp theo.','Bring your elements back to the Lab. Experiment with bonds, discover recipes and craft compound cards for your next match.'],
+  ['5_campaign','Băng qua tầng mây, lặn xuống đại dương rồi tiến vào lõi lò phản ứng. Mỗi vùng đất có một đối thủ buộc bạn phải thay đổi chiến thuật.','Cross the clouds, dive into the depths and venture into the Reactor Core. Each realm has a rival who will make you rethink your strategy.'],
+  ['6_ranked','Đưa bộ bài bạn tâm đắc nhất vào Ranked Arena. Đọc nước đi của đối thủ, tìm thời cơ phản công và vươn lên bảng xếp hạng.','Bring your favorite deck to the Ranked Arena. Read your opponent, find a moment to strike back and climb the leaderboard.']
 ];
-const compounds = [
-  ['H2O','2 × H + O → H₂O',10,'3 mana · 2 ATK / 5 HP',['Nước · Spread',get('effect').textContent],['Water · Spread','When Water attacks, it deals 1 extra damage to a minion next to its target. Aim beside a minion on its last hit point.']],
-  ['CO2','C + 2 × O → CO₂',22,'3 mana · 3 ATK / 4 HP',['Cacbon đioxit · Inert','CO₂ không nhận hiệu ứng tăng hay giảm chỉ số. Hãy dành phép tăng sức mạnh cho đồng minh khác.'],['Carbon dioxide · Inert','CO₂ cannot receive buffs or debuffs. Save your enhancement spells for another ally.']],
-  ['NaCl','Na + Cl → NaCl',28,'2 mana · 2 ATK / 3 HP',['Natri clorua · Taunt','Kẻ địch phải tấn công lính có Taunt trước. Đưa NaCl ra để bảo vệ đồng minh đang yếu máu.'],['Sodium chloride · Taunt','Enemies must attack a Taunt minion first. Play NaCl to protect a wounded ally.']]
-];
-let en = navigator.language.startsWith('en'), mode = 0, compound = 0;
-const title = document.title;
-function select(group, index) {
-  [...get(group).children].forEach((button,i) => button.setAttribute('aria-pressed',String(i===index)));
+let en = navigator.language.startsWith('en'), current = 0;
+const tabs = all('.tabs button');
+const shot = one('#zoom img');
+const modal = one('dialog');
+function showSlide(i) {
+  current = (i + slides.length) % slides.length;
+  tabs.forEach((tab,j) => tab.setAttribute('aria-pressed', String(j===current)));
+  const slide = slides[current];
+  shot.src = 'screenshot_' + slide[0] + '.png';
+  shot.alt = 'Bondforge · ' + tabs[current].textContent;
+  one('#story').textContent = slide[en ? 2 : 1];
 }
-function showMode(i) {
-  mode = i;
-  select('modes',i);
-  get('story').textContent = stories[i][en ? 2 : 1];
-  get('shot').alt = 'Bondforge · ' + get('modes').children[i].textContent;
-  get('shot').parentElement.href = get('shot').src = 'screenshot_' + stories[i][0] + '.png';
-}
-function showCompound(i) {
-  compound = i;
-  select('recipes',i);
-  const [id,recipe,cost,stats,viInfo,enInfo] = compounds[i];
-  get('product').src = 'card_' + id + '.png';
-  get('product').alt = get('recipes').children[i].textContent;
-  get('recipe').textContent = recipe;
-  get('stats').textContent = cost + (en ? ' coins · ' : ' xu · ') + stats;
-  [get('name').textContent,get('effect').textContent] = en ? enInfo : viInfo;
-}
+tabs.forEach((tab,i) => tab.onclick = () => showSlide(i));
+one('#prev').onclick = () => showSlide(current-1);
+one('#next').onclick = () => showSlide(current+1);
+one('#zoom').onclick = () => {
+  one('dialog img').src = shot.src;
+  one('dialog img').alt = shot.alt;
+  modal.showModal();
+};
+modal.onclick = () => modal.close();
+const picks = all('.picks button');
+picks.forEach((btn,i) => btn.onclick = () => {
+  picks.forEach((b,j) => b.setAttribute('aria-pressed',String(j===i)));
+  all('.mural img').forEach((img,j) => img.classList.toggle('active',j===i));
+  one('.caption').textContent = btn.firstElementChild.alt;
+});
+const labels = all('[data-en]');
+labels.forEach(el => el.dataset.vi = el.textContent);
 function translate() {
-  document.documentElement.lang = en ? 'en' : 'vi';
-  document.title = en ? 'Bondforge — Tactical Chemistry Card Game | Zenith Studio' : title;
-  get('lang').lang = en ? 'vi' : 'en';
-  get('lang').textContent = en ? 'VI' : 'EN';
-  translations.forEach(el => el.textContent = el.dataset[document.documentElement.lang]);
-  showMode(mode);
-  showCompound(compound);
+  const lang = en ? 'en' : 'vi';
+  document.documentElement.lang = lang;
+  labels.forEach(el => el.textContent = el.dataset[lang]);
+  one('#lang').lang = en ? 'vi' : 'en';
+  one('#lang').textContent = en ? 'VI' : 'EN';
+  for (const [selector,vi,english] of [['#prev','Ảnh trước','Previous'],['#next','Ảnh sau','Next'],['#zoom','Phóng to','Enlarge'],['.close','Đóng','Close']]) {
+    one(selector).setAttribute('aria-label',en ? english : vi);
+  }
+  for (const [selector,url] of [['.android',ANDROID_URL.trim()],['.ios',IOS_URL.trim()]]) {
+    all(selector).forEach(link => {
+      if (url) {
+        link.href = url;
+        link.removeAttribute('aria-disabled');
+      }
+      link.querySelector('small').textContent = url ? (en ? 'Download on' : 'Tải trên') : (en ? 'Coming soon' : 'Sắp ra mắt');
+    });
+  }
+  showSlide(current);
 }
-get('lang').onclick = () => {en = !en; translate()};
-document.querySelectorAll('#modes button').forEach((b,i) => b.onclick = () => showMode(i));
-document.querySelectorAll('#recipes button').forEach((b,i) => b.onclick = () => showCompound(i));
-document.querySelectorAll('.card').forEach(a => a.onclick = () => showCompound(Number(a.dataset.id)));
+one('#lang').onclick = () => {en = !en;translate()};
 translate();
 </script>
 </body></html>
